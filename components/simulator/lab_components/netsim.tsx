@@ -1572,6 +1572,7 @@ export interface RouteOpts {
   sport?: number;
   dport?: number;
   xl?: XlRec[];
+  srcIp?: string;
 }
 /** push one packet from `start` toward `dst`. TTL is decremented per router (not at the origin).
  *  At each router: inbound ACL → NAT-in → (own?) → routing → NAT-out → outbound ACL → tunnel / ARP. */
@@ -1638,8 +1639,9 @@ export function route(
       if (!eg) return res("noip");
     }
     if (!first) {
-      first = { iface: eg.iface, nh: eg.nh, srcIp: d.ifaces[eg.iface]?.ip };
-      p.src = first.srcIp ?? "";
+      const srcIp = o.srcIp ?? d.ifaces[eg.iface]?.ip;
+      first = { iface: eg.iface, nh: eg.nh, srcIp };
+      p.src = srcIp ?? "";
     }
     // tunnel / IPsec: the packet jumps to the far router; the underlay is routed by a nested route() call
     const tn = hooks.tun.map((f) => f(s, d, eg!.iface, p, fx)).find(Boolean);
@@ -1694,12 +1696,12 @@ export function probe(
   src: string,
   dst: string,
   fx: Fx[],
-  o: { proto?: string; dport?: number } = {},
+  o: { proto?: string; dport?: number; srcIp?: string } = {},
 ): Probe {
   const sd = s.devs[src],
     proto = o.proto ?? "icmp",
     sport = proto === "icmp" ? undefined : 49152,
-    f = route(s, src, dst, isL3(sd) ? 255 : 64, fx, { proto, sport, dport: o.dport });
+    f = route(s, src, dst, isL3(sd) ? 255 : 64, fx, { proto, sport, dport: o.dport, srcIp: o.srcIp });
   const srcIp = f.first?.srcIp,
     hops = f.hops.length - 1,
     ms = Math.round((0.35 + hops * 0.92) * 1000) / 1000,
@@ -2109,15 +2111,28 @@ export function toggle(c: Ctx, names: string[], shut: boolean) {
       );
   }
 }
-export function ciscoPing(c: Ctx, ip: string) {
+export function ciscoPing(c: Ctx, ip: string, src?: string) {
   if (!isIp(ip))
     return c.out(
       `Translating "${ip}"`,
       "% Unrecognized host or address, or protocol not running.",
       "",
     );
+  let srcIp: string | undefined;
+  if (src) {
+    if (isIp(src)) {
+      if (!Object.values(c.dev.ifaces).some((i) => i.ip === src))
+        return c.out("% Invalid source address- IP address not on any of our up interfaces");
+      srcIp = src;
+    } else {
+      const ifn = findIf(c.dev, src);
+      if (!ifn || !c.dev.ifaces[ifn]?.ip)
+        return c.out("% Invalid source interface");
+      srcIp = c.dev.ifaces[ifn].ip;
+    }
+  }
   const fx: Fx[] = [],
-    p = probe(c.view(), c.dev.id, ip, fx),
+    p = probe(c.view(), c.dev.id, ip, fx, { srcIp }),
     n = 5;
   let ch: string;
   if (p.kind === "reply")
@@ -2428,6 +2443,7 @@ export function iosShared(render: (d: Dev) => string[]) {
     ["exit", exitH, "Exit from the EXEC"],
     ["logout", exitH, "Exit from the EXEC"],
     ["ping <ip>", (c, a) => ciscoPing(c, a[0]), "Send echo messages"],
+    ["ping <ip> source <src>", (c, a) => ciscoPing(c, a[0], a[1]), "Send echo messages from a specific source IP/interface"],
     [
       "traceroute <ip>",
       (c, a) => ciscoTrace(c, a[0]),
@@ -3254,7 +3270,7 @@ font:13px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color
 .ns-side{contain:size;overflow:hidden;display:flex;flex-direction:column;min-width:0;background:var(--ns-term);border-left:1px solid var(--ns-edge)}
 .ns-side .ns-tabs{border-top:0}
 .ns-side .ns-term{flex:1;min-height:0;display:flex;flex-direction:column}
-.ns-side .ns-tbody{flex:1;height:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.ns-side .ns-tbody{flex:1;height:auto;min-height:0;overflow-y:auto}
 }
 `;
 

@@ -512,10 +512,10 @@ export const routerTables = (m: string): E[] => {
       return [...globalX, ...routingGlobalX, ...sh.global];
 
     case "config-if":
-      return [...ifX, ...routingIfX, ...sh.ifc, ...globalX, ...sh.global];
+      return [...ifX, ...routingIfX, ...sh.ifc, ...globalX, ...routingGlobalX, ...sh.global];
 
     case "config-line":
-      return [...sh.line, ...globalX, ...sh.global];
+      return [...sh.line, ...globalX, ...routingGlobalX, ...sh.global];
 
     case "config-dhcp":
       return [...dhcpPoolX, ...globalX, ...routingGlobalX, ...sh.global];
