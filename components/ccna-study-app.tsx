@@ -52,6 +52,8 @@ import { PacketFlowSummary } from "@/components/summaries/packet-flow-summary";
 import { ThreeTierArchitecture } from "@/components/summaries/3-tier-summary";
 import { VerticalSubnetLine } from "@/components/simulator/vertical-subnet-line";
 import { SubnetPlanner } from "@/components/simulator/subnet-plannet";
+import RipVersions from "@/components/simulator/rip-versions";
+import DhcpRelayAclLab from "./labs/dhcp-simple-lab";
 
 // ═══════════════════════════════════════════════════════════════
 // LAZY LOADED COMPONENTS
@@ -453,6 +455,8 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "tcp-vs-udp": Section10TransportLayer,
   "access-control-lists": Section11SecurityOutro,
   firewalls: Section11SecurityOutro,
+  "ripv1-classful-broadcast-vs-ripv2-classless-multicast-224-0-0-9":RipVersions,
+  "dhcp-relay-acl-office-lab":DhcpRelayAclLab,
 
   // ── Section groups (one component, several slugs) ──
   ...group(Section01Intro, [

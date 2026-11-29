@@ -40,6 +40,7 @@ import {
   ip2n,
 } from "@/components/simulator/lab_components/netsim";
 import { dhcpGlobalX, dhcpPoolX, dhcpPrivX, renderDhcp } from "@/components/labcp/Dhcp";
+import { aclGlobalX, aclModeX, aclIfX, aclPrivX, renderAcls, ifAcl } from "@/components/labcp/Acl";
 
 import {
   routingGlobalX,
@@ -158,6 +159,27 @@ const showBrief: H = (c) => {
   }
   c.out(...L);
 };
+const showIpIf = (c: Ctx, name?: string) => {
+  const v = c.view();
+  const names = name
+    ? ([findIf(c.dev, name)].filter(Boolean) as string[])
+    : Object.keys(c.dev.ifaces);
+  if (name && !names.length) return c.bad(3);
+  for (const n of names) {
+    const i = c.dev.ifaces[n],
+      up = ifUp(v, c.dev.id, n);
+    c.out(
+      `${n} is ${i.shut ? "administratively down" : up ? "up" : "down"}, line protocol is ${up ? "up" : "down"}`,
+      i.ip
+        ? `  Internet address is ${i.ip}/${maskLen(i.mask!)}`
+        : "  Internet protocol processing disabled",
+      `  Helper address is ${i.helper?.length ? i.helper.join(", ") : "not set"}`,
+      `  Outgoing access list is ${i.aclOut ?? "not set"}`,
+      `  Inbound  access list is ${i.aclIn ?? "not set"}`,
+      "",
+    );
+  }
+};
 const showIf = (c: Ctx, name?: string) => {
   const v = c.view();
   const names = name
@@ -237,6 +259,7 @@ export function renderRouter(d: Dev): string[] {
     if (i.enc) L.push(` encapsulation dot1q ${i.enc}`);
     L.push(i.ip ? ` ip address ${i.ip} ${i.mask}` : " no ip address");
     i.helper?.forEach((h) => L.push(` ip helper-address ${h}`));
+    L.push(...ifAcl(i));
     L.push(...renderIfExtra(i));
     if (i.shut) L.push(" shutdown");
     L.push("!");
@@ -250,6 +273,7 @@ export function renderRouter(d: Dev): string[] {
 
   //render EIGRP/OSPF/RIP just after static routes
   L.push(...renderRouting(d));
+  L.push(...renderAcls(d));
 
   if (d.sec.banner) L.push(`banner motd ^C${d.sec.banner}^C`, "!");
   const s = d.sec;
@@ -346,6 +370,8 @@ const privX: E[] = [
   ["show ip route", (c) => showRoute(c), "IP routing table"],
   ["show ip route <x>", showRouteArg, "Filter: static | connected | address"],
   ["show ip interface brief", showBrief, "Brief summary of IP status"],
+  ["show ip interface", (c) => showIpIf(c), "IP interface status and configuration"],
+  ["show ip interface <if>", (c, a) => showIpIf(c, a[0]), "IP interface status and configuration"],
   ["show interfaces", (c) => showIf(c), "Interface status and configuration"],
   ["show interfaces <if>", (c, a) => showIf(c, a[0])],
   [
@@ -388,6 +414,7 @@ export const globalX: E[] = [
   ["no ip cef", () => {}],
   ["ipv6 <*>", () => {}],
   ...dhcpGlobalX,
+  ...aclGlobalX,
 ];
 const routerModeInterfaceX: E[] = globalX.filter(
   ([pattern]) =>
@@ -460,6 +487,7 @@ const ifX: E[] = [
     },
     "Enable the interface",
   ],
+  ...aclIfX,
   ["no ip route-cache", () => {}],
   ["ip <*>", () => {}],
   ["no ip <*>", () => {}],
@@ -494,7 +522,7 @@ const ifX: E[] = [
   ],
 ];
 
-const priv = [...sh.priv, ...privX];
+const priv = [...sh.priv, ...routingPrivX, ...privX];
 export const routerTables = (m: string): E[] => {
   switch (m) {
     case "user":
@@ -503,8 +531,8 @@ export const routerTables = (m: string): E[] => {
     case "priv":
       return [
         ...priv,
-        ...routingPrivX,
         ...dhcpPrivX,
+        ...aclPrivX,
         ...sh.user.filter((e) => e[0] !== "enable"),
       ];
 
@@ -519,6 +547,10 @@ export const routerTables = (m: string): E[] => {
 
     case "config-dhcp":
       return [...dhcpPoolX, ...globalX, ...routingGlobalX, ...sh.global];
+
+    case "config-std-nacl":
+    case "config-ext-nacl":
+      return [...aclModeX, ...globalX, ...routingGlobalX, ...sh.global];
 
     // ---Dynamic Routing Modes ---
     case "config-router-rip":

@@ -1865,6 +1865,54 @@ function walk(entries: E[], toks: string[]) {
   return { cands, err: undefined };
 }
 export function dispatch(c: Ctx, entries: E[], line: string) {
+  const pm = /^\s*sh/i.test(line)
+    ? /^(.*?)\s*\|\s*(i\w*|e\w*|b\w*|s\w*)\s+(.+)$/i.exec(line)
+    : null;
+  if (pm) {
+    const [, cmd, opRaw, expr] = pm;
+    const op = opRaw.toLowerCase();
+    const mode = "include".startsWith(op)
+      ? "inc"
+      : "exclude".startsWith(op)
+        ? "exc"
+        : "begin".startsWith(op)
+          ? "beg"
+          : "section".startsWith(op)
+            ? "sec"
+            : undefined;
+    if (!mode)
+      return c.out("% Invalid pipe filter (use include, exclude, begin, or section)");
+    let re: RegExp;
+    try {
+      re = new RegExp(expr.trim(), "i");
+    } catch {
+      re = new RegExp(expr.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+    }
+    const buf: string[] = [];
+    const origOut = c.out;
+    c.out = (...l) => buf.push(...l.flatMap((x) => x.split("\n")));
+    try {
+      dispatch(c, entries, cmd);
+    } finally {
+      c.out = origOut;
+    }
+    if (buf.some((l) => l.startsWith("% "))) return origOut(...buf);
+    if (mode === "inc") origOut(...buf.filter((l) => re.test(l)));
+    else if (mode === "exc") origOut(...buf.filter((l) => !re.test(l)));
+    else if (mode === "beg") {
+      const idx = buf.findIndex((l) => re.test(l));
+      if (idx >= 0) origOut(...buf.slice(idx));
+    } else if (mode === "sec") {
+      const out: string[] = [];
+      let inSec = false;
+      for (const l of buf) {
+        if (!l.startsWith(" ")) inSec = re.test(l);
+        if (inSec) out.push(l);
+      }
+      origOut(...out);
+    }
+    return;
+  }
   const toks = [...line.matchAll(/\S+/g)].map((m) => ({
       t: m[0],
       pos: m.index!,

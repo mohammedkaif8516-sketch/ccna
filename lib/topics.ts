@@ -9648,6 +9648,98 @@ TRANSLATION TABLE:
           { label: 'Check NAT', value: 'show ip nat translations, show ip nat statistics' },
           { label: 'Check DHCP', value: 'show ip dhcp binding, show ip dhcp pool' },
         ],
+      },
+      {
+        slug: 'dhcp-relay-acl-office-lab',
+        title: 'BSOFT Office Lab: Central DHCP Server and Department Access Control',
+        group: 'Switching Labs',
+        description:
+          'A small company office with four departments. The gateway R1 relays DHCP requests to a central DHCP server, and extended ACLs on the gateway control which departments may talk to each other.',
+        blocks: [
+          { type: 'heading', text: 'Scenario' },
+          {
+            type: 'paragraph',
+            text:
+              'You are the network engineer at BSOFT, a software company with one office. The office has four departments, each in its own VLAN and subnet: HR (VLAN 10), IT (VLAN 20), Sales (VLAN 30) and Finance (VLAN 40). Every department uses 192.168.XX.0/24, where XX is the VLAN number, and the gateway is always .1. All switch ports are on one access switch, SW1. SW1 has a single trunk to the gateway router R1, which uses sub-interfaces (router on a stick). The company does not want DHCP running on the gateway. Instead, a separate DHCP server, SRV, is connected to R1 by a small link (10.0.0.0/30), and R1 relays every request to it. Once all PCs get their addresses, the security team asks for an access policy: HR and IT must never reach Finance, and HR staff must not reach IT or Sales, except the HR manager PC, which has a fixed address. Every device starts in its factory state.'
+          },
+
+          { type: 'heading', text: 'Addressing Plan' },
+          {
+            type: 'bullets',
+            items: [
+              'VLAN 10 HR: 192.168.10.0/24. VLAN 20 IT: 192.168.20.0/24. VLAN 30 Sales: 192.168.30.0/24. VLAN 40 Finance: 192.168.40.0/24. The gateway is .1 on R1 e0/0.10 to e0/0.40.',
+              'Link R1 to SRV: 10.0.0.0/30. R1 e0/1 is 10.0.0.1 and SRV e0/0 is 10.0.0.2. SRV is the DHCP server address used in every ip helper-address.',
+              'SW1 ports: e0/0 is the trunk to R1. e0/1 HR-Manager (VPC1), e0/2 HR-Staff (VPC2), e0/3 IT-Admin (VPC3), e1/0 Sales-Rep (VPC4), e1/1 Finance-PC (VPC5).',
+              'HR-Manager (VPC1) has a static address: 192.168.10.10/24, gateway 192.168.10.1. All other PCs use DHCP.',
+              'DHCP on SRV: four pools (VLAN10_HR, VLAN20_IT, VLAN30_SALES, VLAN40_FINANCE), DNS 8.8.8.8, domain bsoft.com, lease 2 days. Addresses .1 to .20 of every subnet are excluded (gateway and fixed devices).',
+              'Access policy (extended ACLs, inbound on R1): HR_IN on e0/0.10 and IT_IN on e0/0.20. Sales and Finance have no ACL.',
+            ]
+          },
+
+          { type: 'heading', text: 'Objectives' },
+          {
+            type: 'bullets',
+            items: [
+              'On SW1 create VLANs 10, 20, 30 and 40 with names, put the five PC ports into their VLANs, and make e0/0 a trunk to R1.',
+              'On R1 create the sub-interfaces e0/0.10 to e0/0.40 (encapsulation dot1Q, gateway .1) and address e0/1 as 10.0.0.1/30. On SRV address e0/0 as 10.0.0.2/30 and add a default route to 10.0.0.1. Ping 10.0.0.2 from R1.',
+              'On R1 add ip helper-address 10.0.0.2 on every sub-interface.',
+              'On SRV configure DHCP: exclude .1 to .20 of each subnet, then create four pools, each with network, default-router, dns-server, domain-name and lease 2 0.',
+              'Give VPC1 its static address (ip 192.168.10.10/24 192.168.10.1). On the other four PCs type ip dhcp and check with show ip.',
+              'Verify on SRV with show ip dhcp binding and show ip dhcp pool.',
+              'Test connectivity before any ACL: ping between every pair of departments and from a PC to 10.0.0.2. Everything must work.',
+              'Requirement 1, protect Finance: create ACL IT_IN and HR_IN. Both deny their own subnet towards 192.168.40.0/24. Apply them inbound on e0/0.20 and e0/0.10. Test: IT-Admin to Finance fails, Sales to Finance works.',
+              'Requirement 2, restrict HR: in HR_IN, after the Finance deny, permit host 192.168.10.10, then deny 192.168.10.0/24 towards 192.168.20.0/24 and 192.168.30.0/24, and finish with permit ip any any. The order matters because the first match wins. Test: HR-Manager to IT and Sales works, HR-Staff to IT and Sales fails, HR-Manager to Finance still fails. Check the counters with show access-lists.',
+              'Break something on purpose: remove ip helper-address from e0/0.20, run ip dhcp -r and ip dhcp on IT-Admin and see it fail while the other departments still work. Restore it.',
+              'Save with copy running-config startup-config on every device.',
+            ]
+          },
+
+          { type: 'heading', text: 'Think Before You Type' },
+          {
+            type: 'paragraph',
+            text:
+              'A PC without an address sends its DHCP Discover as a broadcast. A broadcast never leaves its VLAN, so a DHCP server in another network will not see it. The fix is the relay agent, which Cisco calls ip helper-address. You configure it on the gateway interface of every VLAN, and the address you give is the real DHCP server. The gateway turns the broadcast into a unicast to the server and puts its own interface address (for example 192.168.10.1) in the packet. The server compares that address with its pools and answers from the pool whose network contains it. This is why one server can serve many VLANs. The gateway has no pool at all, and the helper command is never needed on the server. The addresses you exclude on the server protect the gateway and the fixed devices, such as the HR manager PC, from being leased to someone else.'
+          },
+          {
+            type: 'paragraph',
+            text:
+              'The access policy is a different problem. All traffic between VLANs passes through R1, so R1 is where you filter. An extended ACL should sit as close to the source as possible, so you apply it inbound on the sub-interface of the source VLAN. An ACL is read from top to bottom and the first match wins, so in HR_IN the order is the whole trick: deny Finance first, then permit the manager PC, then deny IT and Sales. The last line, permit ip any any, is essential, because every ACL ends with an invisible deny. DHCP is not affected, because the client broadcast comes from 0.0.0.0 and matches none of the deny lines. One more thing to observe: ACLs are stateless. A ping from IT-Admin to HR-Staff leaves IT without trouble, but the reply comes from HR and is blocked by HR_IN. So the ping fails in both directions.'
+          },
+
+          { type: 'heading', text: 'Verification' },
+          {
+            type: 'bullets',
+            items: [
+              'show vlan brief on SW1: four VLANs, each PC port in the correct VLAN. show interfaces trunk: e0/0 carries VLANs 10,20,30,40.',
+              'ping 10.0.0.2 from R1: replies.',
+              'show run interface e0/0.10 on R1: gateway 192.168.10.1 and ip helper-address 10.0.0.2.',
+              'show ip dhcp pool on SRV: four pools. show ip dhcp binding: four leases, none of them .1 to .20, and none for VPC1.',
+              'show ip on each PC: address, mask, gateway .1 and DNS 8.8.8.8 match its VLAN.',
+              'Before the ACLs: every ping between departments works.',
+              'Requirement 1: VPC3 (IT) to VPC5 (Finance) fails, VPC4 (Sales) to VPC5 works.',
+              'Requirement 2: VPC1 (HR manager) to VPC3 and VPC4 works, VPC2 (HR staff) to VPC3 and VPC4 fails, VPC1 to VPC5 fails.',
+              'show access-lists on R1: two ACLs with counters that grow while you test.',
+            ]
+          },
+        ],
+        quickReference: [
+          { label: 'Office', value: '192.168.XX.0/24 (XX = VLAN), gateway .1 on R1' },
+          { label: 'DHCP server', value: 'SRV 10.0.0.2, four pools' },
+          { label: 'Access port', value: 'switchport mode access, switchport access vlan <id>' },
+          { label: 'Trunk', value: 'switchport trunk encapsulation dot1q, switchport mode trunk' },
+          { label: 'Sub-interface', value: 'interface e0/0.<id>, encapsulation dot1Q <id>, ip address <ip> <mask>' },
+          { label: 'Relay agent', value: 'ip helper-address 10.0.0.2 (on every gateway sub-interface)' },
+          { label: 'Exclude addresses', value: 'ip dhcp excluded-address <first> <last>' },
+          { label: 'DHCP pool', value: 'ip dhcp pool <name>, network, default-router, dns-server, domain-name, lease' },
+          { label: 'Static VPC', value: 'ip <ip>/<prefix> <gateway>' },
+          { label: 'VPC DHCP', value: 'ip dhcp (release with ip dhcp -r)' },
+          { label: 'Extended ACL', value: 'ip access-list extended <name>, then deny | permit ip <src> <wildcard> <dst> <wildcard>' },
+          { label: 'Single host', value: 'permit ip host <ip> any' },
+          { label: 'Apply ACL', value: 'ip access-group <name> in (on the sub-interface of the source VLAN)' },
+          { label: 'Policy', value: 'HR and IT deny Finance; HR denies IT and Sales except the manager PC; end with permit ip any any' },
+          { label: 'Check DHCP', value: 'show ip dhcp binding, show ip dhcp pool' },
+          { label: 'Check ACL', value: 'show access-lists, show ip interface <int> | include access list' },
+        ],
       }
       //   {
       // slug: 'mls-eigrp-ospf-lab',

@@ -50,6 +50,7 @@ import {
   globalX as routerGlobalX,
 } from "./Router";
 import { dhcpGlobalX, dhcpPoolX, dhcpPrivX, renderDhcp } from "@/components/labcp/Dhcp";
+import { aclGlobalX, aclModeX, aclIfX, aclPrivX, renderAcls, ifAcl } from "@/components/labcp/Acl";
 import {
   routingGlobalX,
   routingPrivX,
@@ -124,6 +125,7 @@ export function renderSwitch(d: Dev): string[] {
       if ((i as any).routed) L.push(" no switchport");
       L.push(i.ip ? ` ip address ${i.ip} ${i.mask}` : " no ip address");
       i.helper?.forEach((h) => L.push(` ip helper-address ${h}`));
+      L.push(...ifAcl(i));
       L.push(...renderIfExtra(i)); // Shows OSPF interface config
     } else {
       // If it's a port-channel, print the channel-group logic
@@ -154,6 +156,7 @@ export function renderSwitch(d: Dev): string[] {
     );
   if (d.routes.length) L.push("!");
   L.push(...renderRouting(d)); // Shows "router ospf", "network", etc.
+  L.push(...renderAcls(d));
   if (d.gw) L.push(`ip default-gateway ${d.gw}`, "!");
   if (d.sec.banner) L.push(`banner motd ^C${d.sec.banner}^C`, "!");
   const s = d.sec;
@@ -460,6 +463,7 @@ const globalX: E[] = [
   ["spanning-tree <*>", () => {}],
   ...vtpGlobalX, // if you added VTP
   ...dhcpGlobalX,
+  ...aclGlobalX,
   ...routerGlobalX, // Brings in "router ospf",
   ...routingGlobalX, // Brings in OSPF/EIGRP global
 ];
@@ -813,8 +817,9 @@ const privX: E[] = [
   ["show ip route <x>", showRouteArg, "Filter: static | connected | address"],
   ...dhcpPrivX,
   ...vtpPrivX,
+  ...aclPrivX,
 ];
-const priv = [...sh.priv, ...privX, ...echPrivX];
+const priv = [...sh.priv, ...routingPrivX, ...privX, ...echPrivX];
 export const switchTables = (m: string): E[] => {
   switch (m) {
     case "user":
@@ -822,19 +827,21 @@ export const switchTables = (m: string): E[] => {
     case "priv":
       return [
         ...priv,
-        ...routingPrivX,
         ...sh.user.filter((e) => e[0] !== "enable"),
       ];
     case "config":
       return [...globalX, ...sh.global];
     case "config-if":
-      return [...ifX, ...echIfX, ...routingIfX, ...sh.ifc, ...globalX, ...sh.global];
+      return [...ifX, ...aclIfX, ...echIfX, ...routingIfX, ...sh.ifc, ...globalX, ...sh.global];
     case "config-line":
       return [...sh.line, ...globalX, ...sh.global];
     case "config-vlan":
       return [...vlanX, ...globalX, ...sh.global];
     case "config-dhcp":
       return [...dhcpPoolX, ...globalX, ...sh.global];
+    case "config-std-nacl":
+    case "config-ext-nacl":
+      return [...aclModeX, ...globalX, ...sh.global];
     case "config-router-rip":
       return [...ripX, ...routingGlobalX, ...globalX, ...sh.global];
     case "config-router-eigrp":
