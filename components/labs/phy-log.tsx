@@ -13,9 +13,9 @@
  * Every device starts in its factory state. Click a device in the PHYSICAL diagram → console.
  * Needs NetLab / Cable / Note from netsim.tsx, plus Router and Switch components.
  */
-import { NetLab, Cable, Note } from "@/components/simulator/netsim";
-import Router from "@/components/simulator/Router";
-import Switch from "@/components/simulator/Switch";import { useState } from "react";
+import { NetLab, Cable, Note } from "@/components/simulator/lab_components/netsim";
+import Router from "@/components/simulator/lab_components/Router";
+import Switch from "@/components/simulator/lab_components/Switch";import { useState } from "react";
 import { Copy, Check, Play, Zap } from "lucide-react";
 
 const FONT = "13px/1.5 ui-sans-serif,system-ui,sans-serif";

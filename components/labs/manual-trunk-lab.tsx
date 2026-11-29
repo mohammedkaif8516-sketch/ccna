@@ -10,8 +10,9 @@
  * Every device starts in its factory state. Click a device → console. Do the lab for real.
  * Needs NetLab / Cable / Note from netsim.tsx, plus Switch and VPC components.
  */
-import { NetLab, Cable, Note } from "@/components/simulator/netsim";
-import Switch from "@/components/simulator/Switch"; import VPC from "@/components/simulator/VPC";
+import { NetLab, Cable, Note } from "@/components/simulator/lab_components/netsim";
+import Switch from "@/components/simulator/lab_components/Switch"; import VPC from "@/components/simulator/lab_components/VPC";
+
 
 import { useState } from "react";
 import { Copy, Check, Play, Zap } from "lucide-react";

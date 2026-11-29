@@ -8,9 +8,11 @@
  *
  * To build another lab, copy this file: change the coordinates, the <Cable>s and the notes.
  */
-import { NetLab, Cable, Note } from "@/components/simulator/netsim";
-import Router from "@/components/simulator/Router";
-import Switch from "@/components/simulator/Switch"; import VPC from "@/components/simulator/VPC";
+import { NetLab, Cable, Note } from "@/components/simulator/lab_components/netsim";
+import Router from "@/components/simulator/lab_components/Router";
+import Switch from "@/components/simulator/lab_components/Switch"; 
+import VPC from "@/components/simulator/lab_components/VPC";
+
 
 import { useState } from "react";
 import { Copy, Check, Play, Zap } from "lucide-react";

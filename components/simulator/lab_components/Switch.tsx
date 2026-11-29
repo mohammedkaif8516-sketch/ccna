@@ -41,7 +41,7 @@ import {
   ip2n,
   isL3,
   bundleState,
-} from "@/components/simulator/netsim";
+} from "@/components/simulator/lab_components/netsim";
 import {
   ipRoute,
   noRoute,

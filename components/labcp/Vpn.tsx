@@ -26,7 +26,7 @@ import {
   findIf,
   ifUp,
   isIp,
-} from "@/components/simulator/netsim";
+} from "@/components/simulator/lab_components/netsim";
 import { aclPermits } from "./Acl";
 
 const noop: H = () => {};

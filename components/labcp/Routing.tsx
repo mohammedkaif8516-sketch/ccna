@@ -26,7 +26,7 @@ import {
   type H,
   type Iface,
   type RE,
-} from "@/components/simulator/netsim";
+} from "@/components/simulator/lab_components/netsim";
 
 const noop: H = () => {};
 const int = (s: string, lo: number, hi: number) => {

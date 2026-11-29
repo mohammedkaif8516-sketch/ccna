@@ -17,9 +17,10 @@
  * MLS1 uses the Switch component: it must run a Layer 3 switch image (ip routing, no switchport, interface vlan).
  * Device ids are unique because the "netlab:run" event is global.
  */
-import { NetLab, Cable, Note } from "@/components/simulator/netsim";
-import Router from "@/components/simulator/Router";
-import Switch from "@/components/simulator/Switch"; import VPC from "@/components/simulator/VPC";
+import { NetLab, Cable, Note } from "@/components/simulator/lab_components/netsim";
+import Router from "@/components/simulator/lab_components/Router";
+import Switch from "@/components/simulator/lab_components/Switch"; import VPC from "@/components/simulator/lab_components/VPC";
+
 
 import { useState } from "react";
 import { Copy, Check, Play } from "lucide-react";

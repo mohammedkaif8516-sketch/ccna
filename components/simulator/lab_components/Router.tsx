@@ -38,7 +38,7 @@ import {
   shortIf,
   classLen,
   ip2n,
-} from "@/components/simulator/netsim";
+} from "@/components/simulator/lab_components/netsim";
 import { dhcpGlobalX, dhcpPoolX, dhcpPrivX, renderDhcp } from "@/components/labcp/Dhcp";
 
 import {

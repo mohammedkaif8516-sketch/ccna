@@ -11,9 +11,10 @@
  * Note: this lab needs `router rip`, `version 2`, `network`, `no auto-summary`, `show ip route rip`
  * and `show ip protocols` support in the router engine, and the RIP routes must carry their masks.
  */
-import { NetLab, Cable, Note } from "@/components/simulator/netsim";
-import Router from "@/components/simulator/Router";
-import Switch from "@/components/simulator/Switch"; import VPC from "@/components/simulator/VPC";
+import { NetLab, Cable, Note } from "@/components/simulator/lab_components/netsim";
+import Router from "@/components/simulator/lab_components/Router";
+import Switch from "@/components/simulator/lab_components/Switch"; import VPC from "@/components/simulator/lab_components/VPC";
+
 
 import { useState } from "react";
 import { Copy, Check, Play, Zap } from "lucide-react";

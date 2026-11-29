@@ -17,7 +17,7 @@ import {
   hooks,
   isIp,
   ip2n,
-} from "@/components/simulator/netsim";
+} from "@/components/simulator/lab_components/netsim";
 
 const noop: H = () => {};
 const PORTS: Record<string, number> = {

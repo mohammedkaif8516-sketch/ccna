@@ -14,9 +14,9 @@
  * `show ip eigrp neighbors|topology`, `show ip route eigrp` (D routes, AD 90), loopback interfaces,
  * a router with an Ethernet1/0 port (R3) and a switch with 4 ports (SW9).
  */
-import { NetLab, Cable, Note } from "@/components/simulator/netsim";
-import Router from "@/components/simulator/Router";
-import Switch from "@/components/simulator/Switch";import { useState } from "react";
+import { NetLab, Cable, Note } from "@/components/simulator/lab_components/netsim";
+import Router from "@/components/simulator/lab_components/Router";
+import Switch from "@/components/simulator/lab_components/Switch";import { useState } from "react";
 import { Copy, Check, Play, Zap } from "lucide-react";
 
 /* ───────────────────────────── Answer key data ───────────────────────────── */

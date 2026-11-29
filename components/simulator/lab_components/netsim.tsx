@@ -3286,6 +3286,7 @@ export function NetLab({
       };
       const d = store.get().devs[device];
       if (!d) return;
+      setTabs((t) => (t.includes(device) ? t : [...t, device]));
       setActive(device); // open that device's tab
 
       const cli = d.session.cli;

@@ -9,9 +9,10 @@
  * Click a device → console. Address everything, then steer VPC9 → VPC11 over the top (R2)
  * and the reply VPC11 → VPC9 along the bottom (R4).
  */
-import { NetLab, Cable, Note } from "@/components/simulator/netsim";
-import Router from "@/components/simulator/Router";
-import Switch from "@/components/simulator/Switch"; import VPC from "@/components/simulator/VPC";
+import { NetLab, Cable, Note } from "@/components/simulator/lab_components/netsim";
+import Router from "@/components/simulator/lab_components/Router";
+import Switch from "@/components/simulator/lab_components/Switch"; import VPC from "@/components/simulator/lab_components/VPC";
+
 
 import { useState } from "react";
 import { Copy, Check, Play, Zap } from "lucide-react";
@@ -40,6 +41,8 @@ const ANSWER_KEY: KeyDevice[] = [
       L("ip route 192.168.10.64 255.255.255.192 10.10.10.2", "R2 LAN, direct neighbour"),
       L("ip route 192.168.10.128 255.255.255.192 10.10.10.2", "R3 LAN: forward path goes over the top (R2)"),
       L("ip route 192.168.10.192 255.255.255.192 10.10.10.13", "R4 LAN, direct neighbour"),
+      L("ip route 10.10.10.4 255.255.255.252 10.10.10.2", "R2–R3 transit link, via R2"),
+      L("ip route 10.10.10.8 255.255.255.252 10.10.10.13", "R3–R4 transit link, via R4"),
     ],
   },
   {
@@ -58,6 +61,8 @@ const ANSWER_KEY: KeyDevice[] = [
       L("ip route 192.168.10.0 255.255.255.192 10.10.10.1", "R1 LAN"),
       L("ip route 192.168.10.128 255.255.255.192 10.10.10.6", "R3 LAN"),
       L("ip route 192.168.10.192 255.255.255.192 10.10.10.6", "R4 LAN: goes via R3, the reply comes back via R1"),
+      L("ip route 10.10.10.12 255.255.255.252 10.10.10.1", "R1–R4 transit link, via R1"),
+      L("ip route 10.10.10.8 255.255.255.252 10.10.10.6", "R3–R4 transit link, via R3"),
     ],
   },
   {
@@ -76,6 +81,8 @@ const ANSWER_KEY: KeyDevice[] = [
       L("ip route 192.168.10.0 255.255.255.192 10.10.10.10", "R1 LAN: the reply goes under (R4), not back through R2"),
       L("ip route 192.168.10.64 255.255.255.192 10.10.10.5", "R2 LAN"),
       L("ip route 192.168.10.192 255.255.255.192 10.10.10.10", "R4 LAN"),
+      L("ip route 10.10.10.0 255.255.255.252 10.10.10.5", "R1–R2 transit link, via R2"),
+      L("ip route 10.10.10.12 255.255.255.252 10.10.10.5", "R1–R4 transit link, via R2"),
     ],
   },
   {
@@ -94,6 +101,8 @@ const ANSWER_KEY: KeyDevice[] = [
       L("ip route 192.168.10.0 255.255.255.192 10.10.10.14", "R1 LAN"),
       L("ip route 192.168.10.64 255.255.255.192 10.10.10.14", "R2 LAN: via R1 (the request came via R3, so this pair is asymmetric too)"),
       L("ip route 192.168.10.128 255.255.255.192 10.10.10.9", "R3 LAN"),
+      L("ip route 10.10.10.0 255.255.255.252 10.10.10.14", "R1–R2 transit link, via R1"),
+      L("ip route 10.10.10.4 255.255.255.252 10.10.10.9", "R2–R3 transit link, via R3"),
     ],
   },
   { id: "VPC9", kind: "pc", lines: [L("ip 192.168.10.10/26 192.168.10.1")] },
