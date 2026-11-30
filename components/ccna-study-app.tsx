@@ -53,7 +53,17 @@ import { ThreeTierArchitecture } from "@/components/summaries/3-tier-summary";
 import { VerticalSubnetLine } from "@/components/simulator/vertical-subnet-line";
 import { SubnetPlanner } from "@/components/simulator/subnet-plannet";
 import RipVersions from "@/components/simulator/rip-versions";
-import DhcpRelayAclLab from "./labs/dhcp-simple-lab";
+import DhcpRelayAclLab from "@/components/labs/dhcp-simple-lab";
+import TypesOfCommunication from "@/components/simulator/types-comm";
+import IPv4VsIPv6Basics from "@/components/simulator/ipv4vsv6";
+import IanaHierarchy from "@/components/simulator/iana-hierarchy";
+import PacketMtuMss from "@/components/simulator/packet-mtu-mss";
+import TcpVsUdp from "@/components/simulator/tcpvsudp";
+import TcpFlags from "@/components/simulator/tcp-flags";
+import ProtocolAndPortNumbers from "@/components/simulator/protocols-port";
+import CiscoBootSequence from "@/components/simulator/ciscobootsequence";
+import RouterMemoryTypes from "@/components/simulator/router-memory-types";
+
 
 // ═══════════════════════════════════════════════════════════════
 // LAZY LOADED COMPONENTS
@@ -145,6 +155,18 @@ const PhysicalLayer = lazy(() => import("./simulator/physical-layer"));
 const Hubs = lazy(() => import("./simulator/hubs"));
 const Switches = lazy(() => import("./simulator/switches"));
 const Routers = lazy(() => import("./simulator/Routers"));
+const RipVersions = lazy(() => import("@/components/simulator/rip-versions"));
+const DhcpRelayAclLab = lazy(() => import("@/components/labs/dhcp-simple-lab"));
+const TypesOfCommunication = lazy(() => import("@/components/simulator/types-comm"));
+const IPv4VsIPv6Basics = lazy(() => import("@/components/simulator/ipv4vsv6"));
+const IanaHierarchy = lazy(() => import("@/components/simulator/iana-hierarchy"));
+const PacketMtuMss = lazy(() => import("@/components/simulator/packet-mtu-mss"));
+const TcpVsUdp = lazy(() => import("@/components/simulator/tcpvsudp"));
+const TcpFlags = lazy(() => import("@/components/simulator/tcp-flags"));
+const ProtocolAndPortNumbers = lazy(() => import("@/components/simulator/protocols-port"));
+const CiscoBootSequence = lazy(() => import("@/components/simulator/ciscobootsequence"));
+const RouterMemoryTypes = lazy(() => import("@/components/simulator/router-memory-types"));
+
 // ─────────────────────────────────────────────────────────────
 // Animations preference (hydration-safe)
 // ─────────────────────────────────────────────────────────────
@@ -395,7 +417,7 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "switches-mac-cam-tables-intelligent-forwarding-manageable-vs-non-manageable-layer-2-vs-layer-3-mls-asic":
     Switches,
   "routers-routing-tables-l3-forwarding-decisions": Routers,
-  "types-of-communication-unicast-multicast-broadcast-anycast": Switches,
+  "types-of-communication-unicast-multicast-broadcast-anycast": TypesOfCommunication,
   "packet-flow-between-networks-forward-path": RoutedPacketFlow,
   "packet-flow-between-networks-reply-path": ReplyPacketFlow,
   "dhcp-dora-process-frame-structure": DoraExplorer,
@@ -457,6 +479,14 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   firewalls: Section11SecurityOutro,
   "ripv1-classful-broadcast-vs-ripv2-classless-multicast-224-0-0-9":RipVersions,
   "dhcp-relay-acl-office-lab":DhcpRelayAclLab,
+  "ipv4-vs-ipv6-basics-memory-units":IPv4VsIPv6Basics,
+  "iana-internet-assigned-numbers-authority-hierarchy":IanaHierarchy,
+  "packet-structure-mtu-mss-negotiation":PacketMtuMss,
+  "tcp-vs-udp-characteristics":TcpVsUdp,
+  "tcp-flags-syn-ack-fin-psh-urg-rst":TcpFlags,
+  "protocol-numbers-and-port-ranges-well-known-registered-ephemeral":ProtocolAndPortNumbers,
+  "cisco-booting-sequence-post-bootstrap-ios-loading-configuration-loading":CiscoBootSequence,
+  "router-memory-types-rom-ram-nvram-flash":RouterMemoryTypes,
 
   // ── Section groups (one component, several slugs) ──
   ...group(Section01Intro, [
