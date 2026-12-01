@@ -7311,6 +7311,363 @@ TRANSLATION TABLE:
           { label: 'Disable STP on Port', value: 'no spanning-tree vlan <vlan-list> (interface config)' }
         ]
       },
+      
+  {
+    slug: 'stp-manipulation-root-bridge-cost-port-priority',
+    title: 'STP Manipulation: Root Bridge, Cost & Port-Priority',
+    group: 'STP',
+    description: 'Disable STP per VLAN, manipulate Root Bridge election, Root Port election (cost), port-priority, and change the spanning tree mode.',
+    blocks: [
+      { type: 'heading', text: '1. Disabling STP (PVST)' },
+      {
+        type: 'code',
+        text: `! Globally
+# no spanning-tree vlan <1-4094>        ! All VLANs
+# no spanning-tree vlan 10,20,30-40     ! Range of VLANs
+# no spanning-tree vlan 10              ! A specific VLAN
+
+! On a Switchport
+# int <int name>
+# no spanning-tree vlan <1-4094>
+# no sh
+# ex`
+      },
+      { type: 'heading', text: '2. Root Bridge Manipulation' },
+      {
+        type: 'bullets',
+        items: [
+          'Root Bridge is elected based on two criteria: lowest priority and lowest MAC address.',
+          'Default priority is 32768, so the MAC address is used by default.',
+          'On the primary Root Bridge, configure the lowest possible priority (0) to prevent Root Bridge takeover attacks.',
+          'Priority values must be multiples of 4096 (e.g., 0, 4096, 8192).'
+        ]
+      },
+      {
+        type: 'code',
+        text: `! Method 1: Manual Priority
+# spanning-tree vlan <1-4094> priority <value>
+# spanning-tree vlan 10,20,30 priority 0
+
+! Method 2: Root Macro
+# spanning-tree vlan <1-4094> root primary      ! Sets priority to 24576 (32768 - 4096 - 4096)
+# spanning-tree vlan <1-4094> root secondary    ! Sets priority to 28672 (32768 - 4096)`
+      },
+      { type: 'heading', text: '3. Root Port Election (Cost Manipulation)' },
+      {
+        type: 'bullets',
+        items: [
+          'Root Port is elected based on the lowest interface cost.',
+          'Manipulate the election by raising the cost value on the interface.',
+          'Example: raising the SW1–SW3 cost to 250 makes the SW3–SW2–SW1 path the best path (RP cost 200).'
+        ]
+      },
+      {
+        type: 'code',
+        text: `# int <name>
+# spanning-tree vlan <1-4094 | 10,20,30 | 10> cost <value>   ! e.g., 250
+# no sh
+# ex`
+      },
+      { type: 'heading', text: '4. Port-Priority Manipulation' },
+      {
+        type: 'bullets',
+        items: [
+          'Default port priority is 128.',
+          'Manipulate the election by lowering the port priority on the interface.',
+          'Example: SW1 connects to SW2 via dual links (0/0 and 0/1). Lowering the priority to 100 on 0/1 makes it the Root Port and 0/0 (128) the Blocking Port.'
+        ]
+      },
+      {
+        type: 'code',
+        text: `# interface <name>   ! e.g., 0/0
+# spanning-tree vlan <1-4094 | 10,20,30 | 10> port-priority <value>   ! e.g., 100`
+      },
+      { type: 'heading', text: '5. Changing Spanning Tree Mode' },
+      {
+        type: 'bullets',
+        items: [
+          'Default STP on other vendors is CST, while Cisco default is PVST+.',
+          'Most multivendor environments require faster convergence, so RST is widely used.'
+        ]
+      },
+      {
+        type: 'code',
+        text: `# spanning-tree mode <cst / rst / mst>`
+      }
+    ],
+    diagrams: [
+      {
+        src: '/diagrams/stp_cost_manipulation.png',
+        alt: 'SW1, SW2, SW3 triangle with SW1–SW3 cost raised to 250, making SW3–SW2–SW1 the best path (RP 200).',
+        caption: 'Cost manipulation: raising the SW1–SW3 cost shifts the Root Port on SW3.'
+      },
+      {
+        src: '/diagrams/stp_port_priority.png',
+        alt: 'SW1 connected to SW2 via dual links 0/0 and 0/1; priority 100 on 0/1 makes it the Root Port and 0/0 (128) the Blocking Port.',
+        caption: 'Port-priority manipulation on dual links between SW1 and SW2.'
+      }
+    ],
+    quickReference: [
+      { label: 'Default Bridge Priority', value: '32768' },
+      { label: 'Priority Increment', value: 'Multiples of 4096' },
+      { label: 'Root Primary Macro', value: '24576' },
+      { label: 'Root Secondary Macro', value: '28672' },
+      { label: 'Default Port Priority', value: '128' },
+      { label: 'Cisco Default Mode', value: 'PVST+' }
+    ]
+  },
+
+  {
+    slug: 'stp-convergence-portfast-uplinkfast-backbonefast',
+    title: 'STP Convergence: PortFast, UplinkFast & BackboneFast',
+    group: 'STP',
+    description: 'Reduce STP convergence time using PortFast, UplinkFast and BackboneFast.',
+    blocks: [
+      { type: 'heading', text: 'Spanning Tree Convergence Technologies' },
+      {
+        type: 'bullets',
+        items: [
+          'A 50-second outage in STP (30s Forward Delay + 20s Max-Age) is unacceptable in most networks.',
+          'RST avoids the 30s Forward Delay, but the 20s Max-Age still remains.',
+          'Three convergence technologies were developed to solve this: PortFast, UplinkFast and BackboneFast.'
+        ]
+      },
+      { type: 'heading', text: '(i) PortFast' },
+      {
+        type: 'bullets',
+        items: [
+          'Allows an access port to bypass the Listening and Learning states and move directly to Forwarding.',
+          'Clients do not have to wait 30 seconds.'
+        ]
+      },
+      {
+        type: 'code',
+        text: `! Method 1: Globally (all access ports)
+(conf)# spanning-tree portfast default
+
+! Method 2: Single Interface
+(conf)# interface <name>   ! e.g., f0/0
+# spanning-tree portfast
+# no sh
+# exit
+
+! Verification
+# show interface <name>
+# show spanning-tree interface
+# show run interface <name>`
+      },
+      { type: 'heading', text: '(ii) UplinkFast' },
+      {
+        type: 'bullets',
+        items: [
+          'Holds a blocking port in a standby state.',
+          'If the Root Port fails (direct link failure), the blocking port (lowest cost if multiple exist) transitions immediately to Forwarding.',
+          'Enabled on all switches except the Root Bridge (no blocking ports on the Root Bridge).',
+          'Disabled by default.'
+        ]
+      },
+      {
+        type: 'code',
+        text: `(conf)# spanning-tree uplinkfast   ! Applies to all VLANs`
+      },
+      { type: 'heading', text: '(iii) BackboneFast' },
+      {
+        type: 'bullets',
+        items: [
+          'Provides faster convergence for indirect link failures.',
+          'Skips the Max-Age timer before transitioning a blocking port to Forwarding.',
+          'Disabled by default; enable globally for all VLANs.'
+        ]
+      },
+      {
+        type: 'code',
+        text: `(conf)# spanning-tree backbonefast   ! Applies to all VLANs`
+      }
+    ],
+    diagrams: [
+      {
+        src: '/diagrams/stp_uplinkfast.png',
+        alt: 'SW1 (Root), SW2, SW3; the direct RP link SW1–SW3 fails and the Blocking Port on SW3 immediately moves to Forwarding.',
+        caption: 'UplinkFast: direct link failure, blocking port moves to Forwarding immediately.'
+      },
+      {
+        src: '/diagrams/stp_backbonefast.png',
+        alt: 'SW1, SW2, SW3; an indirect link fails and SW3 skips Max-Age and transitions its Blocking Port to Forwarding.',
+        caption: 'BackboneFast: indirect link failure, Max-Age is skipped.'
+      }
+    ],
+    quickReference: [
+      { label: 'Classic STP Outage', value: '50s (30s Forward Delay + 20s Max-Age)' },
+      { label: 'PortFast', value: 'Access ports skip Listening/Learning' },
+      { label: 'UplinkFast', value: 'Direct failure; all switches except Root' },
+      { label: 'BackboneFast', value: 'Indirect failure; skips Max-Age' },
+      { label: 'UplinkFast / BackboneFast Default', value: 'Disabled' }
+    ]
+  },
+
+  {
+    slug: 'mst-multiple-spanning-tree-configuration',
+    title: 'MST: Multiple Spanning Tree Configuration',
+    group: 'STP',
+    description: 'MST criteria, instance-to-VLAN mapping, configuration steps and verification commands.',
+    blocks: [
+      { type: 'heading', text: 'MST (Multiple Spanning Tree)' },
+      {
+        type: 'bullets',
+        items: [
+          'The following criteria must be identical on every switch:',
+          '1. Same MST Name.',
+          '2. Same MST Revision Number.',
+          '3. Same Instance-to-VLAN mapping.'
+        ]
+      },
+      { type: 'heading', text: 'Step 1: Configure MST Parameters (Identical on All Switches)' },
+      {
+        type: 'code',
+        text: `(conf)# spanning-tree mst configuration
+(conf-mst)# name <name>
+# revision <no>
+# instance 1 vlan 10,20,30
+# instance 2 vlan 40,50,60
+# instance 3 vlan 70,80,90
+# exit`
+      },
+      { type: 'heading', text: 'Step 2: Change STP Mode to MST' },
+      {
+        type: 'code',
+        text: `(conf)# spanning-tree mode mst`
+      },
+      { type: 'heading', text: 'Verification' },
+      {
+        type: 'code',
+        text: `# show spanning-tree mst
+# show spanning-tree mst configuration
+# show spanning-tree
+# show spanning-tree interface
+# show run | section mst`
+      }
+    ],
+    diagrams: [],
+    quickReference: [
+      { label: 'MST Match Criteria', value: 'Name + Revision + Instance-to-VLAN mapping' },
+      { label: 'Enable MST', value: 'spanning-tree mode mst' },
+      { label: 'MST Config Mode', value: 'spanning-tree mst configuration' },
+      { label: 'Verify Config', value: 'show spanning-tree mst configuration' }
+    ]
+  },
+
+  {
+    slug: 'l2-security-root-guard-bpdu-guard-bpdu-filter-troubleshooting',
+    title: 'L2 Security: Root Guard, BPDU Guard, BPDU Filter & STP Troubleshooting',
+    group: 'STP',
+    description: 'Protect spanning tree using Root Guard, BPDU Guard and BPDU Filter, plus STP troubleshooting commands and loop verification.',
+    blocks: [
+      { type: 'heading', text: 'L2 Security: Protecting Spanning Tree' },
+      {
+        type: 'bullets',
+        items: [
+          'STP is vulnerable because it builds its topology database via BPDUs and elects the Root Bridge based on the lowest Bridge ID.',
+          'Three protection technologies (all disabled by default): Root Guard, BPDU Guard and BPDU Filter.'
+        ]
+      },
+      { type: 'heading', text: '(1) Root Guard' },
+      {
+        type: 'bullets',
+        items: [
+          'Prevents an unauthorised switch from advertising itself as the Root Bridge.',
+          'Configured on the uplink ports of the Root Bridge.',
+          'If an unauthorised Superior BPDU is received, the port is placed in root-inconsistent state.'
+        ]
+      },
+      {
+        type: 'code',
+        text: `(conf)# interface <name>
+# spanning-tree guard root
+# no shutdown
+# exit`
+      },
+      { type: 'heading', text: '(2) BPDU Guard' },
+      {
+        type: 'bullets',
+        items: [
+          'Enabled on access ports (which connect to clients and should never receive BPDUs).',
+          'If an unauthorised switch is connected and sends a BPDU, the switch immediately places the port into err-disabled state.',
+          'The port can still send out BPDUs.',
+          'Works with PortFast.'
+        ]
+      },
+      {
+        type: 'code',
+        text: `! Globally (all access ports)
+(conf)# spanning-tree portfast bpduguard default
+
+! Interface basis
+(conf)# interface <name>   ! e.g., f0/0
+# spanning-tree portfast
+# spanning-tree bpduguard enable
+# no shut
+# exit`
+      },
+      { type: 'heading', text: '(3) BPDU Filter' },
+      {
+        type: 'bullets',
+        items: [
+          'Blocks/filters incoming and outgoing BPDUs.',
+          'Does not err-disable the port.'
+        ]
+      },
+      {
+        type: 'code',
+        text: `! Globally
+(conf)# spanning-tree portfast bpdufilter default
+
+! Interface basis
+(conf)# interface <name>   ! e.g., f0/0
+# spanning-tree bpdufilter enable
+# no shut
+# exit`
+      },
+      { type: 'heading', text: 'Troubleshooting Spanning Tree' },
+      {
+        type: 'code',
+        text: `# show spanning-tree
+# show spanning-tree detail
+# show spanning-tree interface
+# show spanning-tree interface <name>   ! e.g., f0/0
+# show spanning-tree root
+# show spanning-tree inconsistentports`
+      },
+      { type: 'heading', text: 'Q. How to verify if there is a loop in the topology?' },
+      {
+        type: 'bullets',
+        items: [
+          'Check the MAC address table for duplicate MAC addresses.',
+          'Check for TCN flags overflowing.'
+        ]
+      }
+    ],
+    diagrams: [
+      {
+        src: '/diagrams/stp_root_guard.png',
+        alt: 'SW1 with Root Guard on its uplinks; an attacker switch on SW2 sends a Superior BPDU and SW1 puts the port in root-inconsistent state.',
+        caption: 'Root Guard: superior BPDU received, port goes root-inconsistent.'
+      },
+      {
+        src: '/diagrams/stp_bpdu_guard.png',
+        alt: 'Attacker switch connected to a SW2 access port sends a BPDU and the port moves to err-disabled.',
+        caption: 'BPDU Guard: BPDU received on an access port, port goes err-disabled.'
+      }
+    ],
+    quickReference: [
+      { label: 'Root Guard', value: 'Root Bridge uplinks; root-inconsistent' },
+      { label: 'BPDU Guard', value: 'Access ports; err-disabled' },
+      { label: 'BPDU Filter', value: 'Filters BPDUs in/out; no err-disable' },
+      { label: 'Default State', value: 'All three disabled' },
+      { label: 'Find Blocked Ports', value: 'show spanning-tree inconsistentports' },
+      { label: 'Loop Indicators', value: 'Duplicate MACs; TCN overflow' }
+    ]
+  },
+
 
 
 

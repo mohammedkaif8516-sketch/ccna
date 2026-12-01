@@ -52,17 +52,7 @@ import { PacketFlowSummary } from "@/components/summaries/packet-flow-summary";
 import { ThreeTierArchitecture } from "@/components/summaries/3-tier-summary";
 import { VerticalSubnetLine } from "@/components/simulator/vertical-subnet-line";
 import { SubnetPlanner } from "@/components/simulator/subnet-plannet";
-import RipVersions from "@/components/simulator/rip-versions";
-import DhcpRelayAclLab from "@/components/labs/dhcp-simple-lab";
-import TypesOfCommunication from "@/components/simulator/types-comm";
-import IPv4VsIPv6Basics from "@/components/simulator/ipv4vsv6";
-import IanaHierarchy from "@/components/simulator/iana-hierarchy";
-import PacketMtuMss from "@/components/simulator/packet-mtu-mss";
-import TcpVsUdp from "@/components/simulator/tcpvsudp";
-import TcpFlags from "@/components/simulator/tcp-flags";
-import ProtocolAndPortNumbers from "@/components/simulator/protocols-port";
-import CiscoBootSequence from "@/components/simulator/ciscobootsequence";
-import RouterMemoryTypes from "@/components/simulator/router-memory-types";
+ 
 
 
 // ═══════════════════════════════════════════════════════════════
