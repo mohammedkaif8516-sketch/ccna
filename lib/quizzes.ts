@@ -9167,6 +9167,7 @@ export const quizzes: Quiz[] = [
     }
   ]
 },
+
 {
   id: "stp",
   topicSlug: "switching-vlans-and-trunking",
@@ -9485,10 +9486,285 @@ export const quizzes: Quiz[] = [
       answer: 1,
       explanation: "On a switch running classic 802.1D STP without edge-port optimization, every newly active port transitions through Listening (15s) and Learning (15s)—a 30-second delay—before forwarding user traffic.",
     },
-  ],
+    {
+      id: "q27",
+      prompt: "Which command disables PVST globally for VLANs 10, 20, and 30 through 40?",
+      options: [
+        "spanning-tree vlan 10,20,30-40 disable",
+        "no spanning-tree mode pvst 10,20,30-40",
+        "no spanning-tree vlan 10,20,30-40",
+        "spanning-tree vlan 10,20,30-40 shutdown",
+      ],
+      answer: 2,
+      explanation: "Global PVST is disabled per VLAN or range using `no spanning-tree vlan 10,20,30-40`. Cisco IOS does not use `disable` or `shutdown` keywords for this command.",
+    },
+    {
+      id: "q28",
+      prompt: "Why should the primary Root Bridge be configured with a priority of 0?",
+      options: [
+        "It is the lowest possible priority and prevents Root Bridge takeover attacks",
+        "It disables BPDU transmission on the Root Bridge to save CPU",
+        "It automatically enables PortFast and UplinkFast on all VLANs",
+        "It forces all other switches to use a default priority of 4096",
+      ],
+      answer: 0,
+      explanation: "Root Bridge election favours the lowest priority, so setting 0 prevents another switch from claiming the Root Bridge role via a lower priority value.",
+    },
+    {
+      id: "q29",
+      prompt: "Which bridge priority value is valid when configuring STP priority manually?",
+      options: [
+        "1024",
+        "10000",
+        "20000",
+        "8192",
+      ],
+      answer: 3,
+      explanation: "Bridge priority values must be multiples of 4096, such as 0, 4096, and 8192. Values like 1024, 10000, and 20000 are rejected by IOS.",
+    },
+    {
+      id: "q30",
+      prompt: "What bridge priority does the macro `spanning-tree vlan 10 root secondary` assign by default?",
+      options: [
+        "24576",
+        "28672",
+        "32768",
+        "4096",
+      ],
+      answer: 1,
+      explanation: "The `root secondary` macro subtracts 4096 once from the default 32768, setting the priority to 28672. `root primary` sets 24576 (32768 - 4096 - 4096).",
+    },
+    {
+      id: "q31",
+      prompt: "In a triangle of SW1 (Root), SW2, and SW3, raising the SW1-SW3 interface cost to 250 causes SW3 to prefer the SW3-SW2-SW1 path (cost 200). Which command applies this cost change on an interface for VLAN 10?",
+      options: [
+        "spanning-tree vlan 10 priority 250",
+        "spanning-tree vlan 10 port-priority 250",
+        "spanning-tree vlan 10 cost 250",
+        "spanning-tree cost vlan 10 250",
+      ],
+      answer: 2,
+      explanation: "Root Port election is manipulated per VLAN on an interface using `spanning-tree vlan <vlan> cost <value>`. Raising the cost makes the alternate lower-cost path preferred.",
+    },
+    {
+      id: "q32",
+      prompt: "SW1 connects to SW2 via dual links 0/0 and 0/1. Both ports start at the default port-priority of 128. How do you make 0/1 the Root Port and 0/0 the Blocking Port?",
+      options: [
+        "Lower the port-priority on interface 0/1 to a value such as 100",
+        "Raise the port-priority on interface 0/1 to a value such as 200",
+        "Lower the bridge priority on SW2 to 100",
+        "Configure `spanning-tree vlan 10 root primary` on interface 0/1",
+      ],
+      answer: 0,
+      explanation: "Port-priority election prefers the lowest value. Lowering 0/1 from the default 128 to 100 makes it win as the Root Port while 0/0 remains blocking.",
+    },
+    {
+      id: "q33",
+      prompt: "Which spanning-tree mode is the Cisco default, and which mode is widely used in multivendor environments for faster convergence?",
+      options: [
+        "CST is Cisco default; PVST+ is used in multivendor environments",
+        "PVST+ is Cisco default; RST is widely used in multivendor environments",
+        "MST is Cisco default; CST is widely used in multivendor environments",
+        "RST is Cisco default; PVST+ is widely used in multivendor environments",
+      ],
+      answer: 1,
+      explanation: "Cisco switches default to PVST+ while other vendors default to CST. In multivendor networks requiring fast convergence, RST is widely deployed.",
+    },
+    {
+      id: "q34",
+      prompt: "What makes up the 50-second outage in classic STP convergence?",
+      options: [
+        "15s Blocking + 35s Forwarding",
+        "20s Forward Delay + 30s Max-Age",
+        "10s Hello + 40s Learning",
+        "30s Forward Delay + 20s Max-Age",
+      ],
+      answer: 3,
+      explanation: "Classic STP convergence takes 50 seconds total: 20 seconds for the Max-Age timer plus 30 seconds for Forward Delay (15s Listening + 15s Learning).",
+    },
+    {
+      id: "q35",
+      prompt: "How does PortFast reduce convergence time for end-user devices?",
+      options: [
+        "It lets access ports bypass Listening and Learning and move straight to Forwarding",
+        "It skips the 20-second Max-Age timer during indirect link failures",
+        "It keeps a backup uplink in standby for immediate Root Port failover",
+        "It disables STP globally across all trunk and access ports",
+      ],
+      answer: 0,
+      explanation: "PortFast allows access ports to skip the 30-second Listening and Learning states so clients do not have to wait to send traffic.",
+    },
+    {
+      id: "q36",
+      prompt: "Where should `spanning-tree uplinkfast` be enabled in a switched topology?",
+      options: [
+        "Only on the Root Bridge",
+        "Only on access ports connected to PCs",
+        "On all switches except the Root Bridge",
+        "Only on trunk ports facing the Root Bridge",
+      ],
+      answer: 2,
+      explanation: "UplinkFast transitions a blocking port immediately to Forwarding on a direct Root Port failure. The Root Bridge has no blocking ports, so UplinkFast is enabled on all non-root switches.",
+    },
+    {
+      id: "q37",
+      prompt: "What is the key difference between UplinkFast and BackboneFast?",
+      options: [
+        "UplinkFast is enabled per interface; BackboneFast is enabled per VLAN",
+        "UplinkFast handles direct link failures; BackboneFast handles indirect link failures by skipping Max-Age",
+        "UplinkFast is enabled by default; BackboneFast is disabled by default",
+        "UplinkFast bypasses Listening and Learning; BackboneFast places ports in err-disabled",
+      ],
+      answer: 1,
+      explanation: "UplinkFast speeds up recovery from direct Root Port failures, whereas BackboneFast speeds up recovery from indirect link failures by skipping the Max-Age timer. Both are disabled by default.",
+    },
+    {
+      id: "q38",
+      prompt: "Which three parameters must be identical on every switch in an MST region?",
+      options: [
+        "MST Name, Bridge Priority, and Native VLAN",
+        "MST Revision Number, Root Bridge MAC, and Hello Timer",
+        "MST Name, VTP Domain, and Instance-to-VLAN mapping",
+        "MST Name, MST Revision Number, and Instance-to-VLAN mapping",
+      ],
+      answer: 3,
+      explanation: "For switches to participate in the same MST region, they must share the exact same MST Name, MST Revision Number, and Instance-to-VLAN mapping.",
+    },
+    {
+      id: "q39",
+      prompt: "Which command enters MST configuration mode to define the region name, revision, and VLAN-to-instance mappings?",
+      options: [
+        "spanning-tree mst configuration",
+        "spanning-tree mode mst",
+        "mst configuration mode",
+        "spanning-tree mst region",
+      ],
+      answer: 0,
+      explanation: "`spanning-tree mst configuration` enters `(conf-mst)#` mode where you set `name`, `revision`, and `instance <id> vlan <list>`. `spanning-tree mode mst` activates MST afterwards.",
+    },
+    {
+      id: "q40",
+      prompt: "Which verification command specifically displays the configured MST name, revision number, and instance-to-VLAN mappings?",
+      options: [
+        "show spanning-tree root",
+        "show spanning-tree inconsistentports",
+        "show spanning-tree mst configuration",
+        "show interface trunk",
+      ],
+      answer: 2,
+      explanation: "`show spanning-tree mst configuration` outputs the MST region name, revision number, and VLAN-to-instance table for verification.",
+    },
+    {
+      id: "q41",
+      prompt: "Where is Root Guard configured, and what happens when an unauthorised Superior BPDU is received on that port?",
+      options: [
+        "On access ports; the port moves to err-disabled",
+        "On uplink ports of the Root Bridge; the port moves to root-inconsistent state",
+        "Globally on all switches; incoming BPDUs are silently dropped",
+        "On non-root switches; the port transitions immediately to Forwarding",
+      ],
+      answer: 1,
+      explanation: "Root Guard (`spanning-tree guard root`) is configured on the Root Bridge's uplink ports. Receiving a Superior BPDU places the port in `root-inconsistent` state to prevent a Root Bridge takeover.",
+    },
+    {
+      id: "q42",
+      prompt: "An unauthorised switch is plugged into an access port protected by BPDU Guard and sends a BPDU. What state does the port enter?",
+      options: [
+        "root-inconsistent",
+        "Blocking",
+        "Listening",
+        "err-disabled",
+      ],
+      answer: 3,
+      explanation: "BPDU Guard immediately puts an access port into `err-disabled` state if any BPDU is received, protecting the STP topology from rogue switches.",
+    },
+    {
+      id: "q43",
+      prompt: "Which command enables BPDU Guard globally on all PortFast-enabled access ports?",
+      options: [
+        "spanning-tree portfast bpduguard default",
+        "spanning-tree bpduguard enable",
+        "spanning-tree guard bpdu default",
+        "spanning-tree portfast default bpduguard",
+      ],
+      answer: 0,
+      explanation: "`spanning-tree portfast bpduguard default` enables BPDU Guard globally for PortFast access ports. `spanning-tree bpduguard enable` is the per-interface command.",
+    },
+    {
+      id: "q44",
+      prompt: "How does BPDU Filter behave differently from BPDU Guard?",
+      options: [
+        "BPDU Filter places the port into root-inconsistent state instead of err-disabled",
+        "BPDU Filter only blocks outgoing BPDUs while allowing incoming BPDUs",
+        "BPDU Filter blocks incoming and outgoing BPDUs without err-disabling the port",
+        "BPDU Filter is enabled by default on all Cisco switch access ports",
+      ],
+      answer: 2,
+      explanation: "BPDU Filter blocks/filters both incoming and outgoing BPDUs and does not err-disable the port. Like Root Guard and BPDU Guard, it is disabled by default.",
+    },
+    {
+      id: "q45",
+      prompt: "Which troubleshooting command lists ports that have been blocked by STP protection features such as Root Guard?",
+      options: [
+        "show spanning-tree root",
+        "show spanning-tree inconsistentports",
+        "show spanning-tree detail",
+        "show run | section mst",
+      ],
+      answer: 1,
+      explanation: "`show spanning-tree inconsistentports` specifically displays interfaces placed in an inconsistent state (such as `root-inconsistent`).",
+    },
+    {
+      id: "q46",
+      prompt: "Which two indicators help you verify that a Layer 2 switching loop is occurring in the topology?",
+      options: [
+        "High PortFast counters and missing MST revision numbers",
+        "Empty MAC address tables and zero BPDU transmissions",
+        "Ports stuck in root-inconsistent state and low CPU usage",
+        "Duplicate MAC addresses in the MAC table and overflowing TCN flags",
+      ],
+      answer: 3,
+      explanation: "A switching loop causes frames to circulate repeatedly, producing duplicate/flapping MAC addresses in the MAC address table and a flood of Topology Change Notification (TCN) flags.",
+    },
+    {
+      id: "q47",
+      prompt: "You configure `spanning-tree portfast bpduguard default` globally, then plug a rogue switch into an access port that does NOT have PortFast enabled. Why does the port stay up instead of going err-disabled?",
+      options: [
+        "Global BPDU Guard only activates on interfaces that are operationally running PortFast",
+        "Global BPDU Guard only applies to trunk ports, not access ports",
+        "BPDU Guard requires Root Guard to be enabled on the same interface first",
+        "BPDU Guard ignores BPDUs unless the rogue switch has a lower MAC address",
+      ],
+      answer: 0,
+      explanation: "The global `spanning-tree portfast bpduguard default` command only protects ports where PortFast is operationally active. Without PortFast on that interface, BPDU Guard never triggers unless enabled directly on the interface.",
+    },
+    {
+      id: "q48",
+      prompt: "An access port was placed into `err-disabled` state by BPDU Guard after someone plugged in a desktop switch. After unplugging the desktop switch, how do you manually restore the port?",
+      options: [
+        "Run `clear spanning-tree counters` in privileged EXEC mode",
+        "Remove `spanning-tree portfast` from the interface",
+        "Enter interface configuration mode and run `shutdown` followed by `no shutdown`",
+        "Wait 50 seconds for Max-Age and Forward Delay to expire automatically",
+      ],
+      answer: 2,
+      explanation: "Unlike `root-inconsistent` (which recovers automatically once superior BPDUs stop), an `err-disabled` port stays down until manually bounced with `shutdown` and `no shutdown` (or until errdisable recovery is configured).",
+    },
+    {
+      id: "q49",
+      prompt: "Why is configuring `spanning-tree bpdufilter enable` on an interface connected to another switch more dangerous than misconfiguring PortFast alone?",
+      options: [
+        "BPDU Filter immediately shuts down all VLANs on the switch",
+        "BPDU Filter ignores all BPDUs on the port, which can create a permanent Layer 2 loop",
+        "BPDU Filter lowers the switch bridge priority to 0 automatically",
+        "BPDU Filter disables MST and reverts the switch to classic CST",
+      ],
+      answer: 1,
+      explanation: "If a PortFast port receives a BPDU, PortFast disables itself and normal STP prevents a loop. Interface-level BPDU Filter ignores all BPDUs unconditionally, effectively disabling STP on that link and risking a permanent loop.",
+    }
+  ]
 },
 ]
-
 
 
 export function quizById(id: string): Quiz | undefined {

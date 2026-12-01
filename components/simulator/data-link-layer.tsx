@@ -223,7 +223,6 @@ export function DataLinkExplorer() {
       </div>
       <div><Button variant="outline" size="sm" onClick={() => setPaused((p) => !p)}>{paused ? "Play animation" : "Pause animation"}</Button></div>
       <div key={id} className="dl-fade flex flex-col gap-2">
-        <p className="text-sm font-semibold" style={{ color: c.color }}>Facts from your notes (tap one)</p>
         {c.notes.map((n, i) => (
           <button key={i} onClick={() => setOpen(open === i ? null : i)} className="rounded-xl border bg-background p-3 text-left text-xs leading-5 transition-colors"
             style={{ borderColor: open === i ? c.color : `${c.color}88` }}>
@@ -278,14 +277,7 @@ export function MacAddressLab() {
         <p className="mt-1 text-xs leading-5 text-muted-foreground">💬 {part.simple}</p>
       </div>
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-semibold" style={{ color: C.PURPLE }}>Facts from your notes (tap one)</p>
-        {MAC_FACTS.map((f, i) => (
-          <button key={f.fact} onClick={() => setOpen(open === i ? null : i)} className="rounded-xl border bg-background p-3 text-left text-xs leading-5 transition-colors"
-            style={{ borderColor: open === i ? C.PURPLE : `${C.PURPLE}88` }}>
-            <span className="font-medium">{f.fact}</span>
-            {open === i && <span className="dl-fade mt-1 block text-muted-foreground">💬 {f.simple}</span>}
-          </button>
-        ))}
+        
       </div>
       <Tip color={C.PURPLE}>Rule: MAC address = 24-bit OUI (manufacturer) + Host ID (device).</Tip>
     </Shell>

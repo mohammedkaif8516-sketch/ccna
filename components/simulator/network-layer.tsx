@@ -230,14 +230,7 @@ export function NetworkLayerExplorer() {
       </div>
       <div><Button variant="outline" size="sm" onClick={() => setPaused((p) => !p)}>{paused ? "Play animation" : "Pause animation"}</Button></div>
       <div key={id} className="nl-fade flex flex-col gap-2">
-        <p className="text-sm font-semibold" style={{ color: c.color }}>Facts from your notes (tap one)</p>
-        {c.notes.map((n, i) => (
-          <button key={i} onClick={() => setOpen(open === i ? null : i)} className="rounded-xl border bg-background p-3 text-left text-xs leading-5 transition-colors"
-            style={{ borderColor: open === i ? c.color : `${c.color}88` }}>
-            <span className="font-medium">{n.fact}</span>
-            {open === i && <span className="nl-fade mt-1 block text-muted-foreground">💬 {n.simple}</span>}
-          </button>
-        ))}
+         
         <div className="flex flex-wrap gap-2">
           {c.examples.map((x) => <Badge key={x} variant="secondary">{x}</Badge>)}
         </div>

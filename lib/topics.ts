@@ -7403,12 +7403,12 @@ TRANSLATION TABLE:
         ],
         diagrams: [
           {
-            src: '/diagrams/stp_cost_manipulation.png',
+            src: '/diagrams/stp_cost_manipulation_wide.png',
             alt: 'SW1, SW2, SW3 triangle with SW1–SW3 cost raised to 250, making SW3–SW2–SW1 the best path (RP 200).',
             caption: 'Cost manipulation: raising the SW1–SW3 cost shifts the Root Port on SW3.'
           },
           {
-            src: '/diagrams/stp_port_priority.png',
+            src: '/diagrams/stp_port_priority_wide.png',
             alt: 'SW1 connected to SW2 via dual links 0/0 and 0/1; priority 100 on 0/1 makes it the Root Port and 0/0 (128) the Blocking Port.',
             caption: 'Port-priority manipulation on dual links between SW1 and SW2.'
           }
@@ -7495,12 +7495,12 @@ TRANSLATION TABLE:
         ],
         diagrams: [
           {
-            src: '/diagrams/stp_uplinkfast.png',
+            src: '/diagrams/stp_uplinkfast_wide.png',
             alt: 'SW1 (Root), SW2, SW3; the direct RP link SW1–SW3 fails and the Blocking Port on SW3 immediately moves to Forwarding.',
             caption: 'UplinkFast: direct link failure, blocking port moves to Forwarding immediately.'
           },
           {
-            src: '/diagrams/stp_backbonefast.png',
+            src: '/diagrams/stp_backbonefast_wide.png',
             alt: 'SW1, SW2, SW3; an indirect link fails and SW3 skips Max-Age and transitions its Blocking Port to Forwarding.',
             caption: 'BackboneFast: indirect link failure, Max-Age is skipped.'
           }
@@ -7664,12 +7664,12 @@ TRANSLATION TABLE:
         ],
         diagrams: [
           {
-            src: '/diagrams/stp_root_guard.png',
+            src: '/diagrams/stp_root_guard_wide.png',
             alt: 'SW1 with Root Guard on its uplinks; an attacker switch on SW2 sends a Superior BPDU and SW1 puts the port in root-inconsistent state.',
             caption: 'Root Guard: superior BPDU received, port goes root-inconsistent.'
           },
           {
-            src: '/diagrams/stp_bpdu_guard.png',
+            src: '/diagrams/stp_bpdu_guard_wide.png',
             alt: 'Attacker switch connected to a SW2 access port sends a BPDU and the port moves to err-disabled.',
             caption: 'BPDU Guard: BPDU received on an access port, port goes err-disabled.'
           }

@@ -50,6 +50,10 @@ import {
 -  18 STP & elections    : switching loops, BPDUs, Bridge ID, 4 elections, costs, Port-ID
 -  19 STP types & states : 7 STP flavours, Spine & Leaf, 5 port states, 3 timers
 -  20 STP BPDUs & config : Configuration vs TCN BPDU flow, disabling STP globally/per-port
+-  21 STP manipulation   : Root Bridge priority/macros, cost, port-priority, STP mode
+-  22 STP convergence    : 50s outage, PortFast, UplinkFast, BackboneFast
+-  23 MST config         : MST match criteria, instance-to-VLAN mapping, verification
+-  24 STP L2 security    : Root Guard, BPDU Guard, BPDU Filter, troubleshooting & loops
 -  Commands              : searchable cheat sheet
 -  Common mistakes       : wrong belief on the front, the truth on the back
 -  Interview prep        : 30-second answer and the usual questions
@@ -84,7 +88,11 @@ const TABS = [
   { id: "stp", label: "18 · STP & elections" },
   { id: "stptypes", label: "19 · STP types & states" },
   { id: "stpbpdu", label: "20 · STP BPDUs & config" },
-  // ▲ ADD NEW TABS ABOVE THIS LINE, for example: { id: "vtp", label: "21 · VTP" },
+  { id: "stpmanip", label: "21 · STP manipulation" },
+  { id: "stpconv", label: "22 · STP convergence" },
+  { id: "mst", label: "23 · MST config" },
+  { id: "stpl2sec", label: "24 · STP L2 security" },
+  // ▲ ADD NEW TABS ABOVE THIS LINE, for example: { id: "vtp", label: "25 · VTP" },
   { id: "cmds", label: "Commands" },
   { id: "myths", label: "Common mistakes" },
   { id: "interview", label: "Interview prep" },
@@ -5007,6 +5015,71 @@ const CMD_ROWS: string[][] = [
     "Disable STP on a switchport",
     "interface f0/0  +  no spanning-tree vlan <vlan-list>",
   ],
+  [
+    "STP",
+    "Set Root Bridge priority manually",
+    "spanning-tree vlan 10,20,30 priority 0   (multiples of 4096)",
+  ],
+  [
+    "STP",
+    "Set Root Bridge using macros",
+    "spanning-tree vlan <1-4094> root primary (24576)  |  root secondary (28672)",
+  ],
+  [
+    "STP",
+    "Manipulate Root Port via cost",
+    "interface <name>  +  spanning-tree vlan <list> cost <value>",
+  ],
+  [
+    "STP",
+    "Manipulate dual-link tie via port-priority",
+    "interface <name>  +  spanning-tree vlan <list> port-priority <value>",
+  ],
+  [
+    "STP",
+    "Change Spanning Tree mode",
+    "spanning-tree mode <cst | rst | mst>",
+  ],
+  [
+    "STP",
+    "Enable PortFast (global / interface)",
+    "spanning-tree portfast default  |  interface f0/0 + spanning-tree portfast",
+  ],
+  [
+    "STP",
+    "Enable UplinkFast / BackboneFast",
+    "spanning-tree uplinkfast  |  spanning-tree backbonefast",
+  ],
+  [
+    "STP",
+    "Configure MST region & mapping",
+    "spanning-tree mst configuration  +  name / revision / instance <id> vlan <list>",
+  ],
+  [
+    "STP",
+    "Verify MST",
+    "show spanning-tree mst  |  show spanning-tree mst configuration  |  show run | section mst",
+  ],
+  [
+    "STP",
+    "Enable Root Guard (Root Bridge uplinks)",
+    "interface <name>  +  spanning-tree guard root",
+  ],
+  [
+    "STP",
+    "Enable BPDU Guard (global / interface)",
+    "spanning-tree portfast bpduguard default  |  spanning-tree bpduguard enable",
+  ],
+  [
+    "STP",
+    "Enable BPDU Filter (global / interface)",
+    "spanning-tree portfast bpdufilter default  |  spanning-tree bpdufilter enable",
+  ],
+  [
+    "STP",
+    "Troubleshoot STP & inconsistent ports",
+    "show spanning-tree detail  |  show spanning-tree root  |  show spanning-tree inconsistentports",
+  ],
   // ▲ ADD NEW ROWS ABOVE THIS LINE
 ];
 /* ▼▼▼ (4/5) NOTES DATA: when you add a subtopic, add its name here so the filter pills show it ▼▼▼ */
@@ -5315,6 +5388,42 @@ const MYTHS: Myth[] = [
     wrong: "A TCN BPDU carries the full details of what changed in the topology.",
     right:
       "A TCN only signals that a change occurred (flag=0 toward Root Bridge); the Root Bridge acknowledges it (flag=1) and floods it out its Designated Ports.",
+  },
+  {
+    g: "STP",
+    wrong: "You can set any integer as the STP bridge priority.",
+    right:
+      "Bridge priority must be a multiple of 4096 (e.g. 0, 4096, 8192). Use 0 on the primary Root Bridge to prevent Root Bridge takeover attacks.",
+  },
+  {
+    g: "STP",
+    wrong: "UplinkFast should be enabled on the Root Bridge too.",
+    right:
+      "Enable UplinkFast on all switches except the Root Bridge — the Root Bridge has no blocking ports.",
+  },
+  {
+    g: "STP",
+    wrong: "RST eliminates the entire 50-second STP outage on its own.",
+    right:
+      "RST avoids the 30s Forward Delay, but the 20s Max-Age timer still remains for indirect failures (which BackboneFast skips).",
+  },
+  {
+    g: "STP",
+    wrong: "Switches in an MST region only need to share the same MST name.",
+    right:
+      "Every switch must match all three criteria identically: MST name, MST revision number, and instance-to-VLAN mapping.",
+  },
+  {
+    g: "STP",
+    wrong: "BPDU Filter puts a port into err-disabled when it sees a BPDU.",
+    right:
+      "BPDU Guard err-disables the port. BPDU Filter only blocks incoming and outgoing BPDUs without err-disabling the port.",
+  },
+  {
+    g: "STP",
+    wrong: "Root Guard is configured on end-user access ports.",
+    right:
+      "Root Guard goes on the uplink ports of the Root Bridge (putting a port into root-inconsistent if a Superior BPDU arrives). BPDU Guard goes on access ports.",
   },
   // ▲ ADD NEW CARDS ABOVE THIS LINE
 ];
@@ -5781,6 +5890,49 @@ const QA: QAi[] = [
       "Data-centre Spine and Leaf fabrics rely on device clustering and link bundling to deliver High Availability without Layer 2 loops.",
     ],
   },
+  {
+    g: "STP",
+    q: "How do you manipulate Root Bridge, Root Port, and dual-link Port-Priority elections?",
+    a: [
+      "Root Bridge: lower priority in multiples of 4096 (priority 0 prevents takeover), or use root primary (24576) / root secondary (28672).",
+      "Root Port: raise the interface cost with spanning-tree vlan <list> cost <value> so another path becomes lower cost.",
+      "Dual links: lower port-priority (default 128) on the preferred interface with spanning-tree vlan <list> port-priority <value>.",
+    ],
+  },
+  {
+    g: "STP",
+    q: "Compare PortFast, UplinkFast, and BackboneFast.",
+    a: [
+      "PortFast: lets access ports skip Listening and Learning and jump straight to Forwarding (saves 30s).",
+      "UplinkFast: handles direct Root Port failures by immediately moving a standby blocking port to Forwarding; enabled on all switches except the Root Bridge.",
+      "BackboneFast: handles indirect link failures by skipping the 20s Max-Age timer; enabled globally for all VLANs.",
+    ],
+  },
+  {
+    g: "STP",
+    q: "What three parameters must match across switches running MST?",
+    a: [
+      "1. Same MST Name, 2. Same MST Revision Number, and 3. Same Instance-to-VLAN mapping.",
+      "Configure them under spanning-tree mst configuration, then switch mode with spanning-tree mode mst.",
+    ],
+  },
+  {
+    g: "STP",
+    q: "Compare Root Guard, BPDU Guard, and BPDU Filter.",
+    a: [
+      "Root Guard: placed on Root Bridge uplinks; puts the port in root-inconsistent state if an unauthorised Superior BPDU arrives.",
+      "BPDU Guard: placed on PortFast access ports; immediately puts the port in err-disabled if any BPDU is received (still sends BPDUs).",
+      "BPDU Filter: blocks incoming and outgoing BPDUs without err-disabling the port. All three are disabled by default.",
+    ],
+  },
+  {
+    g: "STP",
+    q: "How do you verify whether a Layer 2 loop exists in a topology?",
+    a: [
+      "Check the MAC address table for duplicate MAC addresses flapping across ports.",
+      "Check for TCN flags overflowing, and inspect STP state with show spanning-tree detail and show spanning-tree inconsistentports.",
+    ],
+  },
   // ▲ ADD NEW QUESTIONS ABOVE THIS LINE
 ];
 
@@ -5869,6 +6021,549 @@ function InterviewSection() {
   );
 }
 
+/* ───────────────────────── 21 · STP manipulation ───────────────────────── */
+
+function StpManipSection() {
+  const [rootMethod, setRootMethod] = useState<"manual" | "primary" | "secondary">(
+    "manual",
+  );
+  const [costRaised, setCostRaised] = useState(true);
+  const [prioLowered, setPrioLowered] = useState(true);
+
+  const rootPrio =
+    rootMethod === "manual"
+      ? "0 (lowest possible — prevents Root Bridge takeover attacks)"
+      : rootMethod === "primary"
+        ? "24576 (32768 - 4096 - 4096)"
+        : "28672 (32768 - 4096)";
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Panel className="border-primary/30 bg-primary/5">
+        <p className="text-sm font-semibold">
+          Manipulating STP elections &amp; mode
+        </p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">
+          Default priority is 32768, so STP falls back to the lowest MAC address
+          unless you steer it. You can control the Root Bridge (priority or
+          macros), Root Port (interface cost), dual-link tie-breakers
+          (port-priority), and the spanning-tree mode.
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <Mini k="Bridge priority" v="Default 32768 · multiples of 4096" color={BLUE} />
+          <Mini k="Default port-priority" v="128 (lower wins)" color={PURPLE} />
+          <Mini k="Modes" v="PVST+ (Cisco default) · CST · RST · MST" color={GREEN} />
+        </div>
+      </Panel>
+
+      <Panel>
+        <p className="text-sm font-semibold">1 · Root Bridge manipulation</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Pick
+            active={rootMethod === "manual"}
+            onClick={() => setRootMethod("manual")}
+          >
+            Manual priority 0
+          </Pick>
+          <Pick
+            active={rootMethod === "primary"}
+            onClick={() => setRootMethod("primary")}
+          >
+            root primary macro
+          </Pick>
+          <Pick
+            active={rootMethod === "secondary"}
+            onClick={() => setRootMethod("secondary")}
+          >
+            root secondary macro
+          </Pick>
+        </div>
+        <div key={rootMethod} className="n10-fade mt-3 flex flex-col gap-2">
+          <Mini k="Resulting priority" v={rootPrio} color={GREEN} />
+          <Code
+            lines={
+              rootMethod === "manual"
+                ? [
+                    "! Priority must be a multiple of 4096 (0, 4096, 8192...)",
+                    "# spanning-tree vlan <1-4094> priority <value>",
+                    "# spanning-tree vlan 10,20,30 priority 0",
+                  ]
+                : rootMethod === "primary"
+                  ? [
+                      "! Sets priority to 24576 (32768 - 4096 - 4096)",
+                      "# spanning-tree vlan <1-4094> root primary",
+                    ]
+                  : [
+                      "! Sets priority to 28672 (32768 - 4096)",
+                      "# spanning-tree vlan <1-4094> root secondary",
+                    ]
+            }
+          />
+        </div>
+      </Panel>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Panel>
+          <p className="text-sm font-semibold">
+            2 · Root Port election (cost manipulation)
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            SW1 (Root), SW2, SW3 triangle. Raise the direct SW1–SW3 link cost to
+            250 and watch SW3&apos;s Root Port move.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <Pick active={!costRaised} onClick={() => setCostRaised(false)}>
+              Default costs
+            </Pick>
+            <Pick active={costRaised} onClick={() => setCostRaised(true)}>
+              Raise SW1–SW3 cost to 250
+            </Pick>
+          </div>
+          <p
+            key={String(costRaised)}
+            className="n10-fade mt-3 rounded-lg border px-3 py-2 text-xs font-semibold"
+            style={{
+              borderColor: costRaised ? GREEN : BLUE,
+              color: costRaised ? GREEN : BLUE,
+            }}
+          >
+            {costRaised
+              ? "SW3 picks SW3 → SW2 → SW1 as its Root Port (total cost 200 < 250)."
+              : "SW3 picks the direct SW3 → SW1 link as its Root Port (cost 100 < 200)."}
+          </p>
+          <div className="mt-3">
+            <Code
+              lines={[
+                "# int <name>",
+                "# spanning-tree vlan <1-4094 | 10,20,30 | 10> cost 250",
+                "# no sh",
+                "# ex",
+              ]}
+            />
+          </div>
+        </Panel>
+
+        <Panel>
+          <p className="text-sm font-semibold">
+            3 · Port-Priority manipulation (dual links)
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            SW1 connects to SW2 over dual links 0/0 and 0/1. Lower the priority
+            on 0/1 to override the port-number tie-breaker.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <Pick active={!prioLowered} onClick={() => setPrioLowered(false)}>
+              Both default (128)
+            </Pick>
+            <Pick active={prioLowered} onClick={() => setPrioLowered(true)}>
+              Set 0/1 priority to 100
+            </Pick>
+          </div>
+          <p
+            key={String(prioLowered)}
+            className="n10-fade mt-3 rounded-lg border px-3 py-2 text-xs font-semibold"
+            style={{
+              borderColor: prioLowered ? PURPLE : BLUE,
+              color: prioLowered ? PURPLE : BLUE,
+            }}
+          >
+            {prioLowered
+              ? "0/1 (priority 100) becomes Root Port; 0/0 (priority 128) becomes Blocking Port."
+              : "Both tie at 128, so lowest port number wins: 0/0 is Root Port and 0/1 blocks."}
+          </p>
+          <div className="mt-3">
+            <Code
+              lines={[
+                "# interface 0/1",
+                "# spanning-tree vlan <1-4094 | 10,20,30 | 10> port-priority 100",
+              ]}
+            />
+          </div>
+        </Panel>
+      </div>
+
+      <Panel>
+        <p className="text-sm font-semibold">4 · Changing Spanning Tree mode</p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">
+          Non-Cisco switches default to CST while Cisco switches default to
+          PVST+. Multivendor networks commonly switch to RST for faster
+          convergence.
+        </p>
+        <div className="mt-3">
+          <Code lines={["# spanning-tree mode <cst / rst / mst>"]} />
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+/* ───────────────────────── 22 · STP convergence ───────────────────────── */
+
+const CONV_TECH = [
+  {
+    id: "pf",
+    name: "PortFast",
+    c: GREEN,
+    scope: "Access ports (clients)",
+    solves: "Skips Listening (15s) & Learning (15s) → Forwarding immediately",
+    notes: [
+      "Clients do not have to wait 30 seconds after plugging in.",
+      "Can be enabled globally for all access ports or on a single interface.",
+    ],
+    cmd: [
+      "! Globally (all access ports)",
+      "(conf)# spanning-tree portfast default",
+      "",
+      "! Single interface",
+      "(conf)# interface f0/0",
+      "# spanning-tree portfast",
+      "# no sh",
+      "# exit",
+      "",
+      "! Verification",
+      "# show interface f0/0",
+      "# show spanning-tree interface",
+      "# show run interface f0/0",
+    ],
+  },
+  {
+    id: "uf",
+    name: "UplinkFast",
+    c: BLUE,
+    scope: "All switches except Root Bridge",
+    solves: "Direct Root Port link failure → standby blocking port forwards immediately",
+    notes: [
+      "Holds a blocking port in a standby state (lowest cost if multiple exist).",
+      "Not needed on the Root Bridge because it has no blocking ports.",
+      "Disabled by default; applies to all VLANs.",
+    ],
+    cmd: ["(conf)# spanning-tree uplinkfast   ! Applies to all VLANs"],
+  },
+  {
+    id: "bf",
+    name: "BackboneFast",
+    c: PURPLE,
+    scope: "All switches (global)",
+    solves: "Indirect link failure → skips the 20-second Max-Age timer",
+    notes: [
+      "Speeds up convergence when a link fails elsewhere in the topology.",
+      "Skips Max-Age before transitioning a blocking port toward Forwarding.",
+      "Disabled by default; enable globally for all VLANs.",
+    ],
+    cmd: ["(conf)# spanning-tree backbonefast   ! Applies to all VLANs"],
+  },
+] as const;
+
+function StpConvSection() {
+  const [tech, setTech] = useState<"pf" | "uf" | "bf">("pf");
+  const cur = CONV_TECH.find((x) => x.id === tech) ?? CONV_TECH[0];
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Panel className="border-primary/30 bg-primary/5">
+        <p className="text-sm font-semibold">
+          Why classic STP can take 50 seconds to converge
+        </p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">
+          A 50-second outage (30s Forward Delay + 20s Max-Age) is unacceptable
+          in most networks. RST removes the 30s Forward Delay, but the 20s
+          Max-Age still remains — which is why PortFast, UplinkFast, and
+          BackboneFast exist.
+        </p>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          <Mini k="Classic STP outage" v="50s (30s Forward Delay + 20s Max-Age)" color={RED} />
+          <Mini k="RST remaining delay" v="20s Max-Age still applies" color={AMBER} />
+          <Mini k="Default state" v="UplinkFast & BackboneFast are disabled" color={GREY} />
+        </div>
+      </Panel>
+
+      <Panel>
+        <p className="text-sm font-semibold">
+          Three convergence technologies
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {CONV_TECH.map((x) => (
+            <Pick key={x.id} active={tech === x.id} onClick={() => setTech(x.id)}>
+              {x.name}
+            </Pick>
+          ))}
+        </div>
+        <div key={tech} className="n10-fade mt-3 flex flex-col gap-3">
+          <div className="grid gap-2 sm:grid-cols-2">
+            <Mini k="Where enabled" v={cur.scope} color={cur.c} />
+            <Mini k="What it solves" v={cur.solves} />
+          </div>
+          <Bullets items={[...cur.notes]} />
+          <Code lines={[...cur.cmd]} />
+        </div>
+      </Panel>
+
+      <SimpleTable
+        head={["Feature", "Failure / Case", "Where enabled", "Default"]}
+        rows={[
+          ["PortFast", "Host connects to access port (skips 30s)", "Access ports (global or per-port)", "Disabled"],
+          ["UplinkFast", "Direct Root Port link failure", "All switches except Root Bridge", "Disabled"],
+          ["BackboneFast", "Indirect link failure (skips 20s Max-Age)", "All switches (global)", "Disabled"],
+        ]}
+      />
+    </div>
+  );
+}
+
+/* ───────────────────────── 23 · MST config ───────────────────────── */
+
+const MST_CRITERIA = [
+  { k: "name", ok: "Same MST Name", bad: "MST Name differs" },
+  { k: "rev", ok: "Same Revision Number", bad: "Revision Number differs" },
+  {
+    k: "map",
+    ok: "Same Instance-to-VLAN mapping",
+    bad: "Instance-to-VLAN mapping differs",
+  },
+] as const;
+
+function MstSection() {
+  const [match, setMatch] = useState<Record<string, boolean>>({
+    name: true,
+    rev: true,
+    map: true,
+  });
+  const allMatch = MST_CRITERIA.every((x) => match[x.k]);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Panel className="border-primary/30 bg-primary/5">
+        <p className="text-sm font-semibold">
+          MST (Multiple Spanning Tree — IEEE 802.1s)
+        </p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">
+          MST lets you group multiple VLANs into custom STP instances instead of
+          running one tree per VLAN. Every switch in the MST region must share
+          three identical parameters.
+        </p>
+      </Panel>
+
+      <Panel>
+        <p className="text-sm font-semibold">
+          Region match checker (break one and see)
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {MST_CRITERIA.map((x) => (
+            <Pick
+              key={x.k}
+              active={match[x.k]}
+              onClick={() => setMatch((m) => ({ ...m, [x.k]: !m[x.k] }))}
+            >
+              {match[x.k] ? x.ok : x.bad}
+            </Pick>
+          ))}
+        </div>
+        <p
+          key={String(allMatch)}
+          className="n10-pop mt-3 rounded-lg border px-3 py-2 text-xs font-semibold"
+          style={{
+            borderColor: allMatch ? GREEN : RED,
+            color: allMatch ? GREEN : RED,
+          }}
+        >
+          {allMatch
+            ? "✓ All 3 criteria match — switches form the same MST region."
+            : "✕ Mismatch — every switch must have the exact same MST Name, Revision Number, and Instance-to-VLAN mapping."}
+        </p>
+      </Panel>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Panel>
+          <p className="text-sm font-semibold">
+            Step 1 &amp; 2 · Configure and enable MST
+          </p>
+          <div className="mt-3">
+            <Code
+              lines={[
+                "! Step 1: Identical on all switches",
+                "(conf)# spanning-tree mst configuration",
+                "(conf-mst)# name <name>",
+                "# revision <no>",
+                "# instance 1 vlan 10,20,30",
+                "# instance 2 vlan 40,50,60",
+                "# instance 3 vlan 70,80,90",
+                "# exit",
+                "",
+                "! Step 2: Change STP mode to MST",
+                "(conf)# spanning-tree mode mst",
+              ]}
+            />
+          </div>
+        </Panel>
+        <Panel>
+          <p className="text-sm font-semibold">Verification commands</p>
+          <div className="mt-3">
+            <Code
+              lines={[
+                "# show spanning-tree mst",
+                "# show spanning-tree mst configuration",
+                "# show spanning-tree",
+                "# show spanning-tree interface",
+                "# show run | section mst",
+              ]}
+            />
+          </div>
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
+/* ───────────────────────── 24 · STP L2 security ───────────────────────── */
+
+const L2_GUARDS = [
+  {
+    id: "rg",
+    name: "1 · Root Guard",
+    c: AMBER,
+    where: "Uplink ports of the Root Bridge",
+    trigger: "Unauthorised Superior BPDU received",
+    action: "Port moves to root-inconsistent state",
+    notes: [
+      "Prevents an unauthorised switch from advertising itself as the Root Bridge.",
+      "Disabled by default.",
+    ],
+    cmd: [
+      "(conf)# interface <name>",
+      "# spanning-tree guard root",
+      "# no shutdown",
+      "# exit",
+    ],
+  },
+  {
+    id: "bg",
+    name: "2 · BPDU Guard",
+    c: RED,
+    where: "Access ports (with PortFast)",
+    trigger: "Any BPDU received from an unauthorised switch",
+    action: "Port immediately moves to err-disabled state",
+    notes: [
+      "Access ports connect to clients and should never receive BPDUs.",
+      "The port can still send out BPDUs. Works alongside PortFast.",
+      "Disabled by default.",
+    ],
+    cmd: [
+      "! Globally (all access ports)",
+      "(conf)# spanning-tree portfast bpduguard default",
+      "",
+      "! Interface basis",
+      "(conf)# interface f0/0",
+      "# spanning-tree portfast",
+      "# spanning-tree bpduguard enable",
+      "# no shut",
+      "# exit",
+    ],
+  },
+  {
+    id: "bf",
+    name: "3 · BPDU Filter",
+    c: BLUE,
+    where: "Global (PortFast) or per interface",
+    trigger: "Incoming or outgoing BPDUs",
+    action: "Filters/blocks BPDUs in both directions (no err-disable)",
+    notes: [
+      "Blocks incoming and outgoing BPDUs without err-disabling the port.",
+      "Disabled by default.",
+    ],
+    cmd: [
+      "! Globally",
+      "(conf)# spanning-tree portfast bpdufilter default",
+      "",
+      "! Interface basis",
+      "(conf)# interface f0/0",
+      "# spanning-tree bpdufilter enable",
+      "# no shut",
+      "# exit",
+    ],
+  },
+] as const;
+
+function StpL2SecSection() {
+  const [guard, setGuard] = useState<"rg" | "bg" | "bf">("rg");
+  const cur = L2_GUARDS.find((x) => x.id === guard) ?? L2_GUARDS[0];
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Panel className="border-primary/30 bg-primary/5">
+        <p className="text-sm font-semibold">
+          L2 security: protecting Spanning Tree
+        </p>
+        <p className="mt-1 text-xs leading-5 text-muted-foreground">
+          Because STP trusts BPDUs and elects the lowest Bridge ID as Root
+          Bridge, a rogue switch can hijack the topology. Three features protect
+          STP — all three are{" "}
+          <span className="font-semibold text-foreground">
+            disabled by default
+          </span>
+          .
+        </p>
+      </Panel>
+
+      <Panel>
+        <p className="text-sm font-semibold">Compare the three protections</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {L2_GUARDS.map((x) => (
+            <Pick key={x.id} active={guard === x.id} onClick={() => setGuard(x.id)}>
+              {x.name}
+            </Pick>
+          ))}
+        </div>
+        <div key={guard} className="n10-fade mt-3 flex flex-col gap-3">
+          <div className="grid gap-2 sm:grid-cols-3">
+            <Mini k="Where configured" v={cur.where} color={cur.c} />
+            <Mini k="Trigger" v={cur.trigger} />
+            <Mini k="Port result" v={cur.action} color={cur.c} />
+          </div>
+          <Bullets items={[...cur.notes]} />
+          <Code lines={[...cur.cmd]} />
+        </div>
+      </Panel>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <Panel>
+          <p className="text-sm font-semibold">STP troubleshooting commands</p>
+          <div className="mt-3">
+            <Code
+              lines={[
+                "# show spanning-tree",
+                "# show spanning-tree detail",
+                "# show spanning-tree interface",
+                "# show spanning-tree interface f0/0",
+                "# show spanning-tree root",
+                "# show spanning-tree inconsistentports",
+              ]}
+            />
+          </div>
+        </Panel>
+        <Panel>
+          <p className="text-sm font-semibold">
+            How to verify if there is a loop
+          </p>
+          <div className="mt-3">
+            <Bullets
+              items={[
+                "Check the MAC address table for duplicate MAC addresses.",
+                "Check for TCN flags overflowing.",
+              ]}
+            />
+          </div>
+          <div className="mt-3">
+            <Tip title="Quick check">
+              Use show spanning-tree inconsistentports to spot ports blocked by
+              Root Guard or other STP inconsistencies.
+            </Tip>
+          </div>
+        </Panel>
+      </div>
+    </div>
+  );
+}
+
 /* ▼▼▼ (2/5) NEW SECTION COMPONENTS GO HERE: function XxxSection() { ... } (copy any section above as a template) ▼▼▼ */
 
 /* ───────────────────────── main component ───────────────────────── */
@@ -5942,6 +6637,10 @@ export function SwitchingVlanExplainer() {
           {tab === "stp" && <StpSection />}
           {tab === "stptypes" && <StpTypesSection />}
           {tab === "stpbpdu" && <StpBpduSection />}
+          {tab === "stpmanip" && <StpManipSection />}
+          {tab === "stpconv" && <StpConvSection />}
+          {tab === "mst" && <MstSection />}
+          {tab === "stpl2sec" && <StpL2SecSection />}
           {/* ▼▼▼ (3/5) RENDER: add new sections here, for example {tab === "vtp" && <VtpSection />} ▼▼▼ */}
           {tab === "cmds" && <CmdsSection />}
           {tab === "myths" && <MythsSection />}
