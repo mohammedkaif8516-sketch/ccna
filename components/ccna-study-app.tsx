@@ -178,6 +178,13 @@ const TransportLayerReliabilityVisual = lazy(() => import("@/components/simulato
 const NetworkLayerRoutingVisual = lazy(() => import("@/components/simulator/NetworkLayerRoutingVisual"));
 const DataLinkLayerMacCamVisual = lazy(() => import("@/components/simulator/DataLinkLayerMacCamVisual"));
 const PhysicalLayerBinaryVisual = lazy(() => import("@/components/simulator/PhysicalLayerBinaryVisual"));
+const EthernetStandardsSpeedsVisual = lazy(() => import("@/components/simulator/EthernetStandardsSpeedsVisual"));
+const TwistedPairCablesVisual = lazy(() => import("@/components/simulator/TwistedPairCablesVisual"));
+const CoaxialCablesVisual = lazy(() => import("@/components/simulator/CoaxialCablesVisual"));
+const FiberOpticCablesVisual = lazy(() => import("@/components/simulator/FiberOpticCablesVisual"));
+const ColorCodesEiaTia568bVisual = lazy(() => import("@/components/simulator/ColorCodesEiaTia568bVisual"));
+const CablingTypesVisual = lazy(() => import("@/components/simulator/CablingTypesVisual"));
+const PowerOverEthernetVisual = lazy(() => import("@/components/simulator/PowerOverEthernetVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -433,13 +440,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "traffic-forwarding-methods-in-switches": SwitchForwardingMethods,
   "cisco-3-tier-network-architecture": ThreeTierArchitecture,
   "vlan-concepts-ranges-and-advantages": VlanConcepts,
-    "ethernet-standards-and-speeds-10mbps-to-400gbps": EthernetStandards,
-  "twisted-pair-cables-categories-3-5-5e-6-shielding": TwistedPairLab,
-  "coaxial-cables": CoaxLab,
-  "fiber-optic-cables-single-mode-multi-mode-transceivers-like-sfp-qsfp": FiberLab,
-  "color-codes-and-standards-eia-tia-568b": ColorCodeLab,
-  "cabling-types-straight-through-crossover-auto-mdi-x": CablingLab,
-  "power-over-ethernet-poe": PoELab,
   "vlan-ports-access-port-configuration": AccessPortLab,
   "trunk-ports-and-frame-tagging-isl-vs-dot1q": TrunkPortLab,
   "trunk-configuration-verification-and-troubleshooting": TrunkConfigLab,
@@ -518,6 +518,13 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "network-layer-packets-ip-headers-routing-basics": NetworkLayerRoutingVisual,
   "data-link-layer-frames-mac-addressing-oui-cam-tables": DataLinkLayerMacCamVisual,
   "physical-layer-binary-format-physical-transmission": PhysicalLayerBinaryVisual,
+  "ethernet-standards-and-speeds-10mbps-to-400gbps": EthernetStandardsSpeedsVisual,
+  "twisted-pair-cables-categories-3-5-5e-6-shielding": TwistedPairCablesVisual,
+  "coaxial-cables": CoaxialCablesVisual,
+  "fiber-optic-cables-single-mode-multi-mode-transceivers-like-sfp-qsfp": FiberOpticCablesVisual,
+  "color-codes-and-standards-eia-tia-568b": ColorCodesEiaTia568bVisual,
+  "cabling-types-straight-through-crossover-auto-mdi-x": CablingTypesVisual,
+  "power-over-ethernet-poe": PowerOverEthernetVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
