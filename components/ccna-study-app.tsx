@@ -138,7 +138,6 @@ const ColorCodeLab = lazy(() => import("./simulator/component(4)").then(m => ({ 
 const CablingLab = lazy(() => import("./simulator/component(5)").then(m => ({ default: withStyles(m.CablingLab) })));
 const PoELab = lazy(() => import("./simulator/component(6)").then(m => ({ default: withStyles(m.PoELab) })));const ApplicationPresentationLayers = lazy(() => import("./simulator/application-presentation"));
 const Routers = lazy(() => import("./simulator/Routers"));
-const RipVersions = lazy(() => import("@/components/simulator/rip-versions"));
 const DhcpRelayAclLab = lazy(() => import("@/components/labs/dhcp-simple-lab"));
 const OspRouterTypesVisual = lazy(() => import("@/components/simulator/ospftypesrouter"));
 const OspfDrBdrBmaVisual = lazy(() => import("@/components/simulator/OspfDrBdrBmaVisual"));
@@ -197,6 +196,30 @@ const TelnetVsSshVisual = lazy(() => import("@/components/simulator/TelnetVsSshV
 const CiscoCliRouterModesVisual = lazy(() => import("@/components/simulator/CiscoCliRouterModesVisual"));
 const BasicInterfaceConfigVisual = lazy(() => import("@/components/simulator/BasicInterfaceConfigVisual"));
 const CliShortcutsVisual = lazy(() => import("@/components/simulator/CliShortcutsVisual"));
+const RoutingTableBasicsVisual = lazy(() => import("@/components/simulator/RoutingTableBasicsVisual"));
+const StaticRoutingMechanicsVisual = lazy(() => import("@/components/simulator/StaticRoutingMechanicsVisual"));
+const StaticVsDynamicRoutingVisual = lazy(() => import("@/components/simulator/StaticVsDynamicRoutingVisual"));
+const AdministrativeDistanceRouteSelectionVisual = lazy(() => import("@/components/simulator/AdministrativeDistanceRouteSelectionVisual"));
+const AdvancedStaticRoutingVisual = lazy(() => import("@/components/simulator/AdvancedStaticRoutingVisual"));
+const DefaultRoutingVisual = lazy(() => import("@/components/simulator/DefaultRoutingVisual"));
+const DynamicRoutingProtocolsOverviewVisual = lazy(() => import("@/components/simulator/DynamicRoutingProtocolsOverviewVisual"));
+const RipFundamentalsVisual = lazy(() => import("@/components/simulator/RipFundamentalsVisual"));
+const RipPathSelectionVisual = lazy(() => import("@/components/simulator/RipPathSelectionVisual"));
+const Ripv1VsRipv2Visual = lazy(() => import("@/components/simulator/Ripv1VsRipv2Visual"));
+const RipTimersVisual = lazy(() => import("@/components/simulator/RipTimersVisual"));
+const RipConfigPassiveSummaryVisual = lazy(() => import("@/components/simulator/RipConfigPassiveSummaryVisual"));
+const EigrpFundamentalsVisual = lazy(() => import("@/components/simulator/EigrpFundamentalsVisual"));
+const EigrpRouteTypesVisual = lazy(() => import("@/components/simulator/EigrpRouteTypesVisual"));
+const EigrpTablesVisual = lazy(() => import("@/components/simulator/EigrpTablesVisual"));
+const EigrpMetricKValuesVisual = lazy(() => import("@/components/simulator/EigrpMetricKValuesVisual"));
+const EigrpTerminologyVisual = lazy(() => import("@/components/simulator/EigrpTerminologyVisual"));
+const EigrpPacketTypesVisual = lazy(() => import("@/components/simulator/EigrpPacketTypesVisual"));
+const EigrpRouteStatesVisual = lazy(() => import("@/components/simulator/EigrpRouteStatesVisual"));
+const LoopbackInterfacesVisual = lazy(() => import("@/components/simulator/LoopbackInterfacesVisual"));
+const EigrpRouterIdSelectionVisual = lazy(() => import("@/components/simulator/EigrpRouterIdSelectionVisual"));
+const EigrpConfigWildcardAutoSummaryVisual = lazy(() => import("@/components/simulator/EigrpConfigWildcardAutoSummaryVisual"));
+const EigrpVarianceLoadBalancingVisual = lazy(() => import("@/components/simulator/EigrpVarianceLoadBalancingVisual"));
+const OspfFundamentalsVisual = lazy(() => import("@/components/simulator/OspfFundamentalsVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -486,7 +509,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "tcp-vs-udp": Section10TransportLayer,
   "access-control-lists": Section11SecurityOutro,
   firewalls: Section11SecurityOutro,
-  "ripv1-classful-broadcast-vs-ripv2-classless-multicast-224-0-0-9":RipVersions,
   "dhcp-relay-acl-office-lab":DhcpRelayAclLab,
   "ospf-router-types-abr-asbr":OspRouterTypesVisual,
   "ospf-dr-bdr-election-in-bma-networks-multicast-addresses": OspfDrBdrBmaVisual,
@@ -545,6 +567,30 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "cisco-cli-router-modes-user-exec-idle-privilege-enable-global-configuration": CiscoCliRouterModesVisual,
   "basic-interface-configurations-hostname-ip-assignment-no-shutdown-saving-config-to-nvram": BasicInterfaceConfigVisual,
   "cli-shortcuts-verification-commands": CliShortcutsVisual,
+  "routing-table-basics-connected-vs-unknown-networks": RoutingTableBasicsVisual,
+  "static-routing-mechanics-and-configuration-syntax": StaticRoutingMechanicsVisual,
+  "static-vs-dynamic-routing-advantages-and-disadvantages": StaticVsDynamicRoutingVisual,
+  "administrative-distance-ad-and-route-selection-criteria": AdministrativeDistanceRouteSelectionVisual,
+  "advanced-static-routing-floating-static-routes-for-redundancy-null-0-routes-for-discarding-traffic": AdvancedStaticRoutingVisual,
+  "default-routing-gateway-of-last-resort-pe-to-ce-internet-routing": DefaultRoutingVisual,
+  "dynamic-routing-protocols-overview-autonomous-systems-igp-vs-egp-distance-vector-link-state-hybrid": DynamicRoutingProtocolsOverviewVisual,
+  "rip-fundamentals-distance-vector-hop-count-limit-of-15-bellman-ford-algorithm": RipFundamentalsVisual,
+  "rip-path-selection-equal-cost-load-balancing-hexagonal-topology": RipPathSelectionVisual,
+  "ripv1-classful-broadcast-vs-ripv2-classless-multicast-224-0-0-9": Ripv1VsRipv2Visual,
+  "rip-timers-update-invalid-hold-down-flush": RipTimersVisual,
+  "rip-configuration-passive-interfaces-route-summarization-auto-summary": RipConfigPassiveSummaryVisual,
+  "eigrp-fundamentals-advanced-distance-vector-hybrid-dual-algorithm-as-numbers-rtp-protocol-88": EigrpFundamentalsVisual,
+  "eigrp-route-types-internal-ad-90-external-redistributed-ad-170-summarized-ad-5": EigrpRouteTypesVisual,
+  "eigrp-tables-neighbourhood-routing-topology": EigrpTablesVisual,
+  "eigrp-metric-k-values-bandwidth-load-delay-reliability-mtu-and-path-calculation-equation": EigrpMetricKValuesVisual,
+  "eigrp-terminology-successor-feasible-successor-advertised-distance-feasible-distance-feasibility-condition": EigrpTerminologyVisual,
+  "eigrp-packet-types-hello-update-acknowledgement-query-reply-sia-query-sia-reply": EigrpPacketTypesVisual,
+  "eigrp-route-states-active-vs-passive-and-stuck-in-active-sia-mechanism": EigrpRouteStatesVisual,
+  "loopback-interfaces-virtual-interfaces-32-subnet-usage": LoopbackInterfacesVisual,
+  "eigrp-router-id-selection-manual-vs-automatic-via-loopbacks-or-highest-physical-ip": EigrpRouterIdSelectionVisual,
+  "eigrp-configuration-wildcard-masks-auto-summary": EigrpConfigWildcardAutoSummaryVisual,
+  "eigrp-unequal-cost-load-balancing-variance-maximum-paths": EigrpVarianceLoadBalancingVisual,
+  "ospf-fundamentals-link-state-spf-dijkstra-algorithm-areas-protocol-89": OspfFundamentalsVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
