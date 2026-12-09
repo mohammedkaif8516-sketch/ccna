@@ -7683,11 +7683,695 @@ TRANSLATION TABLE:
           { label: 'Loop Indicators', value: 'Duplicate MACs; TCN overflow' }
         ]
       },
+      // ───────────────── L2 SECURITY ─────────────────
+      {
+        slug: 'cam-overflow-attack',
+        title: 'CAM Overflow Attack',
+        group: 'L2 Security',
+        description: 'What the CAM (MAC address) table stores, how a MAC flooding attack overflows it, and the Port Security solution.',
+        blocks: [
+          { type: 'heading', text: 'CAM Overflow Attack' },
+          {
+            type: 'bullets',
+            items: [
+              'CAM (Content Addressable Memory table) is also called the MAC address table.',
+              'In this table, the switch stores information about connected devices:',
+              '1. MAC Address',
+              '2. Switchport',
+              '3. VLAN',
+              '4. Type: Static / Dynamic (dynamic by default)'
+            ]
+          },
+          {
+            type: 'bullets',
+            items: [
+              'The MAC/CAM table has a fixed size limitation: in a normal Cisco switch, it can store up to ~6,500 entries at a time.',
+              "An attacker can exploit this by generating a huge amount of traffic with random MAC addresses (a flooding attack), causing a CAM overflow that pushes out legitimate entries and fills the table with malicious ones.",
+              'Common tools used to launch this attack include `macof` and `yersinia`.',
+              'Solution: Implement Port Security on switchports.'
+            ]
+          }
+        ],
+        diagrams: [],
+        quickReference: [
+          { label: 'CAM Table', value: 'Also called the MAC address table' },
+          { label: 'Stores', value: 'MAC, Switchport, VLAN, Type (Static/Dynamic)' },
+          { label: 'Default Type', value: 'Dynamic' },
+          { label: 'Table Size', value: '~6,500 entries on a normal Cisco switch' },
+          { label: 'Attack Tools', value: 'macof, yersinia' },
+          { label: 'Solution', value: 'Port Security' }
+        ]
+      },
 
+      {
+        slug: 'port-security-configuration',
+        title: 'Port Security Configuration',
+        group: 'L2 Security',
+        description: 'Restrict which MAC addresses may use a switchport: maximum count, manual or sticky learning, and enabling the feature.',
+        blocks: [
+          { type: 'heading', text: 'Port Security' },
+          {
+            type: 'bullets',
+            items: [
+              "Normally, a device's MAC address does not change as it is an inbuilt address.",
+              'If a client device stays connected to a specific switchport, we can configure that port to filter and limit other MAC addresses using Port Security.',
+              'Port Security lets you set a maximum number of trusted MAC addresses and specify which MAC addresses are trusted, either manually or by dynamically learning them (`sticky`).'
+            ]
+          },
+          { type: 'heading', text: 'Configuration Steps' },
+          {
+            type: 'bullets',
+            items: [
+              'Step 1: Configure Port Security parameters on the switchport.',
+              'Step 2: Enable Port Security on the switchport.'
+            ]
+          },
+          {
+            type: 'code',
+            language: 'text',
+            code: `! Step 1
+# int <name>
+# switchport port-security maximum <2>
+# switchport port-security mac-address <mac address>        ! Manual (e.g., bbbb.aaaa.0000)
+# switchport port-security mac-address sticky               ! Dynamic learning
+# switchport port-security violation <shutdown | protect | restrict>   ! Default: shutdown
 
+! Step 2 (must be typed inside the interface)
+# switchport port-security
+# no sh
+# ex`
+          }
+        ],
+        diagrams: [],
+        quickReference: [
+          { label: 'Max MACs', value: 'switchport port-security maximum <n>' },
+          { label: 'Manual MAC', value: 'switchport port-security mac-address <mac>' },
+          { label: 'Dynamic Learning', value: 'switchport port-security mac-address sticky' },
+          { label: 'Enable', value: 'switchport port-security (inside the interface)' },
+          { label: 'Default Violation', value: 'shutdown' }
+        ]
+      },
 
+      {
+        slug: 'port-security-violation-modes-and-recovery',
+        title: 'Port Security Violation Modes, Verification & Recovery',
+        group: 'L2 Security',
+        description: 'Shutdown, Restrict and Protect violation actions, troubleshooting commands, and recovering a port from err-disabled state.',
+        blocks: [
+          { type: 'heading', text: 'Port-Security Violation Actions' },
+          {
+            type: 'bullets',
+            items: [
+              '1. Shutdown (Default): When traffic from an untrusted MAC is received, the port is placed into `err-disabled` state and stops forwarding all traffic (including trusted MAC traffic) until recovered.',
+              '2. Restrict: The port stays online, unauthorised traffic is dropped, authorised traffic is allowed, and a log/alert is generated.',
+              '3. Protect: The port stays up, unauthorised traffic is dropped, authorised traffic is allowed, and no logs or alerts are generated.'
+            ]
+          },
+          { type: 'heading', text: 'Troubleshoot Interface Issues' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `# show ip int br
+# show interface <name>
+# show run interface <name>
+# show interface status
+# show log | include <f0/0>`
+          },
+          { type: 'heading', text: 'Port-Security Verification' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `# show port-security
+# show port-security <interface name>
+# show log | include port-security`
+          },
+          { type: 'heading', text: 'Recovering a Port from err-disabled State' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `# int <name>
+# sh
+# no sh
+# ex`
+          }
+        ],
+        diagrams: [],
+        quickReference: [
+          { label: 'Shutdown', value: 'Default; err-disabled; all traffic stops; log' },
+          { label: 'Restrict', value: 'Port up; drops unauthorised; log/alert generated' },
+          { label: 'Protect', value: 'Port up; drops unauthorised; no log/alert' },
+          { label: 'Verify', value: 'show port-security [interface]' },
+          { label: 'Recover', value: 'sh then no sh on the interface' }
+        ]
+      },
 
+      {
+        slug: 'dhcp-starvation-and-mitm-attack',
+        title: 'DHCP Starvation & Man-in-the-Middle (MITM) Attack',
+        group: 'L2 Security',
+        description: 'How an attacker exhausts the DHCP pool with forged Discovers and then acts as a rogue DHCP server to intercept traffic.',
+        blocks: [
+          { type: 'heading', text: 'DHCP Starvation & MITM Attack' },
+          {
+            type: 'bullets',
+            items: [
+              'The attacker targets the DHCP server by forging DHCP Discover messages with random MAC addresses.',
+              'The server treats them as genuine requests and hands out offers until the entire IP pool is exhausted (DHCP Starvation Attack), causing a Denial of Service (DoS) for real users.',
+              'Once the pool is exhausted, the attacker starts acting as a rogue DHCP server, sending DHCP offers with its own IP address as the Gateway.',
+              'Clients accept the rogue offer and send their traffic to the attacker, who monitors/analyses it and forwards it to the real gateway so users still have Internet access without noticing (Man-in-the-Middle Attack).',
+              'Solution: DHCP Snooping.'
+            ]
+          }
+        ],
+        diagrams: [
+          {
+            src: '/diagrams/dhcp_starvation_mitm_wide.png',
+            alt: 'Clients and an Attacker connected to a switch alongside an exhausted DHCP Server and the gateway to the Internet; client traffic detours through the Attacker before reaching the gateway.',
+            caption: 'DHCP Starvation & MITM: client traffic detours through the attacker.'
+          }
+        ],
+        quickReference: [
+          { label: 'Starvation', value: 'Forged Discovers with random MACs exhaust the pool (DoS)' },
+          { label: 'MITM', value: 'Rogue DHCP offers attacker IP as gateway' },
+          { label: 'Solution', value: 'DHCP Snooping' }
+        ]
+      },
 
+      {
+        slug: 'dhcp-snooping',
+        title: 'DHCP Snooping',
+        group: 'L2 Security',
+        description: 'Trusted vs untrusted ports, the DHCP Snooping binding table, configuration and verification.',
+        blocks: [
+          { type: 'heading', text: 'DHCP Snooping' },
+          {
+            type: 'bullets',
+            items: [
+              'Enabled on a switch for one VLAN or all VLANs.',
+              'Once enabled, all switchports become untrusted by default; we configure the switchport connected to the authorised DHCP server as trusted.',
+              'Untrusted ports drop DHCP offers; only trusted ports allow them.',
+              'When enabled, the switch builds a DHCP Snooping Binding Table storing:',
+              '1. Switchport information',
+              '2. MAC address information',
+              '3. IP address information',
+              '4. VLAN information',
+              'This table is also used by Dynamic ARP Inspection (DAI) to prevent spoofing attacks.'
+            ]
+          },
+          { type: 'heading', text: 'Server Binding Table vs Switch Snooping Binding Table' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `Server DHCP Binding Table        Switch DHCP Snooping Binding Table
+1.1 => aaa                       f0/1 => aaa => 1.1 => VLAN 10
+1.2 => bbb                       f0/2 => bbb => 1.2 => VLAN 10
+1.3 => ccc                       f0/3 => ccc => 1.3 => VLAN 10
+1.4 => ddd                       f1/0 => ddd => 1.4 => VLAN 10`
+          },
+          { type: 'heading', text: 'Configuration Steps' },
+          {
+            type: 'bullets',
+            items: [
+              'Step 1: Enable DHCP snooping on the switch.',
+              'Step 2: Enable DHCP snooping on the VLAN.',
+              'Step 3: Configure the DHCP server-facing switchport as trusted.'
+            ]
+          },
+          {
+            type: 'code',
+            language: 'text',
+            code: `(conf)# ip dhcp snooping
+# ip dhcp snooping vlan <no>
+# int <name>                   ! e.g., f0/0
+# ip dhcp snooping trust
+# no sh
+# exit`
+          },
+          { type: 'heading', text: 'Verification' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `# show ip dhcp snooping
+# show ip dhcp snooping vlan <no>   ! e.g., 100
+# show run interface <name>        ! e.g., f0/0
+# show ip dhcp snooping ?`
+          }
+        ],
+        diagrams: [
+          {
+            src: '/diagrams/dhcp_snooping_trusted_untrusted_wide.png',
+            alt: 'Switch with f0/0 trusted toward the DHCP server (DHCP offer allowed), f0/1 to f0/3 untrusted toward clients (1.1/aaa, 1.2/bbb, 1.3/ccc), and f1/0 untrusted toward the attacker (1.4/ddd) where the DHCP offer is blocked.',
+            caption: 'DHCP Snooping: only the trusted port may send DHCP offers.'
+          }
+        ],
+        quickReference: [
+          { label: 'Default Port State', value: 'Untrusted once enabled' },
+          { label: 'Trusted Port', value: 'Port facing the authorised DHCP server' },
+          { label: 'Binding Table', value: 'Port, MAC, IP, VLAN' },
+          { label: 'Enable', value: 'ip dhcp snooping + ip dhcp snooping vlan <no>' },
+          { label: 'Trust Port', value: 'ip dhcp snooping trust' },
+          { label: 'Verify', value: 'show ip dhcp snooping' }
+        ]
+      },
+
+      {
+        slug: 'arp-spoofing-and-dynamic-arp-inspection',
+        title: 'ARP Spoofing Attack & Dynamic ARP Inspection (DAI)',
+        group: 'L2 Security',
+        description: 'How ARP spoofing impersonates authorised devices and how DAI uses the DHCP Snooping binding table to block it.',
+        blocks: [
+          { type: 'heading', text: 'ARP Spoofing Attack' },
+          {
+            type: 'bullets',
+            items: [
+              "An attacker configures a victim device's MAC or IP address on their own machine to impersonate an authorised device and access internal resources.",
+              'Solution, DAI: Works alongside DHCP Snooping, checking incoming ARP packets against the DHCP Snooping Binding Table to verify IP-to-MAC mappings and immediately block spoofing attempts.'
+            ]
+          },
+          { type: 'heading', text: 'Configuration (DAI)' },
+          {
+            type: 'bullets',
+            items: [
+              'Step 1: Enable DHCP snooping and build the snooping database.',
+              'Step 2: Enable DAI on the VLAN.',
+              'Step 3: Configure DAI-trusted interfaces where authorised devices/uplinks are connected.'
+            ]
+          },
+          {
+            type: 'code',
+            language: 'text',
+            code: `(conf)# ip arp inspection vlan <no>   ! e.g., 10
+# int <name>                          ! e.g., f0/0
+# ip arp inspection trust
+# no sh
+# exit`
+          }
+        ],
+        diagrams: [
+          {
+            src: '/diagrams/dai_dhcp_snooping_wide.png',
+            alt: 'Switch with a DHCP Snooping trusted port to the DHCP server, DAI trusted ports to genuine hosts (1.1/aaa, 1.2/bbb, 1.3/ccc), and a DAI untrusted port blocking an attacker spoofing 1.1/aaa.',
+            caption: 'DAI: spoofed ARP from the untrusted port is blocked.'
+          }
+        ],
+        quickReference: [
+          { label: 'Attack', value: 'Attacker impersonates a victim MAC/IP' },
+          { label: 'Solution', value: 'Dynamic ARP Inspection (DAI)' },
+          { label: 'Depends On', value: 'DHCP Snooping Binding Table' },
+          { label: 'Enable', value: 'ip arp inspection vlan <no>' },
+          { label: 'Trust Port', value: 'ip arp inspection trust' }
+        ]
+      },
+
+      // ───────────────── L3 SECURITY ─────────────────
+      {
+        slug: 'eigrp-authentication',
+        title: 'L3 Security: EIGRP Authentication',
+        group: 'L3 Security',
+        description: 'Secure EIGRP neighborships with keychains, MD5/SHA hashing and interface-level authentication.',
+        blocks: [
+          { type: 'heading', text: 'EIGRP Authentication' },
+          {
+            type: 'bullets',
+            items: [
+              'Secures EIGRP neighborship using keychains.',
+              'Inside the keychain, `key no` and `key-string` must be identical on both routers; the keychain name can differ.',
+              'The router hashes the keychain and attaches the hash to Hello packets; the neighbour compares it against its own keychain hash. If it matches, neighborship forms; otherwise authentication fails.',
+              'Supported hashing algorithms:',
+              '1. SHA (Secure Hashing Algorithm)',
+              '2. MD5 (Message Digest)'
+            ]
+          },
+          { type: 'heading', text: 'Configuration Steps' },
+          {
+            type: 'bullets',
+            items: [
+              'Step 1: Configure the keychain and its parameters (repeat on R2).',
+              'Step 2: Configure the hashing algorithm on the interface.',
+              'Step 3: Apply the keychain on the interface.',
+              'Step 4: Enable EIGRP and advertise networks.'
+            ]
+          },
+          {
+            type: 'code',
+            language: 'text',
+            code: `! Step 1
+(conf)# key chain <name>                                   ! e.g., R1_KEYCHAIN
+(conf-keychain)# key <no>                                  ! e.g., 10
+# key-string <password>                                    ! e.g., CCNA
+# exit
+
+! Step 2 & 3
+(conf)# interface <name>                                   ! e.g., f0/0
+# ip authentication mode eigrp <AS NO> <sha | md5>         ! e.g., 100
+# ip authentication key-chain eigrp <AS NO> <keychain name>
+# no sh
+# exit
+
+! Step 4
+(conf)# router eigrp <AS NO>                               ! e.g., 100
+# network <n/w address> <mask>                             ! e.g., 192.168.1.0 255.255.255.0
+# exit`
+          }
+        ],
+        diagrams: [
+          {
+            src: '/diagrams/eigrp_authentication_wide.png',
+            alt: 'Two routers in EIGRP 100: 192.168.1.1 using R1_Keychain (Key no 10, Key string CCNA) and 192.168.1.2 using R2_Keychain (Key no 10, Key string CCNA), exchanging authenticated Hellos.',
+            caption: 'EIGRP authentication: keychain name may differ, key no and key-string must match.'
+          }
+        ],
+        quickReference: [
+          { label: 'Must Match', value: 'key no + key-string (name can differ)' },
+          { label: 'Algorithms', value: 'SHA, MD5' },
+          { label: 'Set Mode', value: 'ip authentication mode eigrp <AS> <sha | md5>' },
+          { label: 'Apply Keychain', value: 'ip authentication key-chain eigrp <AS> <name>' }
+        ]
+      },
+
+      {
+        slug: 'ospf-authentication',
+        title: 'OSPF Authentication',
+        group: 'L3 Security',
+        description: 'Keychain-based OSPF authentication with the algorithm defined in the keychain, plus neighborship verification and troubleshooting.',
+        blocks: [
+          { type: 'heading', text: 'OSPF Authentication' },
+          {
+            type: 'bullets',
+            items: [
+              'OSPF supports MD5 authentication (in this keychain method) and can use keychain authentication, with the hashing algorithm specified inside the keychain.'
+            ]
+          },
+          { type: 'heading', text: 'Configuration Steps' },
+          {
+            type: 'bullets',
+            items: [
+              'Step 1: Configure keychain (`key-no`, `key-string`, `cryptographic-algorithm`).',
+              'Step 2: Apply the keychain on the OSPF interface.',
+              'Step 3: Enable OSPF and advertise networks.'
+            ]
+          },
+          {
+            type: 'code',
+            language: 'text',
+            code: `! Step 1
+(conf)# key chain <name>                      ! e.g., R1_KEYCHAIN
+# key <number>                                ! e.g., 10
+# key-string <password>                       ! e.g., CCNA
+# cryptographic-algorithm <md5>
+# exit
+
+! Step 2
+(conf)# interface <name>                      ! e.g., f0/0
+# ip ospf authentication key-chain <name>     ! e.g., R1_KEYCHAIN
+# no shutdown
+# exit
+
+! Step 3
+(conf)# router ospf <process-ID>              ! e.g., 100
+# network <n/w add> <wc mask> area <no>       ! e.g., 192.168.1.1 0.0.0.0 area 0`
+          },
+          { type: 'heading', text: 'Verification & Troubleshooting (Neighborship)' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `# show ip eigrp neighbor
+# show ip ospf neighbor
+# show ip eigrp neighbor <neighbor ID>
+# show ip ospf neighbor <neighbor-ID>
+# debug ip eigrp neighbor
+# debug ip ospf neighbor`
+          }
+        ],
+        diagrams: [],
+        quickReference: [
+          { label: 'Algorithm', value: 'Set inside keychain (cryptographic-algorithm md5)' },
+          { label: 'Apply', value: 'ip ospf authentication key-chain <name>' },
+          { label: 'Verify', value: 'show ip ospf neighbor' },
+          { label: 'Debug', value: 'debug ip ospf neighbor' }
+        ]
+      },
+
+      // ───────────────── TROUBLESHOOTING ─────────────────
+      {
+        slug: 'troubleshooting-interface-and-keychain-traceroute',
+        title: 'Troubleshooting: Interface, Keychain & Traceroute',
+        group: 'Troubleshooting',
+        description: 'Interface and keychain troubleshooting commands, plus the interview question on how traceroute works using TTL.',
+        blocks: [
+          { type: 'heading', text: 'Troubleshoot Interface' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `# show ip interface brief
+# show ip interface status
+# show ip interface <name>               ! e.g., f0/0
+# show run int <name>                    ! e.g., f0/0
+# show log | include <interface name>    ! e.g., f0/0
+# ping & traceroute`
+          },
+          { type: 'heading', text: 'Troubleshoot Keychain' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `# show key-chain
+# show key-chain <name>                  ! e.g., R1-KEYCHAIN
+# show run | include <key chain name>    ! e.g., R1_KEYCHAIN
+# show log | include <keychain name>`
+          },
+          { type: 'heading', text: 'Interview Question: How Traceroute Works' },
+          {
+            type: 'bullets',
+            items: [
+              'Host 1.1 sends probes with an increasing TTL to map each hop along the path:',
+              'TTL=1 reaches 1.100',
+              'TTL=2 reaches 2.1',
+              'TTL=3 reaches 3.1',
+              'TTL=4 reaches 4.1',
+              'TTL=5 reaches 10.1'
+            ]
+          }
+        ],
+        diagrams: [
+          {
+            src: '/diagrams/traceroute_ttl_wide.png',
+            alt: 'Host 1.1 sends probes with TTL=1 (1.100), TTL=2 (2.1), TTL=3 (3.1), TTL=4 (4.1) and TTL=5 (10.1) to map each hop along the path.',
+            caption: 'Traceroute: increasing TTL reveals each hop.'
+          }
+        ],
+        quickReference: [
+          { label: 'Interface Check', value: 'show ip interface brief' },
+          { label: 'Keychain Check', value: 'show key-chain' },
+          { label: 'Traceroute', value: 'Increments TTL by 1 per probe to discover each hop' }
+        ]
+      },
+
+      // ───────────────── FHRP ─────────────────
+      {
+        slug: 'fhrp-first-hop-redundancy-protocols',
+        title: 'FHRP Protocols (First Hop Redundancy Protocols)',
+        group: 'FHRP',
+        description: 'Gateway redundancy overview and the three Cisco-supported FHRPs: HSRP, VRRP and GLBP.',
+        blocks: [
+          { type: 'heading', text: 'FHRP Overview' },
+          {
+            type: 'bullets',
+            items: [
+              'FHRP protocols enable redundancy / high availability for the gateway router by having a primary gateway and a secondary gateway.',
+              'High availability is critical in every network environment; even a small downtime is not acceptable.',
+              'All client traffic passes through the active / primary gateway; if the primary goes down, failover happens and the secondary becomes primary so traffic flows through it.',
+              'Cisco supports three FHRP protocols:',
+              '1. HSRP (Hot Standby Router Protocol): Cisco proprietary.',
+              '2. VRRP (Virtual Router Redundancy Protocol): Open standard.',
+              '3. GLBP (Gateway Load Balancing Protocol): Cisco proprietary; mostly used in data centre environments as we can have multiple active routers in a group.'
+            ]
+          }
+        ],
+        diagrams: [],
+        quickReference: [
+          { label: 'HSRP', value: 'Cisco proprietary' },
+          { label: 'VRRP', value: 'Open standard' },
+          { label: 'GLBP', value: 'Cisco proprietary; multiple active routers; data centres' },
+          { label: 'Purpose', value: 'Gateway high availability / failover' }
+        ]
+      },
+
+      {
+        slug: 'hsrp-hot-standby-router-protocol',
+        title: 'HSRP (Hot Standby Router Protocol)',
+        group: 'FHRP',
+        description: 'HSRP fundamentals, router roles, active/standby election criteria and load balancing across groups.',
+        blocks: [
+          { type: 'heading', text: 'HSRP Fundamentals' },
+          {
+            type: 'bullets',
+            items: [
+              'Cisco proprietary protocol.',
+              'Allows two or more routers / firewalls / L3 switches to act as a single logical gateway by creating an HSRP group and assigning a virtual router with a Virtual IP for all participating routers.',
+              'Every physical router must participate in the same group.',
+              'HSRP Group is represented using an 8-bit number (`0-255`).',
+              'Most Cisco routers support up to 16 groups (16 groups for 16 networks in a single router).',
+              'HSRP routers exchange HSRP Hello messages every 3 seconds, with a Holddown timer of 10 seconds.',
+              'Uses UDP port 1985 and multicast address `224.0.0.2`.',
+              'Once the active router goes down and the holddown timer expires, the standby router takes over the active role.'
+            ]
+          },
+          { type: 'heading', text: 'HSRP Router Roles' },
+          {
+            type: 'bullets',
+            items: [
+              '1. Active Router: The router currently acting as the live gateway.',
+              '2. Standby Router: The backup router for the active router.',
+              '3. Listening Router: In HSRP & VRRP, only one router is Active and one is Standby; if there are more than 2 routers in a group, the remaining routers become Listening routers.'
+            ]
+          },
+          { type: 'heading', text: 'HSRP Active / Standby Election Criteria' },
+          {
+            type: 'bullets',
+            items: [
+              '1. Highest Priority: 8-bit value (`0-255`), default is `100`; highest wins.',
+              '2. Highest IP Address: If priority ties, the router with the highest IP address becomes Active and the second highest becomes Standby.'
+            ]
+          },
+          { type: 'heading', text: 'HSRP Load Balancing (Topology Examples)' },
+          {
+            type: 'bullets',
+            items: [
+              'Basic topology: R1 (1.100, HSRP 10, priority 110) is Active and R2 (1.200, HSRP 10, priority 100) is Standby, sharing Virtual IP 1.150. Clients (192.168.1.1 and 192.168.1.2) use GW 192.168.1.150 and DNS 8.8.8.8; Internet is reached via ISP1/ISP2.',
+              'Load balancing: R1 (1.100, 2.100) is Active for HSRP 10 (VIP 1.150, priority 110) and Standby for HSRP 20 (VIP 2.150, priority 100).',
+              'R2 (1.200, 2.200) is Standby for HSRP 10 (priority 100) and Active for HSRP 20 (priority 110).'
+            ]
+          }
+        ],
+        diagrams: [
+          {
+            src: '/diagrams/hsrp_topology_wide.png',
+            alt: 'Internet (ISP1/ISP2) connected to R1 (1.100, HSRP 10, priority 110, Active) and R2 (1.200, HSRP 10, priority 100, Standby) sharing Virtual IP 1.150; a switch connects Client 1 (192.168.1.1) and Client 2 (192.168.1.2) with GW 192.168.1.150 and DNS 8.8.8.8.',
+            caption: 'HSRP topology: two routers share one virtual gateway IP.'
+          },
+          {
+            src: '/diagrams/hsrp_load_balancing_wide.png',
+            alt: 'R1 is Active for HSRP 10 (VIP 1.150, priority 110) and Standby for HSRP 20 (VIP 2.150, priority 100); R2 is Standby for HSRP 10 (priority 100) and Active for HSRP 20 (priority 110).',
+            caption: 'HSRP load balancing: each router is Active for a different group.'
+          }
+        ],
+        quickReference: [
+          { label: 'Group Range', value: '0-255 (8-bit)' },
+          { label: 'Groups per Router', value: 'Up to 16 on most Cisco routers' },
+          { label: 'Hello / Holddown', value: '3 sec / 10 sec' },
+          { label: 'Transport', value: 'UDP 1985, multicast 224.0.0.2' },
+          { label: 'Default Priority', value: '100' },
+          { label: 'Election', value: 'Highest priority, then highest IP' },
+          { label: 'Roles', value: 'Active, Standby, Listening' }
+        ]
+      },
+
+      {
+        slug: 'hsrp-states',
+        title: 'HSRP States',
+        group: 'FHRP',
+        description: 'The seven states an HSRP interface passes through: Disabled, Initial, Learned, Listen, Speak, Standby and Active.',
+        blocks: [
+          { type: 'heading', text: 'HSRP States' },
+          {
+            type: 'bullets',
+            items: [
+              'A router interface participating in HSRP progresses through 7 states before settling into a role:',
+              '1. Disabled: Interface is either not configured for HSRP or administratively down.',
+              '2. Initial: Interface begins its HSRP process in this state.',
+              '3. Learned: Interface does not know the HSRP Virtual IP yet (can be configured manually or learned from incoming HSRP Hello messages).',
+              '4. Listen: Interface knows the Virtual IP but was not elected as Active or Standby.',
+              '5. Speak: Interface is actively participating in HSRP election by sending Hellos every 3 seconds.',
+              '6. Standby: Elected as backup router; exchanges periodic Hellos with the Active router and takes over if Active fails and the holddown timer expires.',
+              '7. Active: Live gateway; responds with the virtual MAC address when clients send traffic to the Virtual IP and forwards the traffic.'
+            ]
+          }
+        ],
+        diagrams: [],
+        quickReference: [
+          { label: 'Order', value: 'Disabled, Initial, Learned, Listen, Speak, Standby, Active' },
+          { label: 'Speak', value: 'Sends Hellos every 3s during election' },
+          { label: 'Active', value: 'Answers with virtual MAC and forwards traffic' }
+        ]
+      },
+
+      {
+        slug: 'hsrp-preemption-configuration-and-verification',
+        title: 'HSRP Preemption, Configuration & Verification',
+        group: 'FHRP',
+        description: 'HSRP preempt, basic Active/Standby configuration, authentication, timers, preempt delay and verification commands.',
+        blocks: [
+          { type: 'heading', text: 'HSRP Preemption (preempt)' },
+          {
+            type: 'bullets',
+            items: [
+              'Allows a router with the highest priority to forcefully reclaim the Active role when it comes back online after a failure.',
+              'Disabled by default in HSRP, so it must be enabled manually.'
+            ]
+          },
+          { type: 'heading', text: 'HSRP Configuration' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `! R1 (Active)
+# interface <name>                 ! e.g., f0/0
+# ip add 192.168.1.100 255.255.255.0
+# standby 10 priority 110
+# standby 10 ip 192.168.1.150
+# standby 10 preempt
+# no sh
+# exit
+
+! R2 (Standby)
+# interface <name>                 ! e.g., f0/0
+# ip add 192.168.1.200 255.255.255.0
+# standby 10 priority 100
+# standby 10 ip 192.168.1.150
+# standby 10 preempt
+# no sh
+# exit`
+          },
+          { type: 'heading', text: 'HSRP Advanced Configuration' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `! (i) HSRP Authentication
+# interface f0/0
+# standby 10 authentication <password>     ! e.g., CCNA123
+
+! (ii) Changing HSRP Timers (improves failover speed)
+# int <name>
+# standby 10 timers <hello> <holddown>     ! e.g., 1 3
+
+! (iii) Configuring Preemption Delay (prevents role flapping)
+# interface <name>                         ! e.g., f0/0
+# standby 10 preempt delay minimum <sec>   ! e.g., 300 (5 min)`
+          },
+          { type: 'heading', text: 'Verification' },
+          {
+            type: 'code',
+            language: 'text',
+            code: `# show standby
+# show standby brief
+# show standby <group no>                  ! e.g., 10
+# show log | include hsrp
+# debug ip hsrp protocols
+# show ip interface brief
+# show interface <name>                    ! e.g., f0/0
+# show run interface <name>                ! e.g., f0/0`
+          }
+        ],
+        diagrams: [],
+        quickReference: [
+          { label: 'Preempt', value: 'standby <grp> preempt (disabled by default)' },
+          { label: 'Priority', value: 'standby <grp> priority <n>' },
+          { label: 'Virtual IP', value: 'standby <grp> ip <vip>' },
+          { label: 'Authentication', value: 'standby <grp> authentication <password>' },
+          { label: 'Timers', value: 'standby <grp> timers <hello> <holddown>' },
+          { label: 'Preempt Delay', value: 'standby <grp> preempt delay minimum <sec>' },
+          { label: 'Verify', value: 'show standby / show standby brief' }
+        ]
+      },
     ],
   },
   // ─────────────────────────────────────────────────────────────
