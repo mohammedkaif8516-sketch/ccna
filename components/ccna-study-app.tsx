@@ -137,11 +137,6 @@ const FiberLab = lazy(() => import("./simulator/component(3)").then(m => ({ defa
 const ColorCodeLab = lazy(() => import("./simulator/component(4)").then(m => ({ default: withStyles(m.ColorCodeLab) })));
 const CablingLab = lazy(() => import("./simulator/component(5)").then(m => ({ default: withStyles(m.CablingLab) })));
 const PoELab = lazy(() => import("./simulator/component(6)").then(m => ({ default: withStyles(m.PoELab) })));const ApplicationPresentationLayers = lazy(() => import("./simulator/application-presentation"));
-const SessionLayer = lazy(() => import("./simulator/session-layer"));
-const TransportLayer = lazy(() => import("./simulator/transport-layer"));
-const NetworkLayer = lazy(() => import("./simulator/network-layer").then(m => ({ default: m.default })));
-const DataLinkLayer = lazy(() => import("./simulator/data-link-layer"));
-const PhysicalLayer = lazy(() => import("./simulator/physical-layer"));
 const Hubs = lazy(() => import("./simulator/hubs"));
 const Switches = lazy(() => import("./simulator/switches"));
 const Routers = lazy(() => import("./simulator/Routers"));
@@ -177,6 +172,12 @@ const ProtocolsReferenceModelsVisual = lazy(() => import("@/components/simulator
 const TypesOfNetworksVisual = lazy(() => import("@/components/simulator/TypesOfNetworksVisual"));
 const HostDevicesVisual = lazy(() => import("@/components/simulator/HostDevicesVisual"));
 const NetworkArchitecturesVisual = lazy(() => import("@/components/simulator/NetworkArchitecturesVisual"));
+const UpperLayersAppPresentationVisual = lazy(() => import("@/components/simulator/UpperLayersAppPresentationVisual"));
+const SessionLayerDuplexVisual = lazy(() => import("@/components/simulator/SessionLayerDuplexVisual"));
+const TransportLayerReliabilityVisual = lazy(() => import("@/components/simulator/TransportLayerReliabilityVisual"));
+const NetworkLayerRoutingVisual = lazy(() => import("@/components/simulator/NetworkLayerRoutingVisual"));
+const DataLinkLayerMacCamVisual = lazy(() => import("@/components/simulator/DataLinkLayerMacCamVisual"));
+const PhysicalLayerBinaryVisual = lazy(() => import("@/components/simulator/PhysicalLayerBinaryVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -419,13 +420,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "ip-address-classes-a-b-c-d-e-and-default-subnet-masks": IpClassesExplorer,
   "tcp-handshakes-3-way-4-way": TcpSimulator,
   "packet-flow-within-the-same-network": PacketFlowSimulator,
-  "upper-layers-application-presentation": ApplicationPresentationLayers,
-  "session-layer-simplex-half-duplex-full-duplex": SessionLayer,
-  "transport-layer-segmentation-sequencing-mtu-pdu-tcp-vs-udp-error-control-flow-control-sliding-windowing":
-    TransportLayer,
-  "network-layer-packets-ip-headers-routing-basics": NetworkLayer,
-  "data-link-layer-frames-mac-addressing-oui-cam-tables": DataLinkLayer,
-  "physical-layer-binary-format-physical-transmission": PhysicalLayer,
   "hubs-csma-cd-half-duplex-broadcast-collision-domains": Hubs,
   "switches-mac-cam-tables-intelligent-forwarding-manageable-vs-non-manageable-layer-2-vs-layer-3-mls-asic":
     Switches,
@@ -518,6 +512,12 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "types-of-networks-lan-wan-man-san-can-pan-vpn": TypesOfNetworksVisual,
   "host-devices-client-server-peer": HostDevicesVisual,
   "network-architectures-client-server-mainframe-terminal-peer-to-peer": NetworkArchitecturesVisual,
+  "upper-layers-application-presentation": UpperLayersAppPresentationVisual,
+  "session-layer-simplex-half-duplex-full-duplex": SessionLayerDuplexVisual,
+  "transport-layer-segmentation-sequencing-mtu-pdu-tcp-vs-udp-error-control-flow-control-sliding-windowing": TransportLayerReliabilityVisual,
+  "network-layer-packets-ip-headers-routing-basics": NetworkLayerRoutingVisual,
+  "data-link-layer-frames-mac-addressing-oui-cam-tables": DataLinkLayerMacCamVisual,
+  "physical-layer-binary-format-physical-transmission": PhysicalLayerBinaryVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
