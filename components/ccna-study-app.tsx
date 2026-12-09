@@ -157,6 +157,8 @@ const TcpFlags = lazy(() => import("@/components/simulator/tcp-flags"));
 const ProtocolAndPortNumbers = lazy(() => import("@/components/simulator/protocols-port"));
 const CiscoBootSequence = lazy(() => import("@/components/simulator/ciscobootsequence"));
 const RouterMemoryTypes = lazy(() => import("@/components/simulator/router-memory-types"));
+const OspRouterTypesVisual = lazy(() => import("@/components/simulator/ospftypesrouter"));
+const OspfDrBdrBmaVisual = lazy(() => import("@/components/simulator/OspfDrBdrBmaVisual"));
 
 // ─────────────────────────────────────────────────────────────
 // Animations preference (hydration-safe)
@@ -479,6 +481,8 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "protocol-numbers-and-port-ranges-well-known-registered-ephemeral":ProtocolAndPortNumbers,
   "cisco-booting-sequence-post-bootstrap-ios-loading-configuration-loading":CiscoBootSequence,
   "router-memory-types-rom-ram-nvram-flash":RouterMemoryTypes,
+  "ospf-router-types-abr-asbr":OspRouterTypesVisual,
+  "ospf-dr-bdr-election-in-bma-networks-multicast-addresses": OspfDrBdrBmaVisual,
 
   // ── Section groups (one component, several slugs) ──
   ...group(Section01Intro, [
