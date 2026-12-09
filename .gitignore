@@ -22,3 +22,5 @@ app/glob.css
 app/global.css
 app/globals.css
 *.patch
+
+scripts/

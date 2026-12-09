@@ -160,6 +160,8 @@ const RouterMemoryTypes = lazy(() => import("@/components/simulator/router-memor
 const OspRouterTypesVisual = lazy(() => import("@/components/simulator/ospftypesrouter"));
 const OspfDrBdrBmaVisual = lazy(() => import("@/components/simulator/OspfDrBdrBmaVisual"));
 const OspfPacketTypesVisual = lazy(() => import("@/components/simulator/OspfPacketTypesVisual"));
+const StpL2SecurityVisual = lazy(() => import("@/components/simulator/StpL2SecurityVisual"));
+// @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
 // Animations preference (hydration-safe)
@@ -485,6 +487,8 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "ospf-router-types-abr-asbr":OspRouterTypesVisual,
   "ospf-dr-bdr-election-in-bma-networks-multicast-addresses": OspfDrBdrBmaVisual,
   "ospf-packet-types-hello-dbd-lsr-lsu-lsack": OspfPacketTypesVisual,
+  "l2-security-root-guard-bpdu-guard-bpdu-filter-troubleshooting": StpL2SecurityVisual,
+  // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
   ...group(Section01Intro, [
