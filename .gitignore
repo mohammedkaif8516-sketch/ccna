@@ -23,4 +23,5 @@ app/global.css
 app/globals.css
 *.patch
 
+.vscode/
 scripts/
