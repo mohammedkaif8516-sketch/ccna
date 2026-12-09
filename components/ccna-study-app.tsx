@@ -21,7 +21,7 @@ import {
   ArrowDown, ArrowLeft, ArrowRightLeft, ArrowUp, BookOpen, Brackets,
   Cable, Check, ChevronLeft, ChevronRight, Copy, CornerDownLeft,
   Layers3, ListChecks, Menu, Moon, Network, Orbit, Palette, PanelLeft,
-  Route, Router, Search, Sparkles, Sun, Terminal, X
+  Route, Router, Search, Shield, Sparkles, Sun, Terminal, X
 } from "lucide-react";
 
 // Lib & Hooks
@@ -159,6 +159,7 @@ const CiscoBootSequence = lazy(() => import("@/components/simulator/ciscobootseq
 const RouterMemoryTypes = lazy(() => import("@/components/simulator/router-memory-types"));
 const OspRouterTypesVisual = lazy(() => import("@/components/simulator/ospftypesrouter"));
 const OspfDrBdrBmaVisual = lazy(() => import("@/components/simulator/OspfDrBdrBmaVisual"));
+const OspfPacketTypesVisual = lazy(() => import("@/components/simulator/OspfPacketTypesVisual"));
 
 // ─────────────────────────────────────────────────────────────
 // Animations preference (hydration-safe)
@@ -483,6 +484,7 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "router-memory-types-rom-ram-nvram-flash":RouterMemoryTypes,
   "ospf-router-types-abr-asbr":OspRouterTypesVisual,
   "ospf-dr-bdr-election-in-bma-networks-multicast-addresses": OspfDrBdrBmaVisual,
+  "ospf-packet-types-hello-dbd-lsr-lsu-lsack": OspfPacketTypesVisual,
 
   // ── Section groups (one component, several slugs) ──
   ...group(Section01Intro, [
@@ -647,6 +649,7 @@ const iconMap = {
   route: Route,
   "arrow-right-left": ArrowRightLeft,
   orbit: Orbit,
+  shield : Shield
 };
 
 function SquareLoader() {
