@@ -140,8 +140,6 @@ const PoELab = lazy(() => import("./simulator/component(6)").then(m => ({ defaul
 const Routers = lazy(() => import("./simulator/Routers"));
 const RipVersions = lazy(() => import("@/components/simulator/rip-versions"));
 const DhcpRelayAclLab = lazy(() => import("@/components/labs/dhcp-simple-lab"));
-const CiscoBootSequence = lazy(() => import("@/components/simulator/ciscobootsequence"));
-const RouterMemoryTypes = lazy(() => import("@/components/simulator/router-memory-types"));
 const OspRouterTypesVisual = lazy(() => import("@/components/simulator/ospftypesrouter"));
 const OspfDrBdrBmaVisual = lazy(() => import("@/components/simulator/OspfDrBdrBmaVisual"));
 const OspfPacketTypesVisual = lazy(() => import("@/components/simulator/OspfPacketTypesVisual"));
@@ -192,6 +190,13 @@ const TcpVsUdpCharacteristicsVisual = lazy(() => import("@/components/simulator/
 const TcpHandshakesWindowingVisual = lazy(() => import("@/components/simulator/TcpHandshakesWindowingVisual"));
 const TcpFlagsVisual = lazy(() => import("@/components/simulator/TcpFlagsVisual"));
 const ProtocolNumbersPortRangesVisual = lazy(() => import("@/components/simulator/ProtocolNumbersPortRangesVisual"));
+const RouterMemoryTypesVisual = lazy(() => import("@/components/simulator/RouterMemoryTypesVisual"));
+const CiscoBootingSequenceVisual = lazy(() => import("@/components/simulator/CiscoBootingSequenceVisual"));
+const RouterInterfacesAndLinesVisual = lazy(() => import("@/components/simulator/RouterInterfacesAndLinesVisual"));
+const TelnetVsSshVisual = lazy(() => import("@/components/simulator/TelnetVsSshVisual"));
+const CiscoCliRouterModesVisual = lazy(() => import("@/components/simulator/CiscoCliRouterModesVisual"));
+const BasicInterfaceConfigVisual = lazy(() => import("@/components/simulator/BasicInterfaceConfigVisual"));
+const CliShortcutsVisual = lazy(() => import("@/components/simulator/CliShortcutsVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -483,8 +488,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   firewalls: Section11SecurityOutro,
   "ripv1-classful-broadcast-vs-ripv2-classless-multicast-224-0-0-9":RipVersions,
   "dhcp-relay-acl-office-lab":DhcpRelayAclLab,
-  "cisco-booting-sequence-post-bootstrap-ios-loading-configuration-loading":CiscoBootSequence,
-  "router-memory-types-rom-ram-nvram-flash":RouterMemoryTypes,
   "ospf-router-types-abr-asbr":OspRouterTypesVisual,
   "ospf-dr-bdr-election-in-bma-networks-multicast-addresses": OspfDrBdrBmaVisual,
   "ospf-packet-types-hello-dbd-lsr-lsu-lsack": OspfPacketTypesVisual,
@@ -535,6 +538,13 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "tcp-handshakes-3-way-4-way": TcpHandshakesWindowingVisual,
   "tcp-flags-syn-ack-fin-psh-urg-rst": TcpFlagsVisual,
   "protocol-numbers-and-port-ranges-well-known-registered-ephemeral": ProtocolNumbersPortRangesVisual,
+  "router-memory-types-rom-ram-nvram-flash": RouterMemoryTypesVisual,
+  "cisco-booting-sequence-post-bootstrap-ios-loading-configuration-loading": CiscoBootingSequenceVisual,
+  "router-interfaces-physical-modules-and-lines-console-vty": RouterInterfacesAndLinesVisual,
+  "remote-access-protocols-telnet-vs-ssh": TelnetVsSshVisual,
+  "cisco-cli-router-modes-user-exec-idle-privilege-enable-global-configuration": CiscoCliRouterModesVisual,
+  "basic-interface-configurations-hostname-ip-assignment-no-shutdown-saving-config-to-nvram": BasicInterfaceConfigVisual,
+  "cli-shortcuts-verification-commands": CliShortcutsVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
