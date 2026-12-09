@@ -140,10 +140,6 @@ const PoELab = lazy(() => import("./simulator/component(6)").then(m => ({ defaul
 const Routers = lazy(() => import("./simulator/Routers"));
 const RipVersions = lazy(() => import("@/components/simulator/rip-versions"));
 const DhcpRelayAclLab = lazy(() => import("@/components/labs/dhcp-simple-lab"));
-const PacketMtuMss = lazy(() => import("@/components/simulator/packet-mtu-mss"));
-const TcpVsUdp = lazy(() => import("@/components/simulator/tcpvsudp"));
-const TcpFlags = lazy(() => import("@/components/simulator/tcp-flags"));
-const ProtocolAndPortNumbers = lazy(() => import("@/components/simulator/protocols-port"));
 const CiscoBootSequence = lazy(() => import("@/components/simulator/ciscobootsequence"));
 const RouterMemoryTypes = lazy(() => import("@/components/simulator/router-memory-types"));
 const OspRouterTypesVisual = lazy(() => import("@/components/simulator/ospftypesrouter"));
@@ -191,6 +187,11 @@ const PublicVsPrivateIpVisual = lazy(() => import("@/components/simulator/Public
 const SpecialAddressesLoopbackVisual = lazy(() => import("@/components/simulator/SpecialAddressesLoopbackVisual"));
 const IanaHierarchyVisual = lazy(() => import("@/components/simulator/IanaHierarchyVisual"));
 const SubnettingFlsmVsVlsmVisual = lazy(() => import("@/components/simulator/SubnettingFlsmVsVlsmVisual"));
+const PacketStructureMtuMssVisual = lazy(() => import("@/components/simulator/PacketStructureMtuMssVisual"));
+const TcpVsUdpCharacteristicsVisual = lazy(() => import("@/components/simulator/TcpVsUdpCharacteristicsVisual"));
+const TcpHandshakesWindowingVisual = lazy(() => import("@/components/simulator/TcpHandshakesWindowingVisual"));
+const TcpFlagsVisual = lazy(() => import("@/components/simulator/TcpFlagsVisual"));
+const ProtocolNumbersPortRangesVisual = lazy(() => import("@/components/simulator/ProtocolNumbersPortRangesVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -430,7 +431,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   // ── Interactive calculators / single-subtopic labs ──
   "subnetting-calculations": SubnettingLabsCombined,
   "number-system-conversions-hex-to-binary": NumberSystemConverter,
-  "tcp-handshakes-3-way-4-way": TcpSimulator,
   "packet-flow-within-the-same-network": PacketFlowSimulator,
   "packet-flow-between-networks-forward-path": RoutedPacketFlow,
   "packet-flow-between-networks-reply-path": ReplyPacketFlow,
@@ -483,10 +483,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   firewalls: Section11SecurityOutro,
   "ripv1-classful-broadcast-vs-ripv2-classless-multicast-224-0-0-9":RipVersions,
   "dhcp-relay-acl-office-lab":DhcpRelayAclLab,
-  "packet-structure-mtu-mss-negotiation":PacketMtuMss,
-  "tcp-vs-udp-characteristics":TcpVsUdp,
-  "tcp-flags-syn-ack-fin-psh-urg-rst":TcpFlags,
-  "protocol-numbers-and-port-ranges-well-known-registered-ephemeral":ProtocolAndPortNumbers,
   "cisco-booting-sequence-post-bootstrap-ios-loading-configuration-loading":CiscoBootSequence,
   "router-memory-types-rom-ram-nvram-flash":RouterMemoryTypes,
   "ospf-router-types-abr-asbr":OspRouterTypesVisual,
@@ -534,6 +530,11 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "special-addresses-loopback": SpecialAddressesLoopbackVisual,
   "iana-internet-assigned-numbers-authority-hierarchy": IanaHierarchyVisual,
   "subnetting-concepts-flsm-vs-vlsm": SubnettingFlsmVsVlsmVisual,
+  "packet-structure-mtu-mss-negotiation": PacketStructureMtuMssVisual,
+  "tcp-vs-udp-characteristics": TcpVsUdpCharacteristicsVisual,
+  "tcp-handshakes-3-way-4-way": TcpHandshakesWindowingVisual,
+  "tcp-flags-syn-ack-fin-psh-urg-rst": TcpFlagsVisual,
+  "protocol-numbers-and-port-ranges-well-known-registered-ephemeral": ProtocolNumbersPortRangesVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
