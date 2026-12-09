@@ -130,7 +130,6 @@ const Section10TransportLayer = lazy(() => import("@/components/simulator/Sectio
 const Section11SecurityOutro = lazy(() => import("@/components/simulator/Section11SecurityOutro"));
 
 const NetworkTypes = lazy(() => import("./simulator/network-types"));
-const NetworkArchitectures = lazy(() => import("./simulator/network-architecture"));
 const EthernetStandards = lazy(() => import("./simulator/component").then(m => ({ default: withStyles(m.EthernetStandards) })));
 const TwistedPairLab = lazy(() => import("./simulator/component(1)").then(m => ({ default: withStyles(m.TwistedPairLab) })));
 const CoaxLab = lazy(() => import("./simulator/component(2)").then(m => ({ default: withStyles(m.CoaxLab) })));
@@ -173,6 +172,11 @@ const FhrpProtocolsVisual = lazy(() => import("@/components/simulator/FhrpProtoc
 const HsrpProtocolVisual = lazy(() => import("@/components/simulator/HsrpProtocolVisual"));
 const HsrpStatesVisual = lazy(() => import("@/components/simulator/HsrpStatesVisual"));
 const HsrpPreemptionConfigVisual = lazy(() => import("@/components/simulator/HsrpPreemptionConfigVisual"));
+const NetworkDefinitionsUsesVisual = lazy(() => import("@/components/simulator/NetworkDefinitionsUsesVisual"));
+const ProtocolsReferenceModelsVisual = lazy(() => import("@/components/simulator/ProtocolsReferenceModelsVisual"));
+const TypesOfNetworksVisual = lazy(() => import("@/components/simulator/TypesOfNetworksVisual"));
+const HostDevicesVisual = lazy(() => import("@/components/simulator/HostDevicesVisual"));
+const NetworkArchitecturesVisual = lazy(() => import("@/components/simulator/NetworkArchitecturesVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -435,9 +439,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "traffic-forwarding-methods-in-switches": SwitchForwardingMethods,
   "cisco-3-tier-network-architecture": ThreeTierArchitecture,
   "vlan-concepts-ranges-and-advantages": VlanConcepts,
-  "types-of-networks-lan-wan-man-san-can-pan-vpn": NetworkTypes,
-  "network-architectures-client-server-mainframe-terminal-peer-to-peer":
-    NetworkArchitectures,
     "ethernet-standards-and-speeds-10mbps-to-400gbps": EthernetStandards,
   "twisted-pair-cables-categories-3-5-5e-6-shielding": TwistedPairLab,
   "coaxial-cables": CoaxLab,
@@ -512,6 +513,11 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "hsrp-hot-standby-router-protocol": HsrpProtocolVisual,
   "hsrp-states": HsrpStatesVisual,
   "hsrp-preemption-configuration-and-verification": HsrpPreemptionConfigVisual,
+  "network-definitions-uses-and-device-examples": NetworkDefinitionsUsesVisual,
+  "protocols-and-reference-models-osi-tcp-ip": ProtocolsReferenceModelsVisual,
+  "types-of-networks-lan-wan-man-san-can-pan-vpn": TypesOfNetworksVisual,
+  "host-devices-client-server-peer": HostDevicesVisual,
+  "network-architectures-client-server-mainframe-terminal-peer-to-peer": NetworkArchitecturesVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
