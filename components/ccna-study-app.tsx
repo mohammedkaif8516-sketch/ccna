@@ -161,6 +161,18 @@ const OspRouterTypesVisual = lazy(() => import("@/components/simulator/ospftypes
 const OspfDrBdrBmaVisual = lazy(() => import("@/components/simulator/OspfDrBdrBmaVisual"));
 const OspfPacketTypesVisual = lazy(() => import("@/components/simulator/OspfPacketTypesVisual"));
 const StpL2SecurityVisual = lazy(() => import("@/components/simulator/StpL2SecurityVisual"));
+const CamOverflowAttackVisual = lazy(() => import("@/components/simulator/CamOverflowAttackVisual"));
+const PortSecurityConfigurationVisual = lazy(() => import("@/components/simulator/PortSecurityConfigurationVisual"));
+const PortSecurityViolationRecoveryVisual = lazy(() => import("@/components/simulator/PortSecurityViolationRecoveryVisual"));
+const DhcpStarvationMitmVisual = lazy(() => import("@/components/simulator/DhcpStarvationMitmVisual"));
+const DhcpSnoopingVisual = lazy(() => import("@/components/simulator/DhcpSnoopingVisual"));
+const ArpSpoofingDaiVisual = lazy(() => import("@/components/simulator/ArpSpoofingDaiVisual"));
+const EigrpAuthenticationVisual = lazy(() => import("@/components/simulator/EigrpAuthenticationVisual"));
+const OspfAuthenticationVisual = lazy(() => import("@/components/simulator/OspfAuthenticationVisual"));
+const FhrpProtocolsVisual = lazy(() => import("@/components/simulator/FhrpProtocolsVisual"));
+const HsrpProtocolVisual = lazy(() => import("@/components/simulator/HsrpProtocolVisual"));
+const HsrpStatesVisual = lazy(() => import("@/components/simulator/HsrpStatesVisual"));
+const HsrpPreemptionConfigVisual = lazy(() => import("@/components/simulator/HsrpPreemptionConfigVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -488,6 +500,18 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "ospf-dr-bdr-election-in-bma-networks-multicast-addresses": OspfDrBdrBmaVisual,
   "ospf-packet-types-hello-dbd-lsr-lsu-lsack": OspfPacketTypesVisual,
   "l2-security-root-guard-bpdu-guard-bpdu-filter-troubleshooting": StpL2SecurityVisual,
+  "cam-overflow-attack": CamOverflowAttackVisual,
+  "port-security-configuration": PortSecurityConfigurationVisual,
+  "port-security-violation-modes-and-recovery": PortSecurityViolationRecoveryVisual,
+  "dhcp-starvation-and-mitm-attack": DhcpStarvationMitmVisual,
+  "dhcp-snooping": DhcpSnoopingVisual,
+  "arp-spoofing-and-dynamic-arp-inspection": ArpSpoofingDaiVisual,
+  "eigrp-authentication": EigrpAuthenticationVisual,
+  "ospf-authentication": OspfAuthenticationVisual,
+  "fhrp-first-hop-redundancy-protocols": FhrpProtocolsVisual,
+  "hsrp-hot-standby-router-protocol": HsrpProtocolVisual,
+  "hsrp-states": HsrpStatesVisual,
+  "hsrp-preemption-configuration-and-verification": HsrpPreemptionConfigVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
