@@ -7578,7 +7578,7 @@ TRANSLATION TABLE:
     number: '11',
     title: 'Network Security & FHRP',
     icon: 'shield',
-    summary: 'l2/l3 security & fhrp',
+    summary: 'sec',
     description: 'Layer 2 and Layer 3 security controls (STP guards, Port Security, DHCP Snooping, DAI, EIGRP/OSPF authentication) alongside First Hop Redundancy Protocols (HSRP, VRRP, GLBP).',
     subtopics: [
       {

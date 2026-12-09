@@ -52,6 +52,7 @@ import { PacketFlowSummary } from "@/components/summaries/packet-flow-summary";
 import { ThreeTierArchitecture } from "@/components/summaries/3-tier-summary";
 import { VerticalSubnetLine } from "@/components/simulator/vertical-subnet-line";
 import { SubnetPlanner } from "@/components/simulator/subnet-plannet";
+import { NetworkSecurityFhrpExplainer } from "@/components/summaries/security";
  
 
 
@@ -230,6 +231,7 @@ const SUMMARY_VIEWS: Record<string, ComponentType> = {
   routing: RoutingSummary,
   packetflow: PacketFlowSummary,
   switching: SwitchingVlanExplainer,
+  sec: NetworkSecurityFhrpExplainer,
 };
 
 const THEMES = [
