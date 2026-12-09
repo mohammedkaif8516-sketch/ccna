@@ -53,7 +53,7 @@ import {
 -  21 STP manipulation   : Root Bridge priority/macros, cost, port-priority, STP mode
 -  22 STP convergence    : 50s outage, PortFast, UplinkFast, BackboneFast
 -  23 MST config         : MST match criteria, instance-to-VLAN mapping, verification
--  24 STP L2 security    : Root Guard, BPDU Guard, BPDU Filter, troubleshooting & loops
+ 
 -  Commands              : searchable cheat sheet
 -  Common mistakes       : wrong belief on the front, the truth on the back
 -  Interview prep        : 30-second answer and the usual questions
@@ -91,7 +91,7 @@ const TABS = [
   { id: "stpmanip", label: "21 · STP manipulation" },
   { id: "stpconv", label: "22 · STP convergence" },
   { id: "mst", label: "23 · MST config" },
-  { id: "stpl2sec", label: "24 · STP L2 security" },
+ 
   // ▲ ADD NEW TABS ABOVE THIS LINE, for example: { id: "vtp", label: "25 · VTP" },
   { id: "cmds", label: "Commands" },
   { id: "myths", label: "Common mistakes" },
@@ -5413,18 +5413,6 @@ const MYTHS: Myth[] = [
     right:
       "Every switch must match all three criteria identically: MST name, MST revision number, and instance-to-VLAN mapping.",
   },
-  {
-    g: "STP",
-    wrong: "BPDU Filter puts a port into err-disabled when it sees a BPDU.",
-    right:
-      "BPDU Guard err-disables the port. BPDU Filter only blocks incoming and outgoing BPDUs without err-disabling the port.",
-  },
-  {
-    g: "STP",
-    wrong: "Root Guard is configured on end-user access ports.",
-    right:
-      "Root Guard goes on the uplink ports of the Root Bridge (putting a port into root-inconsistent if a Superior BPDU arrives). BPDU Guard goes on access ports.",
-  },
   // ▲ ADD NEW CARDS ABOVE THIS LINE
 ];
 
@@ -6414,155 +6402,6 @@ function MstSection() {
   );
 }
 
-/* ───────────────────────── 24 · STP L2 security ───────────────────────── */
-
-const L2_GUARDS = [
-  {
-    id: "rg",
-    name: "1 · Root Guard",
-    c: AMBER,
-    where: "Uplink ports of the Root Bridge",
-    trigger: "Unauthorised Superior BPDU received",
-    action: "Port moves to root-inconsistent state",
-    notes: [
-      "Prevents an unauthorised switch from advertising itself as the Root Bridge.",
-      "Disabled by default.",
-    ],
-    cmd: [
-      "(conf)# interface <name>",
-      "# spanning-tree guard root",
-      "# no shutdown",
-      "# exit",
-    ],
-  },
-  {
-    id: "bg",
-    name: "2 · BPDU Guard",
-    c: RED,
-    where: "Access ports (with PortFast)",
-    trigger: "Any BPDU received from an unauthorised switch",
-    action: "Port immediately moves to err-disabled state",
-    notes: [
-      "Access ports connect to clients and should never receive BPDUs.",
-      "The port can still send out BPDUs. Works alongside PortFast.",
-      "Disabled by default.",
-    ],
-    cmd: [
-      "! Globally (all access ports)",
-      "(conf)# spanning-tree portfast bpduguard default",
-      "",
-      "! Interface basis",
-      "(conf)# interface f0/0",
-      "# spanning-tree portfast",
-      "# spanning-tree bpduguard enable",
-      "# no shut",
-      "# exit",
-    ],
-  },
-  {
-    id: "bf",
-    name: "3 · BPDU Filter",
-    c: BLUE,
-    where: "Global (PortFast) or per interface",
-    trigger: "Incoming or outgoing BPDUs",
-    action: "Filters/blocks BPDUs in both directions (no err-disable)",
-    notes: [
-      "Blocks incoming and outgoing BPDUs without err-disabling the port.",
-      "Disabled by default.",
-    ],
-    cmd: [
-      "! Globally",
-      "(conf)# spanning-tree portfast bpdufilter default",
-      "",
-      "! Interface basis",
-      "(conf)# interface f0/0",
-      "# spanning-tree bpdufilter enable",
-      "# no shut",
-      "# exit",
-    ],
-  },
-] as const;
-
-function StpL2SecSection() {
-  const [guard, setGuard] = useState<"rg" | "bg" | "bf">("rg");
-  const cur = L2_GUARDS.find((x) => x.id === guard) ?? L2_GUARDS[0];
-
-  return (
-    <div className="flex flex-col gap-4">
-      <Panel className="border-primary/30 bg-primary/5">
-        <p className="text-sm font-semibold">
-          L2 security: protecting Spanning Tree
-        </p>
-        <p className="mt-1 text-xs leading-5 text-muted-foreground">
-          Because STP trusts BPDUs and elects the lowest Bridge ID as Root
-          Bridge, a rogue switch can hijack the topology. Three features protect
-          STP — all three are{" "}
-          <span className="font-semibold text-foreground">
-            disabled by default
-          </span>
-          .
-        </p>
-      </Panel>
-
-      <Panel>
-        <p className="text-sm font-semibold">Compare the three protections</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {L2_GUARDS.map((x) => (
-            <Pick key={x.id} active={guard === x.id} onClick={() => setGuard(x.id)}>
-              {x.name}
-            </Pick>
-          ))}
-        </div>
-        <div key={guard} className="n10-fade mt-3 flex flex-col gap-3">
-          <div className="grid gap-2 sm:grid-cols-3">
-            <Mini k="Where configured" v={cur.where} color={cur.c} />
-            <Mini k="Trigger" v={cur.trigger} />
-            <Mini k="Port result" v={cur.action} color={cur.c} />
-          </div>
-          <Bullets items={[...cur.notes]} />
-          <Code lines={[...cur.cmd]} />
-        </div>
-      </Panel>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        <Panel>
-          <p className="text-sm font-semibold">STP troubleshooting commands</p>
-          <div className="mt-3">
-            <Code
-              lines={[
-                "# show spanning-tree",
-                "# show spanning-tree detail",
-                "# show spanning-tree interface",
-                "# show spanning-tree interface f0/0",
-                "# show spanning-tree root",
-                "# show spanning-tree inconsistentports",
-              ]}
-            />
-          </div>
-        </Panel>
-        <Panel>
-          <p className="text-sm font-semibold">
-            How to verify if there is a loop
-          </p>
-          <div className="mt-3">
-            <Bullets
-              items={[
-                "Check the MAC address table for duplicate MAC addresses.",
-                "Check for TCN flags overflowing.",
-              ]}
-            />
-          </div>
-          <div className="mt-3">
-            <Tip title="Quick check">
-              Use show spanning-tree inconsistentports to spot ports blocked by
-              Root Guard or other STP inconsistencies.
-            </Tip>
-          </div>
-        </Panel>
-      </div>
-    </div>
-  );
-}
 
 /* ▼▼▼ (2/5) NEW SECTION COMPONENTS GO HERE: function XxxSection() { ... } (copy any section above as a template) ▼▼▼ */
 
@@ -6640,7 +6479,7 @@ export function SwitchingVlanExplainer() {
           {tab === "stpmanip" && <StpManipSection />}
           {tab === "stpconv" && <StpConvSection />}
           {tab === "mst" && <MstSection />}
-          {tab === "stpl2sec" && <StpL2SecSection />}
+           
           {/* ▼▼▼ (3/5) RENDER: add new sections here, for example {tab === "vtp" && <VtpSection />} ▼▼▼ */}
           {tab === "cmds" && <CmdsSection />}
           {tab === "myths" && <MythsSection />}

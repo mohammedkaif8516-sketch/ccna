@@ -7568,10 +7568,23 @@ TRANSLATION TABLE:
         ]
       },
 
+    ],
+  },
+  // ─────────────────────────────────────────────────────────────
+  // 11 · Security
+  // ─────────────────────────────────────────────────────────────
+  {
+    slug: 'network-security-and-fhrp',
+    number: '11',
+    title: 'Network Security & FHRP',
+    icon: 'shield',
+    summary: 'l2/l3 security & fhrp',
+    description: 'Layer 2 and Layer 3 security controls (STP guards, Port Security, DHCP Snooping, DAI, EIGRP/OSPF authentication) alongside First Hop Redundancy Protocols (HSRP, VRRP, GLBP).',
+    subtopics: [
       {
         slug: 'l2-security-root-guard-bpdu-guard-bpdu-filter-troubleshooting',
         title: 'L2 Security: Root Guard, BPDU Guard, BPDU Filter & STP Troubleshooting',
-        group: 'STP',
+        group: 'L2 Security',
         description: 'Protect spanning tree using Root Guard, BPDU Guard and BPDU Filter, plus STP troubleshooting commands and loop verification.',
         blocks: [
           { type: 'heading', text: 'L2 Security: Protecting Spanning Tree' },
@@ -7683,7 +7696,6 @@ TRANSLATION TABLE:
           { label: 'Loop Indicators', value: 'Duplicate MACs; TCN overflow' }
         ]
       },
-      // ───────────────── L2 SECURITY ─────────────────
       {
         slug: 'cam-overflow-attack',
         title: 'CAM Overflow Attack',
@@ -8116,7 +8128,7 @@ TRANSLATION TABLE:
       {
         slug: 'troubleshooting-interface-and-keychain-traceroute',
         title: 'Troubleshooting: Interface, Keychain & Traceroute',
-        group: 'Troubleshooting',
+        group: 'L3 Security',
         description: 'Interface and keychain troubleshooting commands, plus the interview question on how traceroute works using TTL.',
         blocks: [
           { type: 'heading', text: 'Troubleshoot Interface' },
