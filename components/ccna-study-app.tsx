@@ -140,8 +140,6 @@ const PoELab = lazy(() => import("./simulator/component(6)").then(m => ({ defaul
 const Routers = lazy(() => import("./simulator/Routers"));
 const RipVersions = lazy(() => import("@/components/simulator/rip-versions"));
 const DhcpRelayAclLab = lazy(() => import("@/components/labs/dhcp-simple-lab"));
-const IPv4VsIPv6Basics = lazy(() => import("@/components/simulator/ipv4vsv6"));
-const IanaHierarchy = lazy(() => import("@/components/simulator/iana-hierarchy"));
 const PacketMtuMss = lazy(() => import("@/components/simulator/packet-mtu-mss"));
 const TcpVsUdp = lazy(() => import("@/components/simulator/tcpvsudp"));
 const TcpFlags = lazy(() => import("@/components/simulator/tcp-flags"));
@@ -187,6 +185,12 @@ const SwitchesCamMlsAsicVisual = lazy(() => import("@/components/simulator/Switc
 const SpanningTreeProtocolVisual = lazy(() => import("@/components/simulator/SpanningTreeProtocolVisual"));
 const RoutersL3ForwardingVisual = lazy(() => import("@/components/simulator/RoutersL3ForwardingVisual"));
 const TypesOfCommunicationVisual = lazy(() => import("@/components/simulator/TypesOfCommunicationVisual"));
+const Ipv4VsIpv6BasicsVisual = lazy(() => import("@/components/simulator/Ipv4VsIpv6BasicsVisual"));
+const IpAddressClassesVisual = lazy(() => import("@/components/simulator/IpAddressClassesVisual"));
+const PublicVsPrivateIpVisual = lazy(() => import("@/components/simulator/PublicVsPrivateIpVisual"));
+const SpecialAddressesLoopbackVisual = lazy(() => import("@/components/simulator/SpecialAddressesLoopbackVisual"));
+const IanaHierarchyVisual = lazy(() => import("@/components/simulator/IanaHierarchyVisual"));
+const SubnettingFlsmVsVlsmVisual = lazy(() => import("@/components/simulator/SubnettingFlsmVsVlsmVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -426,7 +430,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   // ── Interactive calculators / single-subtopic labs ──
   "subnetting-calculations": SubnettingLabsCombined,
   "number-system-conversions-hex-to-binary": NumberSystemConverter,
-  "ip-address-classes-a-b-c-d-e-and-default-subnet-masks": IpClassesExplorer,
   "tcp-handshakes-3-way-4-way": TcpSimulator,
   "packet-flow-within-the-same-network": PacketFlowSimulator,
   "packet-flow-between-networks-forward-path": RoutedPacketFlow,
@@ -480,8 +483,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   firewalls: Section11SecurityOutro,
   "ripv1-classful-broadcast-vs-ripv2-classless-multicast-224-0-0-9":RipVersions,
   "dhcp-relay-acl-office-lab":DhcpRelayAclLab,
-  "ipv4-vs-ipv6-basics-memory-units":IPv4VsIPv6Basics,
-  "iana-internet-assigned-numbers-authority-hierarchy":IanaHierarchy,
   "packet-structure-mtu-mss-negotiation":PacketMtuMss,
   "tcp-vs-udp-characteristics":TcpVsUdp,
   "tcp-flags-syn-ack-fin-psh-urg-rst":TcpFlags,
@@ -527,6 +528,12 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "spanning-tree-protocol-stp": SpanningTreeProtocolVisual,
   "routers-routing-tables-l3-forwarding-decisions": RoutersL3ForwardingVisual,
   "types-of-communication-unicast-multicast-broadcast-anycast": TypesOfCommunicationVisual,
+  "ipv4-vs-ipv6-basics-memory-units": Ipv4VsIpv6BasicsVisual,
+  "ip-address-classes-a-b-c-d-e-and-default-subnet-masks": IpAddressClassesVisual,
+  "public-vs-private-ip-addresses": PublicVsPrivateIpVisual,
+  "special-addresses-loopback": SpecialAddressesLoopbackVisual,
+  "iana-internet-assigned-numbers-authority-hierarchy": IanaHierarchyVisual,
+  "subnetting-concepts-flsm-vs-vlsm": SubnettingFlsmVsVlsmVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
