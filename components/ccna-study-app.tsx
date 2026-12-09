@@ -2264,7 +2264,6 @@ function CcnaStudyAppInner() {
               <SheetContent
                 side="left"
                 className="w-80 overflow-hidden p-0"
-                onOpenAutoFocus={(e) => e.preventDefault()}
               >
                 <SheetTitle className="sr-only">CCNA curriculum</SheetTitle>
                 <Sidebar
