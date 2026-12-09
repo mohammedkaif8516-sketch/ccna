@@ -137,12 +137,9 @@ const FiberLab = lazy(() => import("./simulator/component(3)").then(m => ({ defa
 const ColorCodeLab = lazy(() => import("./simulator/component(4)").then(m => ({ default: withStyles(m.ColorCodeLab) })));
 const CablingLab = lazy(() => import("./simulator/component(5)").then(m => ({ default: withStyles(m.CablingLab) })));
 const PoELab = lazy(() => import("./simulator/component(6)").then(m => ({ default: withStyles(m.PoELab) })));const ApplicationPresentationLayers = lazy(() => import("./simulator/application-presentation"));
-const Hubs = lazy(() => import("./simulator/hubs"));
-const Switches = lazy(() => import("./simulator/switches"));
 const Routers = lazy(() => import("./simulator/Routers"));
 const RipVersions = lazy(() => import("@/components/simulator/rip-versions"));
 const DhcpRelayAclLab = lazy(() => import("@/components/labs/dhcp-simple-lab"));
-const TypesOfCommunication = lazy(() => import("@/components/simulator/types-comm"));
 const IPv4VsIPv6Basics = lazy(() => import("@/components/simulator/ipv4vsv6"));
 const IanaHierarchy = lazy(() => import("@/components/simulator/iana-hierarchy"));
 const PacketMtuMss = lazy(() => import("@/components/simulator/packet-mtu-mss"));
@@ -185,6 +182,11 @@ const FiberOpticCablesVisual = lazy(() => import("@/components/simulator/FiberOp
 const ColorCodesEiaTia568bVisual = lazy(() => import("@/components/simulator/ColorCodesEiaTia568bVisual"));
 const CablingTypesVisual = lazy(() => import("@/components/simulator/CablingTypesVisual"));
 const PowerOverEthernetVisual = lazy(() => import("@/components/simulator/PowerOverEthernetVisual"));
+const HubsCsmaCdDomainsVisual = lazy(() => import("@/components/simulator/HubsCsmaCdDomainsVisual"));
+const SwitchesCamMlsAsicVisual = lazy(() => import("@/components/simulator/SwitchesCamMlsAsicVisual"));
+const SpanningTreeProtocolVisual = lazy(() => import("@/components/simulator/SpanningTreeProtocolVisual"));
+const RoutersL3ForwardingVisual = lazy(() => import("@/components/simulator/RoutersL3ForwardingVisual"));
+const TypesOfCommunicationVisual = lazy(() => import("@/components/simulator/TypesOfCommunicationVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -427,11 +429,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "ip-address-classes-a-b-c-d-e-and-default-subnet-masks": IpClassesExplorer,
   "tcp-handshakes-3-way-4-way": TcpSimulator,
   "packet-flow-within-the-same-network": PacketFlowSimulator,
-  "hubs-csma-cd-half-duplex-broadcast-collision-domains": Hubs,
-  "switches-mac-cam-tables-intelligent-forwarding-manageable-vs-non-manageable-layer-2-vs-layer-3-mls-asic":
-    Switches,
-  "routers-routing-tables-l3-forwarding-decisions": Routers,
-  "types-of-communication-unicast-multicast-broadcast-anycast": TypesOfCommunication,
   "packet-flow-between-networks-forward-path": RoutedPacketFlow,
   "packet-flow-between-networks-reply-path": ReplyPacketFlow,
   "dhcp-dora-process-frame-structure": DoraExplorer,
@@ -525,6 +522,11 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "color-codes-and-standards-eia-tia-568b": ColorCodesEiaTia568bVisual,
   "cabling-types-straight-through-crossover-auto-mdi-x": CablingTypesVisual,
   "power-over-ethernet-poe": PowerOverEthernetVisual,
+  "hubs-csma-cd-half-duplex-broadcast-collision-domains": HubsCsmaCdDomainsVisual,
+  "switches-mac-cam-tables-intelligent-forwarding-manageable-vs-non-manageable-layer-2-vs-layer-3-mls-asic": SwitchesCamMlsAsicVisual,
+  "spanning-tree-protocol-stp": SpanningTreeProtocolVisual,
+  "routers-routing-tables-l3-forwarding-decisions": RoutersL3ForwardingVisual,
+  "types-of-communication-unicast-multicast-broadcast-anycast": TypesOfCommunicationVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
