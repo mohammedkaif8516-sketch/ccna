@@ -220,6 +220,16 @@ const EigrpRouterIdSelectionVisual = lazy(() => import("@/components/simulator/E
 const EigrpConfigWildcardAutoSummaryVisual = lazy(() => import("@/components/simulator/EigrpConfigWildcardAutoSummaryVisual"));
 const EigrpVarianceLoadBalancingVisual = lazy(() => import("@/components/simulator/EigrpVarianceLoadBalancingVisual"));
 const OspfFundamentalsVisual = lazy(() => import("@/components/simulator/OspfFundamentalsVisual"));
+const DynamicRoutingComparisonVisual = lazy(() => import("@/components/simulator/DynamicRoutingComparisonVisual"));
+const OspfTablesVisual = lazy(() => import("@/components/simulator/OspfTablesVisual"));
+const OspfMetricCostVisual = lazy(() => import("@/components/simulator/OspfMetricCostVisual"));
+const OspfRouterIdAndStatesVisual = lazy(() => import("@/components/simulator/OspfRouterIdAndStatesVisual"));
+const OspfNetworkTypesDrBdrVisual = lazy(() => import("@/components/simulator/OspfNetworkTypesDrBdrVisual"));
+const OspfAdjacencyTroubleshootingVisual = lazy(() => import("@/components/simulator/OspfAdjacencyTroubleshootingVisual"));
+const OspfSummarizationAndDefaultVisual = lazy(() => import("@/components/simulator/OspfSummarizationAndDefaultVisual"));
+const OspfSpecialAreaTypesVisual = lazy(() => import("@/components/simulator/OspfSpecialAreaTypesVisual"));
+const OspfLsaTypesVisual = lazy(() => import("@/components/simulator/OspfLsaTypesVisual"));
+const OspfConfigWildcardPassiveVisual = lazy(() => import("@/components/simulator/OspfConfigWildcardPassiveVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -591,6 +601,16 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "eigrp-configuration-wildcard-masks-auto-summary": EigrpConfigWildcardAutoSummaryVisual,
   "eigrp-unequal-cost-load-balancing-variance-maximum-paths": EigrpVarianceLoadBalancingVisual,
   "ospf-fundamentals-link-state-spf-dijkstra-algorithm-areas-protocol-89": OspfFundamentalsVisual,
+  "dynamic-routing-protocol-comparison-ripv2-vs-eigrp-vs-ospf": DynamicRoutingComparisonVisual,
+  "ospf-tables-neighbour-topology-lsdb-routing": OspfTablesVisual,
+  "ospf-metric-cost-calculation-via-reference-bandwidth": OspfMetricCostVisual,
+  "ospf-router-id-selection-neighbour-states-down-init-2-way-exstart-exchange-loading-full": OspfRouterIdAndStatesVisual,
+  "ospf-network-types-dr-bdr-election-broadcast-point-to-point-nbma": OspfNetworkTypesDrBdrVisual,
+  "ospf-adjacency-troubleshooting-timers-hello-dead-area-id-mtu-auth-subnet-mask": OspfAdjacencyTroubleshootingVisual,
+  "ospf-route-summarization-abr-area-range-asbr-summary-address-and-default-route-injection": OspfSummarizationAndDefaultVisual,
+  "ospf-special-area-types-stub-totally-stubby-nssa-totally-nssa": OspfSpecialAreaTypesVisual,
+  "ospf-lsa-types-type-1-router-type-2-network-type-3-summary-type-4-asbr-summary-type-5-external": OspfLsaTypesVisual,
+  "ospf-configuration-wildcard-masks-passive-interfaces": OspfConfigWildcardPassiveVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
