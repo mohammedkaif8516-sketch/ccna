@@ -1,0 +1,762 @@
+slug: 'introduction-to-networking',
+    number: '01',
+title: 'Introduction to Networking',
+-----------------------------
+slug: 'network-definitions-uses-and-device-examples',
+title: 'Network definitions, uses, and device examples',
+-----------------------------
+slug: 'protocols-and-reference-models-osi-tcp-ip',
+title: 'Protocols and Reference Models (OSI, TCP/IP)',
+-----------------------------
+slug: 'types-of-networks-lan-wan-man-san-can-pan-vpn',
+title: 'Types of Networks (LAN, WAN, MAN, SAN, CAN, PAN, VPN)',
+-----------------------------
+slug: 'host-devices-client-server-peer',
+title: 'Host Devices (Client, Server, Peer)',
+-----------------------------
+slug: 'network-architectures-client-server-mainframe-terminal-peer-to-peer',
+title: 'Network Architectures (Client/Server, Mainframe/Terminal, Peer-to-Peer)',
+-----------------------------
+slug: 'osi-reference-model',
+    number: '02',
+title: 'The OSI Reference Model',
+-----------------------------
+slug: 'upper-layers-application-presentation',
+title: 'Upper Layers (Application, Presentation)',
+-----------------------------
+slug: 'session-layer-simplex-half-duplex-full-duplex',
+title: 'Session Layer (Simplex, Half-Duplex, Full-Duplex)',
+-----------------------------
+slug: 'transport-layer-segmentation-sequencing-mtu-pdu-tcp-vs-udp-error-control-flow-control-sliding-windowing',
+title: 'Transport Layer (Segmentation, Sequencing, MTU, PDU, TCP vs. UDP, Error Control, Flow Control, Sliding Windowing)',
+-----------------------------
+slug: 'network-layer-packets-ip-headers-routing-basics',
+title: 'Network Layer (Packets, IP Headers, Routing Basics)',
+-----------------------------
+slug: 'data-link-layer-frames-mac-addressing-oui-cam-tables',
+title: 'Data-Link Layer (Frames, MAC Addressing/OUI, CAM Tables)',
+-----------------------------
+slug: 'physical-layer-binary-format-physical-transmission',
+title: 'Physical Layer (Binary format, physical transmission)',
+-----------------------------
+slug: 'ethernet-network-cabling',
+    number: '03',
+title: 'Ethernet & Network Cabling',
+-----------------------------
+slug: 'ethernet-standards-and-speeds-10mbps-to-400gbps',
+title: 'Ethernet Standards and Speeds (10Mbps to 400Gbps)',
+-----------------------------
+slug: 'twisted-pair-cables-categories-3-5-5e-6-shielding',
+title: 'Twisted Pair Cables (Categories 3, 5, 5e, 6, shielding)',
+-----------------------------
+slug: 'coaxial-cables',
+title: 'Coaxial Cables',
+-----------------------------
+slug: 'fiber-optic-cables-single-mode-multi-mode-transceivers-like-sfp-qsfp',
+title: 'Fiber Optic Cables (Single-mode, Multi-mode, Transceivers like SFP/QSFP)',
+-----------------------------
+slug: 'color-codes-and-standards-eia-tia-568b',
+title: 'Color Codes and Standards (EIA/TIA-568B)',
+-----------------------------
+slug: 'cabling-types-straight-through-crossover-auto-mdi-x',
+title: 'Cabling Types (Straight-Through, Crossover, Auto MDI-X)',
+-----------------------------
+slug: 'power-over-ethernet-poe',
+title: 'Power over Ethernet (PoE)',
+-----------------------------
+slug: 'network-devices-traffic-flow', number: '04', title: 'Network Devices & Traffic Flow', icon: 'router',
+    summary: 'devices',
+    description: 'How hubs, switches, routers, and communication patterns move traffic.',
+    subtopics: [
+      {
+        slug: 'hubs-csma-cd-half-duplex-broadcast-collision-domains',
+title: 'Hubs (CSMA/CD, Half-Duplex, Broadcast & Collision Domains)',
+-----------------------------
+slug: 'switches-mac-cam-tables-intelligent-forwarding-manageable-vs-non-manageable-layer-2-vs-layer-3-mls-asic',
+title: 'Switches (MAC/CAM Tables, Intelligent Forwarding, Manageable vs. Non-Manageable, Layer 2 vs. Layer 3/MLS, ASIC)',
+-----------------------------
+slug: 'spanning-tree-protocol-stp',
+title: 'Spanning Tree Protocol (STP)',
+-----------------------------
+slug: 'routers-routing-tables-l3-forwarding-decisions',
+title: 'Routers (Routing Tables, L3 forwarding decisions)',
+-----------------------------
+slug: 'types-of-communication-unicast-multicast-broadcast-anycast',
+title: 'Types of Communication (Unicast, Multicast, Broadcast, Anycast)',
+-----------------------------
+slug: 'ip-addressing-subnetting', number: '05', title: 'IP Addressing & Subnetting', icon: 'brackets',
+    summary: 'ip',
+    description: 'Logical addressing, CIDR notation, and the calculations behind efficient networks.',
+    subtopics: [
+      {
+        slug: 'ipv4-vs-ipv6-basics-memory-units',
+title: 'IPv4 vs. IPv6 Basics & Memory Units',
+-----------------------------
+slug: 'number-system-conversions-hex-to-binary',
+title: 'Number System Conversions (Hexadecimal to Binary)',
+-----------------------------
+slug: 'ip-address-classes-a-b-c-d-e-and-default-subnet-masks',
+title: 'IP Address Classes (A, B, C, D, E) and Default Subnet Masks',
+-----------------------------
+slug: 'public-vs-private-ip-addresses',
+title: 'Public vs. Private IP Addresses',
+-----------------------------
+slug: 'special-addresses-loopback',
+title: 'Special Addresses (Loopback)',
+-----------------------------
+slug: 'iana-internet-assigned-numbers-authority-hierarchy',
+title: 'IANA (Internet Assigned Numbers Authority) Hierarchy',
+-----------------------------
+slug: 'subnetting-concepts-flsm-vs-vlsm',
+title: 'Subnetting Concepts (FLSM vs. VLSM)',
+-----------------------------
+slug: 'subnetting-calculations',
+title: 'Subnetting Calculations',
+-----------------------------
+slug: 'transport-layer-protocols-ports',
+    number: '06',
+title: 'Transport Layer Protocols & Ports',
+-----------------------------
+slug: 'packet-structure-mtu-mss-negotiation',
+title: 'Packet Structure & MTU/MSS negotiation',
+-----------------------------
+slug: 'tcp-vs-udp-characteristics',
+title: 'TCP vs. UDP characteristics',
+-----------------------------
+slug: 'tcp-handshakes-3-way-4-way',
+title: 'TCP Handshakes (3-way for connection establishment, 4-way for termination)',
+-----------------------------
+slug: 'tcp-flags-syn-ack-fin-psh-urg-rst',
+title: 'TCP Flags (SYN, ACK, FIN, PSH, URG, RST)',
+-----------------------------
+slug: 'protocol-numbers-and-port-ranges-well-known-registered-ephemeral',
+title: 'Protocol Numbers and Port Ranges (Well-known, Registered, Ephemeral)',
+-----------------------------
+slug: 'router-fundamentals-cli',
+    number: '07',
+title: 'Router Fundamentals & CLI',
+-----------------------------
+slug: 'router-memory-types-rom-ram-nvram-flash',
+title: 'Router Memory Types (ROM, RAM, NVRAM, Flash) and their specific contents',
+-----------------------------
+slug: 'cisco-booting-sequence-post-bootstrap-ios-loading-configuration-loading',
+title: 'Cisco Booting Sequence (POST, Bootstrap, IOS loading, Configuration loading)',
+-----------------------------
+slug: 'router-interfaces-physical-modules-and-lines-console-vty',
+title: 'Router Interfaces (Physical modules) and Lines (Console, VTY)',
+-----------------------------
+slug: 'remote-access-protocols-telnet-vs-ssh',
+title: 'Remote Access Protocols (Telnet vs. SSH)',
+-----------------------------
+slug: 'cisco-cli-router-modes-user-exec-idle-privilege-enable-global-configuration',
+title: 'Cisco CLI Router Modes (User EXEC / Idle, Privilege / Enable, Global Configuration)',
+-----------------------------
+slug: 'basic-interface-configurations-hostname-ip-assignment-no-shutdown-saving-config-to-nvram',
+title: 'Basic Interface Configurations (Hostname, IP assignment, "no shutdown", saving config to NVRAM)',
+-----------------------------
+slug: 'cli-shortcuts-verification-commands',
+title: 'CLI Shortcuts & Verification Commands',
+-----------------------------
+slug: 'applied-subnetting-3-router-lab',
+title: 'Applied Subnetting — 3-Router Lab (LAN1, LAN2, LAN3)',
+-----------------------------
+slug: 'applied-subnetting-4-router-diamond-lab',
+title: 'Applied Subnetting — 4-Router Diamond Lab (/30 links + /26 LANs)',
+-----------------------------
+slug: 'routing',
+    number: '08',
+title: 'Routing',
+-----------------------------
+slug: 'routing-table-basics-connected-vs-unknown-networks',
+title: 'Routing Table basics (Connected vs. Unknown networks)',
+-----------------------------
+slug: 'static-routing-mechanics-and-configuration-syntax',
+title: 'Static Routing mechanics and configuration syntax',
+-----------------------------
+slug: 'static-vs-dynamic-routing-advantages-and-disadvantages',
+title: 'Static vs. Dynamic Routing (Advantages and Disadvantages)',
+-----------------------------
+slug: 'administrative-distance-ad-and-route-selection-criteria',
+title: 'Administrative Distance (AD) and Route Selection Criteria',
+-----------------------------
+slug: 'advanced-static-routing-floating-static-routes-for-redundancy-null-0-routes-for-discarding-traffic',
+title: 'Advanced Static Routing (Floating Static Routes for redundancy, Null 0 Routes for discarding traffic)',
+-----------------------------
+slug: 'default-routing-gateway-of-last-resort-pe-to-ce-internet-routing',
+title: 'Default Routing (Gateway of Last Resort / PE to CE internet routing)',
+-----------------------------
+slug: 'dynamic-routing-protocols-overview-autonomous-systems-igp-vs-egp-distance-vector-link-state-hybrid',
+title: 'Dynamic Routing Protocols Overview (Autonomous Systems, IGP vs. EGP, Distance Vector / Link State / Hybrid)',
+-----------------------------
+slug: 'rip-fundamentals-distance-vector-hop-count-limit-of-15-bellman-ford-algorithm',
+title: 'RIP Fundamentals (Distance Vector, Hop count limit of 15, Bellman-Ford algorithm)',
+-----------------------------
+slug: 'rip-path-selection-equal-cost-load-balancing-hexagonal-topology',
+title: 'RIP Path Selection (Equal-Cost Load Balancing, Hexagonal Topology)',
+-----------------------------
+slug: 'ripv1-classful-broadcast-vs-ripv2-classless-multicast-224-0-0-9',
+title: 'RIPv1 (Classful, Broadcast) vs. RIPv2 (Classless, Multicast 224.0.0.9)',
+-----------------------------
+slug: 'rip-timers-update-invalid-hold-down-flush',
+title: 'RIP Timers (Update, Invalid, Hold-down, Flush)',
+-----------------------------
+slug: 'rip-configuration-passive-interfaces-route-summarization-auto-summary',
+title: 'RIP Configuration, Passive Interfaces, & Route Summarization (Auto-summary)',
+-----------------------------
+slug: 'eigrp-fundamentals-advanced-distance-vector-hybrid-dual-algorithm-as-numbers-rtp-protocol-88',
+title: 'EIGRP Fundamentals (Advanced Distance Vector/Hybrid, DUAL algorithm, AS numbers, RTP, Protocol 88)',
+-----------------------------
+slug: 'eigrp-route-types-internal-ad-90-external-redistributed-ad-170-summarized-ad-5',
+title: 'EIGRP Route Types (Internal [AD 90], External/Redistributed [AD 170], Summarized [AD 5])',
+-----------------------------
+slug: 'eigrp-tables-neighbourhood-routing-topology',
+title: 'EIGRP Tables (Neighbourhood, Routing, Topology)',
+-----------------------------
+slug: 'eigrp-metric-k-values-bandwidth-load-delay-reliability-mtu-and-path-calculation-equation',
+title: 'EIGRP Metric "K" Values (Bandwidth, Load, Delay, Reliability, MTU) and Path Calculation equation',
+-----------------------------
+slug: 'eigrp-terminology-successor-feasible-successor-advertised-distance-feasible-distance-feasibility-condition',
+title: 'EIGRP Terminology (Successor, Feasible Successor, Advertised Distance, Feasible Distance, Feasibility Condition)',
+-----------------------------
+slug: 'eigrp-packet-types-hello-update-acknowledgement-query-reply-sia-query-sia-reply',
+title: 'EIGRP Packet Types (Hello, Update, Acknowledgement, Query, Reply, SIA Query, SIA Reply)',
+-----------------------------
+slug: 'eigrp-route-states-active-vs-passive-and-stuck-in-active-sia-mechanism',
+title: 'EIGRP Route States (Active vs. Passive) and Stuck In Active (SIA) mechanism',
+-----------------------------
+slug: 'loopback-interfaces-virtual-interfaces-32-subnet-usage',
+title: 'Loopback Interfaces (Virtual interfaces, /32 subnet usage)',
+-----------------------------
+slug: 'eigrp-router-id-selection-manual-vs-automatic-via-loopbacks-or-highest-physical-ip',
+title: 'EIGRP Router ID Selection (Manual vs. Automatic via Loopbacks or Highest Physical IP)',
+-----------------------------
+slug: 'eigrp-configuration-neighbourship-conditions-verification',
+title: 'EIGRP Configuration & Neighbourship Conditions',
+-----------------------------
+slug: 'eigrp-advanced-settings-timers-traffic-percentage-k-values-path-manipulation',
+title: 'EIGRP Advanced Settings (Timers, Traffic Percentage, K-Values, Path Manipulation)',
+-----------------------------
+slug: 'eigrp-load-balancing-equal-cost-vs-unequal-cost-verification',
+title: 'EIGRP Load Balancing (Equal-cost vs. Unequal-cost) and Verification',
+-----------------------------
+slug: 'ospf-introduction-open-shortest-path-first-link-state-routing-protocol',
+title: 'OSPF Introduction (Open Shortest Path First, Link-State Routing Protocol)',
+-----------------------------
+slug: 'ospf-cost-calculation-reference-bandwidth-adjustment',
+title: 'OSPF Cost Calculation & Reference Bandwidth Adjustment',
+-----------------------------
+slug: 'ospf-process-id-vs-eigrp-as-number',
+title: 'OSPF Process ID vs EIGRP AS Number',
+-----------------------------
+slug: 'ospf-area-concept-backbone-standard-stub',
+title: 'OSPF Area Concept (Backbone, Standard, Stub)',
+-----------------------------
+slug: 'ospf-tables-neighbor-routing-topology',
+title: 'OSPF Tables (Neighbor, Routing, Topology)',
+-----------------------------
+slug: 'ospf-area-types-backbone-standard-stub',
+title: 'OSPF Area Types',
+-----------------------------
+slug: 'ospf-packet-types-hello-dbd-lsr-lsu-lsack',
+title: 'OSPF Packet Types (Hello, DBD, LSR, LSU, LSAck)',
+-----------------------------
+slug: 'ospf-adjacency-states-down-init-two-way-exstart-exchange-loading-full',
+title: 'OSPF Adjacency States (Down → Init → Two-Way → ExStart → Exchange → Loading → Full)',
+-----------------------------
+slug: 'ospf-router-id-selection-resetting-ospf-process',
+title: 'OSPF Router-ID Selection & Resetting OSPF Process',
+-----------------------------
+slug: 'ospf-router-types-abr-asbr',
+title: 'OSPF Router Types (ABR, ASBR)',
+-----------------------------
+slug: 'ospf-dr-bdr-election-in-bma-networks-multicast-addresses',
+title: 'OSPF DR/BDR Election in BMA Networks & Multicast Addresses (224.0.0.5, 224.0.0.6)',
+-----------------------------
+slug: 'ospf-dr-bdr-election-criteria-priority-and-router-id',
+title: 'OSPF DR / BDR Election (Priority & Router-ID)',
+-----------------------------
+slug: 'ospf-lsa-types-and-external-routes',
+title: 'OSPF LSA Types & External Routes (Type 1–7)',
+-----------------------------
+slug: 'ospf-basic-configuration-wildcard-masks-neighborship-conditions',
+title: 'OSPF Basic Configuration, Wildcard Masks & Neighborship Conditions',
+-----------------------------
+slug: 'ospf-passive-interface-interface-level-network-advertisement',
+title: 'OSPF Passive Interface & Interface-Level Network Advertisement',
+-----------------------------
+slug: 'ospf-virtual-link',
+title: 'OSPF Virtual Link',
+-----------------------------
+slug: 'ospf-stub-areas-lsa-filtering',
+title: 'OSPF Stub Areas: Stub, Total Stub, NSSA & Total NSSA',
+-----------------------------
+slug: 'route-redistribution-ospf-eigrp',
+title: 'Route Redistribution: OSPF, EIGRP & Metric Translation',
+-----------------------------
+slug: 'ospf-timers-dr-bdr-election-router-id',
+title: 'OSPF Timers, DR/BDR Election & Router-ID',
+-----------------------------
+slug: 'ospf-path-manipulation-reference-bandwidth',
+title: 'OSPF Path Manipulation & Reference Bandwidth',
+-----------------------------
+slug: 'packet-flow',
+    number: '09',
+title: 'Packet Flow',
+-----------------------------
+slug: 'packet-flow-within-the-same-network',
+title: 'Packet Flow Within the Same Network (AND, ARP, ICMP)',
+-----------------------------
+slug: 'packet-flow-between-networks-forward-path',
+title: 'Packet Flow Between Networks: Forward Path (PC1 to PC3)',
+-----------------------------
+slug: 'packet-flow-between-networks-reply-path',
+title: 'Packet Flow Between Networks: Reply Path (PC3 to PC1)',
+-----------------------------
+slug: 'pdu-names-segment-packet-frame-bits',
+title: 'PDU Names: Segment, Packet, Frame & Bits',
+-----------------------------
+slug: 'switching-vlans-and-trunking',
+    number: '10',
+title: 'Switching',
+-----------------------------
+slug: 'traffic-forwarding-methods-in-switches',
+title: 'Traffic forwarding methods in switches',
+-----------------------------
+slug: 'mls-routing-and-l2-l3-port-conversion',
+title: 'MLS routing, L2/L3 port conversion & interface reset',
+-----------------------------
+slug: 'vlan-concepts-ranges-and-advantages',
+title: 'VLAN concepts, ranges & advantages',
+-----------------------------
+slug: 'vlan-membership-static-and-dynamic-vmps',
+title: 'VLAN membership (Static vs Dynamic / VMPS)',
+-----------------------------
+slug: 'vlan-configuration-database-and-verification',
+title: 'VLAN configuration, database & verification',
+-----------------------------
+slug: 'vlan-ports-access-port-configuration',
+title: 'VLAN ports and access port configuration',
+-----------------------------
+slug: 'trunk-ports-and-frame-tagging-isl-vs-dot1q',
+title: 'Trunk ports and frame tagging (ISL vs 802.1Q)',
+-----------------------------
+slug: 'trunk-configuration-verification-and-troubleshooting',
+title: 'Trunk configuration, verification & troubleshooting',
+-----------------------------
+slug: 'native-vlan-vs-default-vlan-and-interview-questions',
+title: 'Native VLAN vs Default VLAN & interview questions',
+-----------------------------
+slug: 'native-vlan-security-double-tagging-attack',
+title: 'Native VLAN security: double tagging attack',
+-----------------------------
+slug: 'dtp-dynamic-trunking-protocol',
+title: 'DTP (Dynamic Trunking Protocol)',
+-----------------------------
+slug: 'dtp-configuration-and-disabling-negotiation',
+title: 'DTP configuration & disabling negotiation',
+-----------------------------
+slug: 'etherchannel-fundamentals',
+title: 'Etherchannel fundamentals',
+-----------------------------
+slug: 'etherchannel-protocols-lacp-vs-pagp',
+title: 'Etherchannel protocols (LACP vs PAgP)',
+-----------------------------
+slug: 'etherchannel-formation-conditions',
+title: 'Etherchannel formation conditions',
+-----------------------------
+slug: 'etherchannel-configuration-manual-lacp-pagp',
+title: 'Etherchannel configuration (Manual, LACP, PAgP)',
+-----------------------------
+slug: 'inter-vlan-routing-router-on-a-stick',
+title: 'Inter-VLAN routing: Router on a Stick',
+-----------------------------
+slug: 'inter-vlan-routing-mls-and-svi',
+title: 'Inter-VLAN routing: MLS & SVI',
+-----------------------------
+slug: 'cisco-3-tier-network-architecture',
+title: 'Cisco 3-tier network architecture',
+-----------------------------
+slug: 'dhcp-purpose-and-server-client-architecture',
+title: 'DHCP Purpose & Server-Client Architecture',
+-----------------------------
+slug: 'dhcp-dora-process-frame-structure',
+title: 'The DORA Process — Detailed Frame Structure',
+-----------------------------
+slug: 'dhcp-lease-period-mechanics',
+title: 'DHCP Lease Period Mechanics',
+-----------------------------
+slug: 'dhcp-configuration-on-cisco-router-mls',
+title: 'DHCP Server Configuration on a Cisco Router / MLS',
+-----------------------------
+slug: 'dhcp-verification-and-troubleshooting',
+title: 'DHCP Verification & Troubleshooting Commands',
+-----------------------------
+slug: 'dhcp-ip-helper-address-relay',
+title: 'DHCP IP Helper Address (Relay Agent)',
+-----------------------------
+slug: 'vtp-vlan-trunking-protocol-architecture',
+title: 'VTP Architecture (Server-Client VLAN Database Syncing)',
+-----------------------------
+slug: 'vtp-operational-conditions',
+title: 'VTP Operational Conditions (Trunk & Native VLAN)',
+-----------------------------
+slug: 'vtp-authentication-and-versions',
+title: 'VTP Authentication & Versions',
+-----------------------------
+slug: 'vtp-versions-comparison-v1-v2-v3',
+title: 'VTP Versions Comparison (V1 vs V2 vs V3)',
+-----------------------------
+slug: 'vtp-modes-server-client-transparent',
+title: 'VTP Modes (Server, Client, Transparent)',
+-----------------------------
+slug: 'vtp-transparent-mode-benefits',
+title: 'Benefits of VTP Transparent Mode (Isolation, Security)',
+-----------------------------
+slug: 'private-vlan-community-isolated-promiscuous',
+title: 'Private VLAN Concepts (Community, Isolated, Promiscuous Ports)',
+-----------------------------
+slug: 'vtp-revision-number',
+title: 'VTP Revision Number (Definition, Synchronization, Resetting)',
+-----------------------------
+slug: 'vtp-revision-number-attack-issue',
+title: 'VTP Revision Number Attack/Issue (New Client Overwriting Production DB)',
+-----------------------------
+slug: 'vtp-configurations-domain-password-version-mode',
+title: 'VTP Configurations (Domain, Password, Version, Mode)',
+-----------------------------
+slug: 'vtp-status-verification',
+title: 'VTP Status Verification',
+-----------------------------
+slug: 'acl-introduction-purpose-and-rules',
+title: 'ACL Introduction (Purpose, Rules, Sequence Numbers)',
+-----------------------------
+slug: 'acl-rule-processing-and-implicit-deny',
+title: 'ACL Rule Processing and Implicit Deny',
+-----------------------------
+slug: 'acl-types-ip-based-and-mac-based',
+title: 'ACL Types (IP Based and MAC Based)',
+-----------------------------
+slug: 'acl-numbered-vs-named-and-number-ranges',
+title: 'Numbered vs Named ACL and Number Ranges',
+-----------------------------
+slug: 'acl-applying-on-interfaces',
+title: 'Applying ACL on Interfaces (Inbound / Outbound)',
+-----------------------------
+slug: 'numbered-standard-acl',
+title: 'Numbered Standard ACL',
+-----------------------------
+slug: 'numbered-standard-acl-examples',
+title: 'Numbered Standard ACL Examples',
+-----------------------------
+slug: 'acl-modification-numbered-vs-named',
+title: 'Modifying ACLs (Numbered vs Named)',
+-----------------------------
+slug: 'numbered-extended-acl',
+title: 'Numbered Extended ACL',
+-----------------------------
+slug: 'extended-acl-task-example',
+title: 'Extended ACL Task Example (Web, Telnet, SSH, FTP, TFTP)',
+-----------------------------
+slug: 'named-acl-configuration',
+title: 'Named ACL Configuration (Standard and Extended)',
+-----------------------------
+slug: 'acl-verification-commands',
+title: 'ACL Verification Commands',
+-----------------------------
+slug: 'acl-interface-implementation',
+title: 'ACL Interface Implementation and Verification',
+-----------------------------
+slug: 'nat-fundamentals-private-public-ip',
+title: 'NAT Fundamentals (Public vs Private IP Addresses)',
+-----------------------------
+slug: 'nat-types-static-dynamic-pat',
+title: 'Types of NAT (Static, Dynamic and PAT)',
+-----------------------------
+slug: 'nat-inside-outside-terminology',
+title: 'NAT Terminology (Inside Local, Inside Global and Outside Addresses)',
+-----------------------------
+slug: 'nat-static-configuration',
+title: 'Static NAT Configuration',
+-----------------------------
+slug: 'nat-dynamic-configuration',
+title: 'Dynamic NAT Configuration',
+-----------------------------
+slug: 'nat-pat-configuration',
+title: 'PAT (NAT Overload) Configuration',
+-----------------------------
+slug: 'nat-verification-commands',
+title: 'NAT Verification & Troubleshooting Commands',
+-----------------------------
+slug: 'stp-fundamentals-switching-loops-bpdu-bridge-id',
+title: 'STP Fundamentals: Switching Loops, BPDUs & Bridge ID',
+-----------------------------
+slug: 'stp-elections-root-bridge-root-port-designated-blocking',
+title: 'STP Elections: Root Bridge, Root Port, Designated Port & Blocking Port',
+-----------------------------
+slug: 'stp-types-cst-pvst-pvst-plus-rst-rpvst-rpvst-plus-mst',
+title: 'Types of Spanning Tree: CST, PVST, PVST+, RST, RPVST, RPVST+ & MST',
+-----------------------------
+slug: 'stp-spine-leaf-architecture',
+title: 'Spine and Leaf Architecture',
+-----------------------------
+slug: 'stp-switchport-states-and-verification',
+title: 'STP Switchport States & Verification',
+-----------------------------
+slug: 'stp-timers-hello-forward-delay-max-age',
+title: 'Spanning Tree Timers: Hello, Forward Delay & Max-Age',
+-----------------------------
+slug: 'stp-bpdu-types-tcn-and-disabling-stp',
+title: 'Types of BPDUs (Configuration & TCN) and Disabling STP',
+-----------------------------
+slug: 'stp-manipulation-root-bridge-cost-port-priority',
+title: 'STP Manipulation: Root Bridge, Cost & Port-Priority',
+-----------------------------
+slug: 'stp-convergence-portfast-uplinkfast-backbonefast',
+title: 'STP Convergence: PortFast, UplinkFast & BackboneFast',
+-----------------------------
+slug: 'mst-multiple-spanning-tree-configuration',
+title: 'MST: Multiple Spanning Tree Configuration',
+-----------------------------
+slug: 'network-security-and-fhrp',
+    number: '11',
+title: 'Network Security & FHRP',
+-----------------------------
+slug: 'l2-security-root-guard-bpdu-guard-bpdu-filter-troubleshooting',
+title: 'L2 Security: Root Guard, BPDU Guard, BPDU Filter & STP Troubleshooting',
+-----------------------------
+slug: 'cam-overflow-attack',
+title: 'CAM Overflow Attack',
+-----------------------------
+slug: 'port-security-configuration',
+title: 'Port Security Configuration',
+-----------------------------
+slug: 'port-security-violation-modes-and-recovery',
+title: 'Port Security Violation Modes, Verification & Recovery',
+-----------------------------
+slug: 'dhcp-starvation-and-mitm-attack',
+title: 'DHCP Starvation & Man-in-the-Middle (MITM) Attack',
+-----------------------------
+slug: 'dhcp-snooping',
+title: 'DHCP Snooping',
+-----------------------------
+slug: 'arp-spoofing-and-dynamic-arp-inspection',
+title: 'ARP Spoofing Attack & Dynamic ARP Inspection (DAI)',
+-----------------------------
+slug: 'eigrp-authentication',
+title: 'L3 Security: EIGRP Authentication',
+-----------------------------
+slug: 'ospf-authentication',
+title: 'OSPF Authentication',
+-----------------------------
+slug: 'troubleshooting-interface-and-keychain-traceroute',
+title: 'Troubleshooting: Interface, Keychain & Traceroute',
+-----------------------------
+slug: 'fhrp-first-hop-redundancy-protocols',
+title: 'FHRP Protocols (First Hop Redundancy Protocols)',
+-----------------------------
+slug: 'hsrp-hot-standby-router-protocol',
+title: 'HSRP (Hot Standby Router Protocol)',
+-----------------------------
+slug: 'hsrp-states',
+title: 'HSRP States',
+-----------------------------
+slug: 'hsrp-preemption-configuration-and-verification',
+title: 'HSRP Preemption, Configuration & Verification',
+-----------------------------
+slug: 'animated-networking-fundamentals',
+    number: '12',
+title: 'Animated Networking Fundamentals',
+-----------------------------
+slug: 'mac-address-the-foundation-of-networking',
+        group: 'MAC Addresses & Networking Layers',
+title: 'The MAC address: the foundation of networking',
+-----------------------------
+slug: 'the-four-layers-from-the-ground-up',
+        group: 'MAC Addresses & Networking Layers',
+title: 'The four layers, from the ground up',
+-----------------------------
+slug: 'bits-bytes-and-point-to-point-networks',
+        group: 'Layer 1 — Physical Layer',
+title: 'Bits, bytes, and point-to-point networks',
+-----------------------------
+slug: 'copper-fiber-and-wi-fi',
+        group: 'Layer 1 — Physical Layer',
+title: 'Copper, fiber, and Wi-Fi',
+-----------------------------
+slug: 'why-you-cannot-cable-every-device',
+        group: 'Layer 1 — Physical Layer',
+title: 'Why you cannot cable every device to every other',
+-----------------------------
+slug: 'switches-and-frames',
+        group: 'Layer 2 — Switching & MAC Address Tables',
+title: 'Switches and frames',
+-----------------------------
+slug: 'unicast-broadcast-and-multicast',
+        group: 'Layer 2 — Switching & MAC Address Tables',
+title: 'Unicast, broadcast, and multicast',
+-----------------------------
+slug: 'mac-address-table-learning-forwarding-and-flooding',
+        group: 'Layer 2 — Switching & MAC Address Tables',
+title: 'The MAC address table: learning, forwarding, and flooding',
+-----------------------------
+slug: 'why-vlans-exist',
+        group: 'VLANs & Trunking',
+title: 'Why VLANs exist',
+-----------------------------
+slug: 'assigning-ports-to-vlans',
+        group: 'VLANs & Trunking',
+title: 'Assigning ports to VLANs',
+-----------------------------
+slug: 'trunk-ports-and-vlan-tags',
+        group: 'VLANs & Trunking',
+title: 'Trunk ports and VLAN tags',
+-----------------------------
+slug: 'switch-loops-and-broadcast-storms',
+        group: 'STP & Link Aggregation',
+title: 'Switch loops and broadcast storms',
+-----------------------------
+slug: 'spanning-tree-protocol',
+        group: 'STP & Link Aggregation',
+title: 'Spanning Tree Protocol (STP)',
+-----------------------------
+slug: 'bottlenecks-and-lacp',
+        group: 'STP & Link Aggregation',
+title: 'Bottlenecks, redundancy, and LACP',
+-----------------------------
+slug: 'why-ip-addresses',
+        group: 'Layer 3 — IP Addressing, Subnets & ARP',
+title: 'Why we need IP addresses',
+-----------------------------
+slug: 'subnet-masks-network-and-host-portions',
+        group: 'Layer 3 — IP Addressing, Subnets & ARP',
+title: 'Subnet masks: network and host portions',
+-----------------------------
+slug: 'arp-and-the-arp-table',
+        group: 'Layer 3 — IP Addressing, Subnets & ARP',
+title: 'ARP and the ARP table',
+-----------------------------
+slug: 'life-of-a-packet-on-one-network',
+        group: 'Layer 3 — IP Addressing, Subnets & ARP',
+title: 'Life of a packet on one network',
+-----------------------------
+slug: 'routers-and-the-default-gateway',
+        group: 'Routers & Routing',
+title: 'Routers and the default gateway',
+-----------------------------
+slug: 'routing-tables',
+        group: 'Routers & Routing',
+title: 'Routing tables',
+-----------------------------
+slug: 'static-dynamic-and-default-routes',
+        group: 'Routers & Routing',
+title: 'Static, dynamic, and default routes',
+-----------------------------
+slug: 'dhcp-and-the-dora-process',
+        group: 'DHCP & DNS',
+title: 'DHCP and the DORA process',
+-----------------------------
+slug: 'dns-names-to-ip-addresses',
+        group: 'DHCP & DNS',
+title: 'DNS: names to IP addresses',
+-----------------------------
+slug: 'private-and-public-ip-addresses',
+        group: 'Private/Public IPs, IPv6 & NAT',
+title: 'Private and public IP addresses',
+-----------------------------
+slug: 'ipv4-exhaustion-and-ipv6',
+        group: 'Private/Public IPs, IPv6 & NAT',
+title: 'IPv4 exhaustion and IPv6',
+-----------------------------
+slug: 'nat-and-pat',
+        group: 'Private/Public IPs, IPv6 & NAT',
+title: 'NAT and PAT',
+-----------------------------
+slug: 'ports-and-common-services',
+        group: 'Layer 4 — Ports, TCP & UDP',
+title: 'Ports and common services',
+-----------------------------
+slug: 'segments',
+        group: 'Layer 4 — Ports, TCP & UDP',
+title: 'Segments',
+-----------------------------
+slug: 'tcp-vs-udp',
+        group: 'Layer 4 — Ports, TCP & UDP',
+title: 'TCP vs UDP',
+-----------------------------
+slug: 'access-control-lists',
+        group: 'Network Security',
+title: 'Access control lists (ACLs)',
+-----------------------------
+slug: 'firewalls',
+        group: 'Network Security',
+title: 'Firewalls',
+-----------------------------
+slug: 'labs',
+    number: '11',
+title: 'LABS',
+-----------------------------
+slug: 'static-routing-lab-1',
+title: 'Static Routing Lab 1',
+-----------------------------
+slug: 'asymmetric-routing-lab-2',
+title: 'Asymmetric Routing Lab 2',
+-----------------------------
+slug: 'asymmetric-routing-lab-3',
+title: 'Asymmetric Routing Lab 3',
+-----------------------------
+slug: 'rip-v1-lab',
+title: 'RIP v1 Lab',
+-----------------------------
+slug: 'rip-v2-lab',
+title: 'RIP v2 Lab',
+-----------------------------
+slug: 'eigrp-lab',
+title: 'EIGRP 100 Lab',
+-----------------------------
+slug: 'ospf-lab',
+title: 'OSPF 1024 Lab',
+-----------------------------
+slug: 'access-port-lab',
+title: 'Access Port Lab (Intra-VLAN)',
+-----------------------------
+slug: 'trunk-lab',
+title: 'Manual Trunking Lab',
+-----------------------------
+slug: 'dtp-trunk-lab',
+title: 'Manual & DTP Trunking Lab',
+-----------------------------
+slug: 'etherchannel-lab',
+title: 'EtherChannel Lab',
+-----------------------------
+slug: 'intervlan-lab',
+title: 'Inter-VLAN Lab',
+-----------------------------
+slug: 'router-on-a-stick-lab',
+title: 'Router-on-a-Stick Lab',
+-----------------------------
+slug: 'physical-logical-lab',
+title: 'Physical Works as Logical',
+-----------------------------
+slug: 'mls-ring-all-vlans',
+title: 'MLS Ring: STP with All VLANs',
+-----------------------------
+slug: 'dhcp-intervlan-labs',
+title: 'DHCP and Inter-VLAN Labs: Router-on-a-Stick and MLS',
+-----------------------------
+slug: 'dhcp-server-labs',
+title: 'DHCP Server Labs: Router-on-a-Stick and MLS with SVIs',
+-----------------------------
+slug: 'dhcp-relay-ospf-lab',
+title: 'DHCP Relay Lab: Two Branches, an OSPF Core and One DHCP Server',
+-----------------------------
+slug: 'vtp-labs',
+title: 'VTP Labs (Server, Client & Transparent)',
+-----------------------------
+slug: 'dhcp-relay-ospf-lab-acl',
+title: 'DHCP Relay Lab: Two Branches, an OSPF Core , One DHCP Server and Vlan Restriciton ACL',
+-----------------------------
+slug: 'nat-ospf-diamond-lab',
+title: 'NAT Lab: Two CE Branches, a Four-Router OSPF Diamond Core, Default Routes and Local DHCP',
+-----------------------------
+slug: 'dhcp-relay-acl-office-lab',
+title: 'BSOFT Office Lab: Central DHCP Server and Department Access Control',
