@@ -53,6 +53,7 @@ import { ThreeTierArchitecture } from "@/components/summaries/3-tier-summary";
 import { VerticalSubnetLine } from "@/components/simulator/vertical-subnet-line";
 import { SubnetPlanner } from "@/components/simulator/subnet-plannet";
 import { NetworkSecurityFhrpExplainer } from "@/components/summaries/security";
+import EtherChannelFundamentalsVisual from "./simulator/EtherChannelFundamentalsVisual";
  
 
 
@@ -75,7 +76,6 @@ const withStyles = (Component: any) => {
 const NumberSystemConverter = lazy(() => import("@/components/extras/number-system-converter").then(m => ({ default: m.NumberSystemConverter })));
 const IpClassesExplorer = lazy(() => import("@/components/extras/ip-classes-explorer").then(m => ({ default: m.IpClassesExplorer })));
 const TcpSimulator = lazy(() => import("@/components/extras/tcp-simulator").then(m => ({ default: m.TcpSimulator })));
-const DhcpServerConfig = lazy(() => import("@/components/extras/dhcp-conf").then(m => ({ default: m.default })));
 const OsiModel = lazy(() => import("@/components/extras/extra-example").then(m => ({ default: m.OsiModel })));
 const DnsResolution = lazy(() => import("@/components/extras/extra-example-2").then(m => ({ default: m.DnsResolution })));
 const TcpHttp = lazy(() => import("@/components/extras/extra-example-3").then(m => ({ default: m.TcpHttp })));
@@ -267,6 +267,29 @@ const SpanningTreeFundamentalsVisual = lazy(() => import("@/components/simulator
 const RapidPvstAndStpToolkitVisual = lazy(() => import("@/components/simulator/RapidPvstAndStpToolkitVisual"));
 const HsrpFirstHopRedundancyVisual = lazy(() => import("@/components/simulator/HsrpFirstHopRedundancyVisual"));
 const VlansAccessAndDot1qTrunkVisual = lazy(() => import("@/components/simulator/VlansAccessAndDot1qTrunkVisual"));
+const DtpDynamicTrunkingProtocolVisual = lazy(() => import("@/components/simulator/DtpDynamicTrunkingProtocolVisual"));
+const VtpProtocolVisual = lazy(() => import("@/components/simulator/VtpProtocolVisual"));
+const DtpConfigAndDisablingNegotiationVisual = lazy(() => import("@/components/simulator/DtpConfigAndDisablingNegotiationVisual"));
+const EtherChannelLacpVsPagpVisual = lazy(() => import("@/components/simulator/EtherChannelLacpVsPagpVisual"));
+const EtherChannelConfigManualLacpPagpVisual = lazy(() => import("@/components/simulator/EtherChannelConfigManualLacpPagpVisual"));
+const InterVlanRouterOnAStickVisual = lazy(() => import("@/components/simulator/InterVlanRouterOnAStickVisual"));
+const InterVlanMlsAndSviVisual = lazy(() => import("@/components/simulator/InterVlanMlsAndSviVisual"));
+const DhcpPurposeAndArchitectureVisual = lazy(() => import("@/components/simulator/DhcpPurposeAndArchitectureVisual"));
+const DhcpDoraProcessFrameStructureVisual = lazy(() => import("@/components/simulator/DhcpDoraProcessFrameStructureVisual"));
+const DhcpConfigOnRouterMlsVisual = lazy(() => import("@/components/simulator/DhcpConfigOnRouterMlsVisual"));
+const DhcpVerificationAndTroubleshootingVisual = lazy(() => import("@/components/simulator/DhcpVerificationAndTroubleshootingVisual"));
+const DhcpIpHelperAddressRelayVisual = lazy(() => import("@/components/simulator/DhcpIpHelperAddressRelayVisual"));
+const VtpArchitectureVisual = lazy(() => import("@/components/simulator/VtpArchitectureVisual"));
+const VtpOperationalConditionsVisual = lazy(() => import("@/components/simulator/VtpOperationalConditionsVisual"));
+const VtpAuthenticationAndVersionsVisual = lazy(() => import("@/components/simulator/VtpAuthenticationAndVersionsVisual"));
+const VtpVersionsComparisonVisual = lazy(() => import("@/components/simulator/VtpVersionsComparisonVisual"));
+const VtpModesServerClientTransparentVisual = lazy(() => import("@/components/simulator/VtpModesServerClientTransparentVisual"));
+const VtpTransparentModeBenefitsVisual = lazy(() => import("@/components/simulator/VtpTransparentModeBenefitsVisual"));
+const VtpConfigAndVerificationVisual = lazy(() => import("@/components/simulator/VtpConfigAndVerificationVisual"));
+const VtpTroubleshootingAndRevisionTrapsVisual = lazy(() => import("@/components/simulator/VtpTroubleshootingAndRevisionTrapsVisual"));
+const StpFundamentalsAndLayer2LoopsVisual = lazy(() => import("@/components/simulator/StpFundamentalsAndLayer2LoopsVisual"));
+const StpRootBridgeElectionVisual = lazy(() => import("@/components/simulator/StpRootBridgeElectionVisual"));
+const StpPortRolesAndPathCostVisual = lazy(() => import("@/components/simulator/StpPortRolesAndPathCostVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -509,7 +532,6 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "packet-flow-within-the-same-network": PacketFlowSimulator,
   "packet-flow-between-networks-forward-path": RoutedPacketFlow,
   "packet-flow-between-networks-reply-path": ReplyPacketFlow,
-  "dhcp-configuration-on-cisco-router-mls": DhcpServerConfig,
   "static-routing-lab-1": StaticRoutingLab,
   "dhcp-intervlan-labs": DhcpInterVlanLabs,
   "dhcp-server-labs": DhcpServerLabs,
@@ -659,23 +681,36 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "trunk-configuration-verification-and-troubleshooting": TrunkConfigVerificationTroubleshootingVisual,
   "native-vlan-vs-default-vlan-and-interview-questions": NativeVlanVsDefaultInterviewVisual,
   "native-vlan-security-double-tagging-attack": NativeVlanDoubleTaggingVisual,
-  "dtp-dynamic-trunking-protocol": DtpDynamicTrunkingVisual,
-  "dtp-configuration-and-disabling-negotiation": DtpConfigAndNonegotiateVisual,
-  "etherchannel-fundamentals": EtherchannelFundamentalsVisual,
-  "etherchannel-protocols-lacp-vs-pagp": EtherchannelProtocolsLacpPagpVisual,
-  "etherchannel-formation-conditions": EtherchannelFormationConditionsVisual,
-  "etherchannel-configuration-manual-lacp-pagp": EtherchannelConfigurationVisual,
-  "inter-vlan-routing-router-on-a-stick": RouterOnAStickVisual,
-  "inter-vlan-routing-mls-and-svi": MlsSviInterVlanVisual,
   "cisco-3-tier-network-architecture": CiscoThreeTierArchitectureVisual,
-  "dhcp-purpose-and-server-client-architecture": DhcpPurposeArchitectureVisual,
-  "dhcp-dora-process-frame-structure": DhcpDoraFrameStructureVisual,
   "dhcp-lease-period-mechanics": DhcpLeasePeriodMechanicsVisual,
-  "dhcp-ip-helper-address-relay": DhcpRelayAgentHelperAddressVisual,
   "ip-source-guard-ipsg-spoofing-prevention": IpSourceGuardVisual,
   "stp-fundamentals-switching-loops-bpdu-bridge-id": SpanningTreeFundamentalsVisual,
   "stp-types-cst-pvst-pvst-plus-rst-rpvst-rpvst-plus-mst": RapidPvstAndStpToolkitVisual,
   "switching-vlans-and-trunking": VlansAccessAndDot1qTrunkVisual,
+  "dtp-dynamic-trunking-protocol": DtpDynamicTrunkingProtocolVisual,
+  "dtp-configuration-and-disabling-negotiation": DtpConfigAndDisablingNegotiationVisual,
+  "etherchannel-fundamentals": EtherChannelFundamentalsVisual,
+  "etherchannel-protocols-lacp-vs-pagp": EtherChannelLacpVsPagpVisual,
+  "etherchannel-formation-conditions": EtherChannelFormationConditionsVisual,
+  "etherchannel-configuration-manual-lacp-pagp": EtherChannelConfigManualLacpPagpVisual,
+  "inter-vlan-routing-router-on-a-stick": InterVlanRouterOnAStickVisual,
+  "inter-vlan-routing-mls-and-svi": InterVlanMlsAndSviVisual,
+  "dhcp-purpose-and-server-client-architecture": DhcpPurposeAndArchitectureVisual,
+  "dhcp-dora-process-frame-structure": DhcpDoraProcessFrameStructureVisual,
+  "dhcp-configuration-on-cisco-router-mls": DhcpConfigOnRouterMlsVisual,
+  "dhcp-verification-and-troubleshooting": DhcpVerificationAndTroubleshootingVisual,
+  "dhcp-ip-helper-address-relay": DhcpIpHelperAddressRelayVisual,
+  "vtp-vlan-trunking-protocol-architecture": VtpArchitectureVisual,
+  "vtp-operational-conditions": VtpOperationalConditionsVisual,
+  "vtp-authentication-and-versions": VtpAuthenticationAndVersionsVisual,
+  "vtp-versions-comparison-v1-v2-v3": VtpVersionsComparisonVisual,
+  "vtp-modes-server-client-transparent": VtpModesServerClientTransparentVisual,
+  "vtp-transparent-mode-benefits": VtpTransparentModeBenefitsVisual,
+  "vtp-configuration-and-verification": VtpConfigAndVerificationVisual,
+  "vtp-troubleshooting-and-revision-traps": VtpTroubleshootingAndRevisionTrapsVisual,
+  "stp-fundamentals-and-layer2-loops": StpFundamentalsAndLayer2LoopsVisual,
+  "stp-root-bridge-election": StpRootBridgeElectionVisual,
+  "stp-port-roles-and-path-cost": StpPortRolesAndPathCostVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
