@@ -53,7 +53,6 @@ import { ThreeTierArchitecture } from "@/components/summaries/3-tier-summary";
 import { VerticalSubnetLine } from "@/components/simulator/vertical-subnet-line";
 import { SubnetPlanner } from "@/components/simulator/subnet-plannet";
 import { NetworkSecurityFhrpExplainer } from "@/components/summaries/security";
-import EtherChannelFundamentalsVisual from "./simulator/EtherChannelFundamentalsVisual";
  
 
 
@@ -689,9 +688,9 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "switching-vlans-and-trunking": VlansAccessAndDot1qTrunkVisual,
   "dtp-dynamic-trunking-protocol": DtpDynamicTrunkingProtocolVisual,
   "dtp-configuration-and-disabling-negotiation": DtpConfigAndDisablingNegotiationVisual,
-  "etherchannel-fundamentals": EtherChannelFundamentalsVisual,
+  "etherchannel-fundamentals": EtherchannelFundamentalsVisual,
   "etherchannel-protocols-lacp-vs-pagp": EtherChannelLacpVsPagpVisual,
-  "etherchannel-formation-conditions": EtherChannelFormationConditionsVisual,
+  "etherchannel-formation-conditions": EtherchannelFormationConditionsVisual,
   "etherchannel-configuration-manual-lacp-pagp": EtherChannelConfigManualLacpPagpVisual,
   "inter-vlan-routing-router-on-a-stick": InterVlanRouterOnAStickVisual,
   "inter-vlan-routing-mls-and-svi": InterVlanMlsAndSviVisual,
