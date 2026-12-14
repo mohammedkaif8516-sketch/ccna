@@ -126,16 +126,6 @@ const Section08DhcpDns = lazy(() => import("@/components/simulator/Section08Dhcp
 const Section09PrivateIpNat = lazy(() => import("@/components/simulator/Section09PrivateIpNat"));
 const Section10TransportLayer = lazy(() => import("@/components/simulator/Section10TransportLayer"));
 const Section11SecurityOutro = lazy(() => import("@/components/simulator/Section11SecurityOutro"));
-
-const NetworkTypes = lazy(() => import("./simulator/network-types"));
-const EthernetStandards = lazy(() => import("./simulator/component").then(m => ({ default: withStyles(m.EthernetStandards) })));
-const TwistedPairLab = lazy(() => import("./simulator/component(1)").then(m => ({ default: withStyles(m.TwistedPairLab) })));
-const CoaxLab = lazy(() => import("./simulator/component(2)").then(m => ({ default: withStyles(m.CoaxLab) })));
-const FiberLab = lazy(() => import("./simulator/component(3)").then(m => ({ default: withStyles(m.FiberLab) })));
-const ColorCodeLab = lazy(() => import("./simulator/component(4)").then(m => ({ default: withStyles(m.ColorCodeLab) })));
-const CablingLab = lazy(() => import("./simulator/component(5)").then(m => ({ default: withStyles(m.CablingLab) })));
-const PoELab = lazy(() => import("./simulator/component(6)").then(m => ({ default: withStyles(m.PoELab) })));const ApplicationPresentationLayers = lazy(() => import("./simulator/application-presentation"));
-const Routers = lazy(() => import("./simulator/Routers"));
 const DhcpRelayAclLab = lazy(() => import("@/components/labs/dhcp-simple-lab"));
 const OspRouterTypesVisual = lazy(() => import("@/components/simulator/ospftypesrouter"));
 const OspfDrBdrBmaVisual = lazy(() => import("@/components/simulator/OspfDrBdrBmaVisual"));
@@ -558,8 +548,8 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "tcp-vs-udp": Section10TransportLayer,
   "access-control-lists": Section11SecurityOutro,
   firewalls: Section11SecurityOutro,
-  "dhcp-relay-acl-office-lab":DhcpRelayAclLab,
-  "ospf-router-types-abr-asbr":OspRouterTypesVisual,
+  "dhcp-relay-acl-office-lab": DhcpRelayAclLab,
+  "ospf-router-types-abr-asbr": OspRouterTypesVisual,
   "ospf-dr-bdr-election-in-bma-networks-multicast-addresses": OspfDrBdrBmaVisual,
   "ospf-packet-types-hello-dbd-lsr-lsu-lsack": OspfPacketTypesVisual,
   "l2-security-root-guard-bpdu-guard-bpdu-filter-troubleshooting": StpL2SecurityVisual,
@@ -637,20 +627,13 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "eigrp-route-states-active-vs-passive-and-stuck-in-active-sia-mechanism": EigrpRouteStatesVisual,
   "loopback-interfaces-virtual-interfaces-32-subnet-usage": LoopbackInterfacesVisual,
   "eigrp-router-id-selection-manual-vs-automatic-via-loopbacks-or-highest-physical-ip": EigrpRouterIdSelectionVisual,
-  "eigrp-configuration-neighbourship-conditions-verification": EigrpConfigWildcardAutoSummaryVisual,
   "eigrp-load-balancing-equal-cost-vs-unequal-cost-verification": EigrpVarianceLoadBalancingVisual,
-  "ospf-introduction-open-shortest-path-first-link-state-routing-protocol": OspfFundamentalsVisual,
   "dynamic-routing-protocol-comparison-ripv2-vs-eigrp-vs-ospf": DynamicRoutingComparisonVisual,
   "ospf-tables-neighbor-routing-topology": OspfTablesVisual,
-  "ospf-metric-cost-calculation-via-reference-bandwidth": OspfMetricCostVisual,
-  "ospf-router-id-selection-neighbour-states-down-init-2-way-exstart-exchange-loading-full": OspfRouterIdAndStatesVisual,
   "ospf-network-types-dr-bdr-election-broadcast-point-to-point-nbma": OspfNetworkTypesDrBdrVisual,
-  "ospf-stub-areas-lsa-filtering": OspfSpecialAreaTypesVisual,
   "ospf-lsa-types-and-external-routes": OspfLsaTypesVisual,
-  "ospf-basic-configuration-wildcard-masks-neighborship-conditions": OspfConfigWildcardPassiveVisual,
   "eigrp-configuration-neighbourship-conditions-verification": EigrpNeighbourshipVisual,
   "eigrp-advanced-settings-timers-traffic-percentage-k-values-path-manipulation": EigrpAdvancedSettingsVisual,
-  "eigrp-load-balancing-equal-cost-vs-unequal-cost-verification": EigrpLoadBalancingVisual,
   "ospf-introduction-open-shortest-path-first-link-state-routing-protocol": OspfIntroductionVisual,
   "ospf-cost-calculation-reference-bandwidth-adjustment": OspfCostRefBandwidthVisual,
   "ospf-process-id-vs-eigrp-as-number": OspfProcessIdVsEigrpAsVisual,
@@ -688,14 +671,10 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "dhcp-purpose-and-server-client-architecture": DhcpPurposeArchitectureVisual,
   "dhcp-dora-process-frame-structure": DhcpDoraFrameStructureVisual,
   "dhcp-lease-period-mechanics": DhcpLeasePeriodMechanicsVisual,
-  "dhcp-configuration-cisco-ios": DhcpCiscoIosConfigVisual,
-  "dhcp-relay-agent-ip-helper-address": DhcpRelayAgentHelperAddressVisual,
-  "dynamic-arp-inspection-dai-arp-spoofing": DynamicArpInspectionVisual,
+  "dhcp-ip-helper-address-relay": DhcpRelayAgentHelperAddressVisual,
   "ip-source-guard-ipsg-spoofing-prevention": IpSourceGuardVisual,
-  "port-security-sticky-mac-violation-modes": PortSecurityVisual,
-  "spanning-tree-protocol-stp-fundamentals": SpanningTreeFundamentalsVisual,
+  "stp-fundamentals-switching-loops-bpdu-bridge-id": SpanningTreeFundamentalsVisual,
   "stp-types-cst-pvst-pvst-plus-rst-rpvst-rpvst-plus-mst": RapidPvstAndStpToolkitVisual,
-  "hsrp-first-hop-redundancy-protocol": HsrpFirstHopRedundancyVisual,
   "switching-vlans-and-trunking": VlansAccessAndDot1qTrunkVisual,
   // @auto-lab-views
 
