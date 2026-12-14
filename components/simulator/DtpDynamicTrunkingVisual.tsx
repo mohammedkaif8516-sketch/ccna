@@ -64,8 +64,8 @@ const COMBINATIONS: ComboRow[] = [
 
 interface SwitchCliProps {
   name: string; // SW1 / SW2
-  port: string; // f0/0
-  portLong: string; // Fa0/0
+  port: string; // e0/0
+  portLong: string; // Et0/0
   mode: DtpMode;
   formsTrunk: boolean;
   isManualBestPractice: boolean;
@@ -92,6 +92,16 @@ function SwitchCli({
   // What the engineer should type on this switch
   const needsFix = !formsTrunk;
   const fixCmd = 'switchport mode dynamic desirable'; // or "switchport mode trunk"
+
+  const cfgLines: string[] = [
+    'switchport trunk encapsulation dot1q',
+    needsFix ? fixCmd : m.cliMode,
+    'switchport trunk native vlan 10',
+    'switchport trunk allowed vlan 10,20,30',
+    ...(isManualBestPractice ? ['switchport nonegotiate'] : []),
+    'no shutdown',
+    'exit',
+  ];
 
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950 p-3.5 shadow-sm">
@@ -152,56 +162,46 @@ function SwitchCli({
       <div className="mt-3 border-t border-slate-800 pt-2">
         <div className="mb-1 flex items-center justify-between font-mono text-[10.5px]">
           <span className="text-slate-300">
-            {needsFix ? 'Troubleshooting Fix' : 'Configuration'}
+            {needsFix ? 'Troubleshooting Fix' : `${name} Configuration`}
           </span>
           <span
             className={`font-bold ${
               needsFix ? 'text-rose-300' : isManualBestPractice ? 'text-emerald-300' : 'text-amber-300'
             }`}
           >
-            {needsFix ? 'DA + DA' : `${m.short}`}
+            {port} — {needsFix ? 'Fix: Dynamic Desirable' : m.label}
           </span>
         </div>
         <pre className="overflow-x-auto whitespace-pre font-mono text-[10.5px] leading-[1.6]">
-          <span className="text-slate-300">{name}(config)# interface {port}</span>
-          {'\n'}
-          {mode === 'trunk' || needsFix ? (
-            <>
-              <span className="text-slate-300">{name}(config-if)# </span>
-              <span className="text-emerald-300">switchport trunk encapsulation dot1q</span>
-              {'\n'}
-            </>
-          ) : (
-            <>
-              <span className="text-slate-300">{name}(config-if)# </span>
-              <span className="text-emerald-300">switchport trunk encapsulation negotiate</span>
-              {'\n'}
-            </>
-          )}
-          <span className="text-slate-300">{name}(config-if)# </span>
-          <span className={needsFix ? 'text-amber-300 font-bold' : 'text-emerald-300'}>
-            {needsFix ? fixCmd : m.cliMode}
-          </span>
-          {'\n'}
-          <span className="text-slate-300">{name}(config-if)# </span>
-          <span className="text-emerald-300">switchport trunk native vlan 10</span>
-          {'\n'}
-          <span className="text-slate-300">{name}(config-if)# </span>
-          <span className="text-emerald-300">switchport trunk allowed vlan 10,20,30</span>
-          {isManualBestPractice && (
-            <>
+          <span className="text-slate-300">{name}(config)# </span>
+          <span className="text-emerald-300">interface {port}</span>
+          {cfgLines.map((cmd, i) => (
+            <React.Fragment key={i}>
               {'\n'}
               <span className="text-slate-300">{name}(config-if)# </span>
-              <span className="text-emerald-300">switchport nonegotiate</span>
-              <span className="text-slate-500">   ! disables DTP</span>
-            </>
-          )}
+              <span
+                className={
+                  needsFix && cmd === fixCmd ? 'font-bold text-amber-300' : 'text-emerald-300'
+                }
+              >
+                {cmd}
+              </span>
+            </React.Fragment>
+          ))}
         </pre>
-        {needsFix && (
-          <p className="mt-1.5 font-mono text-[10px] text-amber-300">
-            ! Change at least one side to desirable or trunk (on {name} or its peer)
-          </p>
-        )}
+
+        <p className="mt-1.5 font-mono text-[10px] leading-snug text-amber-300">
+          {needsFix
+            ? `! DA + DA never negotiates. Set ${name} (or its peer) to desirable or trunk.`
+            : isManualBestPractice
+            ? '! nonegotiate turns DTP off. Safe only because both ends are manual trunks.'
+            : '! No "switchport nonegotiate" here: it would stop this switch from sending/answering DTP.'}
+        </p>
+
+        <div className="mt-2 border-t border-slate-800 pt-1.5 font-mono text-[10px] text-slate-400">
+          Verify: <span className="text-sky-300">show interfaces trunk</span> ·{' '}
+          <span className="text-sky-300">show dtp interface {port}</span>
+        </div>
       </div>
     </div>
   );
@@ -384,7 +384,7 @@ export default function DtpDynamicTrunkingVisual() {
               <g transform="translate(18, 28)">
                 <rect width="166" height="116" rx="12" fill="#0f172a" stroke={linkHex} strokeWidth="2.4" />
                 <text x="83" y="24" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
-                  SW1 · f0/0
+                  SW1 · e0/0
                 </text>
                 <rect x="14" y="34" width="138" height="24" rx="5" fill="#1e293b" />
                 <text x="83" y="49.5" textAnchor="middle" className="fill-emerald-300 font-mono text-[9.5px] font-bold">
@@ -402,7 +402,7 @@ export default function DtpDynamicTrunkingVisual() {
               <g transform="translate(476, 28)">
                 <rect width="166" height="116" rx="12" fill="#0f172a" stroke={linkHex} strokeWidth="2.4" />
                 <text x="83" y="24" textAnchor="middle" className="fill-white font-mono text-xs font-bold">
-                  SW2 · f0/1
+                  SW2 · e0/1
                 </text>
                 <rect x="14" y="34" width="138" height="24" rx="5" fill="#1e293b" />
                 <text x="83" y="49.5" textAnchor="middle" className="fill-indigo-300 font-mono text-[9.5px] font-bold">
@@ -451,8 +451,8 @@ export default function DtpDynamicTrunkingVisual() {
       <div className="grid w-full grid-cols-1 gap-3 lg:grid-cols-2">
         <SwitchCli
           name="SW1"
-          port="f0/0"
-          portLong="Fa0/0"
+          port="e0/0"
+          portLong="Et0/0"
           mode={sw1Mode}
           formsTrunk={formsTrunk}
           isManualBestPractice={isManualBestPractice}
@@ -460,8 +460,8 @@ export default function DtpDynamicTrunkingVisual() {
         />
         <SwitchCli
           name="SW2"
-          port="f0/1"
-          portLong="Fa0/1"
+          port="e0/1"
+          portLong="Et0/1"
           mode={sw2Mode}
           formsTrunk={formsTrunk}
           isManualBestPractice={isManualBestPractice}
