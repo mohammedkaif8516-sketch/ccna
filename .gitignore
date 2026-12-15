@@ -25,3 +25,4 @@ app/globals.css
 
 .vscode/
 scripts/
+*.txt
