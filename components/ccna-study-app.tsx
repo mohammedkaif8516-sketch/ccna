@@ -705,11 +705,10 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "vtp-versions-comparison-v1-v2-v3": VtpVersionsComparisonVisual,
   "vtp-modes-server-client-transparent": VtpModesServerClientTransparentVisual,
   "vtp-transparent-mode-benefits": VtpTransparentModeBenefitsVisual,
-  "vtp-configuration-and-verification": VtpConfigAndVerificationVisual,
-  "vtp-troubleshooting-and-revision-traps": VtpTroubleshootingAndRevisionTrapsVisual,
-  "stp-fundamentals-and-layer2-loops": StpFundamentalsAndLayer2LoopsVisual,
-  "stp-root-bridge-election": StpRootBridgeElectionVisual,
-  "stp-port-roles-and-path-cost": StpPortRolesAndPathCostVisual,
+  "vtp-configurations-domain-password-version-mode": VtpConfigAndVerificationVisual,
+  "vtp-revision-number-attack-issue": VtpTroubleshootingAndRevisionTrapsVisual,
+  "stp-elections-root-bridge-root-port-designated-blocking": StpRootBridgeElectionVisual,
+  "stp-manipulation-root-bridge-cost-port-priority": StpPortRolesAndPathCostVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
