@@ -289,6 +289,35 @@ const VtpTroubleshootingAndRevisionTrapsVisual = lazy(() => import("@/components
 const StpFundamentalsAndLayer2LoopsVisual = lazy(() => import("@/components/simulator/StpFundamentalsAndLayer2LoopsVisual"));
 const StpRootBridgeElectionVisual = lazy(() => import("@/components/simulator/StpRootBridgeElectionVisual"));
 const StpPortRolesAndPathCostVisual = lazy(() => import("@/components/simulator/StpPortRolesAndPathCostVisual"));
+const PrivateVlanPortsVisual = lazy(() => import("@/components/simulator/PrivateVlanPortsVisual"));
+const VtpRevisionNumberVisual = lazy(() => import("@/components/simulator/VtpRevisionNumberVisual"));
+const VtpStatusVerificationVisual = lazy(() => import("@/components/simulator/VtpStatusVerificationVisual"));
+const AclIntroPurposeRulesVisual = lazy(() => import("@/components/simulator/AclIntroPurposeRulesVisual"));
+const AclRuleProcessingImplicitDenyVisual = lazy(() => import("@/components/simulator/AclRuleProcessingImplicitDenyVisual"));
+const AclTypesIpMacVisual = lazy(() => import("@/components/simulator/AclTypesIpMacVisual"));
+const AclNumberedVsNamedVisual = lazy(() => import("@/components/simulator/AclNumberedVsNamedVisual"));
+const AclApplyingOnInterfacesVisual = lazy(() => import("@/components/simulator/AclApplyingOnInterfacesVisual"));
+const NumberedStandardAclVisual = lazy(() => import("@/components/simulator/NumberedStandardAclVisual"));
+const NumberedStandardAclExamplesVisual = lazy(() => import("@/components/simulator/NumberedStandardAclExamplesVisual"));
+const AclModificationNumberedVsNamedVisual = lazy(() => import("@/components/simulator/AclModificationNumberedVsNamedVisual"));
+const NumberedExtendedAclVisual = lazy(() => import("@/components/simulator/NumberedExtendedAclVisual"));
+const ExtendedAclTaskExampleVisual = lazy(() => import("@/components/simulator/ExtendedAclTaskExampleVisual"));
+const NamedAclConfigurationVisual = lazy(() => import("@/components/simulator/NamedAclConfigurationVisual"));
+const AclVerificationCommandsVisual = lazy(() => import("@/components/simulator/AclVerificationCommandsVisual"));
+const AclInterfaceImplementationVisual = lazy(() => import("@/components/simulator/AclInterfaceImplementationVisual"));
+const NatFundamentalsPrivatePublicVisual = lazy(() => import("@/components/simulator/NatFundamentalsPrivatePublicVisual"));
+const NatTypesStaticDynamicPatVisual = lazy(() => import("@/components/simulator/NatTypesStaticDynamicPatVisual"));
+const NatInsideOutsideTerminologyVisual = lazy(() => import("@/components/simulator/NatInsideOutsideTerminologyVisual"));
+const NatStaticConfigurationVisual = lazy(() => import("@/components/simulator/NatStaticConfigurationVisual"));
+const NatDynamicConfigurationVisual = lazy(() => import("@/components/simulator/NatDynamicConfigurationVisual"));
+const NatPatConfigurationVisual = lazy(() => import("@/components/simulator/NatPatConfigurationVisual"));
+const NatVerificationCommandsVisual = lazy(() => import("@/components/simulator/NatVerificationCommandsVisual"));
+const StpSpineLeafArchitectureVisual = lazy(() => import("@/components/simulator/StpSpineLeafArchitectureVisual"));
+const StpSwitchportStatesVisual = lazy(() => import("@/components/simulator/StpSwitchportStatesVisual"));
+const StpTimersVisual = lazy(() => import("@/components/simulator/StpTimersVisual"));
+const StpBpduTypesTcnVisual = lazy(() => import("@/components/simulator/StpBpduTypesTcnVisual"));
+const StpConvergenceTechnologiesVisual = lazy(() => import("@/components/simulator/StpConvergenceTechnologiesVisual"));
+const MstConfigurationVisual = lazy(() => import("@/components/simulator/MstConfigurationVisual"));
 // @auto-lazy-imports
 
 // ─────────────────────────────────────────────────────────────
@@ -709,6 +738,35 @@ const LAB_VIEWS: Record<string, ComponentType<any>> = {
   "vtp-revision-number-attack-issue": VtpTroubleshootingAndRevisionTrapsVisual,
   "stp-elections-root-bridge-root-port-designated-blocking": StpRootBridgeElectionVisual,
   "stp-manipulation-root-bridge-cost-port-priority": StpPortRolesAndPathCostVisual,
+  "private-vlan-community-isolated-promiscuous": PrivateVlanPortsVisual,
+  "vtp-revision-number": VtpRevisionNumberVisual,
+  "vtp-status-verification": VtpStatusVerificationVisual,
+  "acl-introduction-purpose-and-rules": AclIntroPurposeRulesVisual,
+  "acl-rule-processing-and-implicit-deny": AclRuleProcessingImplicitDenyVisual,
+  "acl-types-ip-based-and-mac-based": AclTypesIpMacVisual,
+  "acl-numbered-vs-named-and-number-ranges": AclNumberedVsNamedVisual,
+  "acl-applying-on-interfaces": AclApplyingOnInterfacesVisual,
+  "numbered-standard-acl": NumberedStandardAclVisual,
+  "numbered-standard-acl-examples": NumberedStandardAclExamplesVisual,
+  "acl-modification-numbered-vs-named": AclModificationNumberedVsNamedVisual,
+  "numbered-extended-acl": NumberedExtendedAclVisual,
+  "extended-acl-task-example": ExtendedAclTaskExampleVisual,
+  "named-acl-configuration": NamedAclConfigurationVisual,
+  "acl-verification-commands": AclVerificationCommandsVisual,
+  "acl-interface-implementation": AclInterfaceImplementationVisual,
+  "nat-fundamentals-private-public-ip": NatFundamentalsPrivatePublicVisual,
+  "nat-types-static-dynamic-pat": NatTypesStaticDynamicPatVisual,
+  "nat-inside-outside-terminology": NatInsideOutsideTerminologyVisual,
+  "nat-static-configuration": NatStaticConfigurationVisual,
+  "nat-dynamic-configuration": NatDynamicConfigurationVisual,
+  "nat-pat-configuration": NatPatConfigurationVisual,
+  "nat-verification-commands": NatVerificationCommandsVisual,
+  "stp-spine-leaf-architecture": StpSpineLeafArchitectureVisual,
+  "stp-switchport-states-and-verification": StpSwitchportStatesVisual,
+  "stp-timers-hello-forward-delay-max-age": StpTimersVisual,
+  "stp-bpdu-types-tcn-and-disabling-stp": StpBpduTypesTcnVisual,
+  "stp-convergence-portfast-uplinkfast-backbonefast": StpConvergenceTechnologiesVisual,
+  "mst-multiple-spanning-tree-configuration": MstConfigurationVisual,
   // @auto-lab-views
 
   // ── Section groups (one component, several slugs) ──
